@@ -24,7 +24,11 @@
 
 ## Pull requests
 
-- Open a **draft** PR. The owner reviews and merges. Agents never merge.
+- Open a **draft** PR. The owner reviews and merges.
+- A session merges a pull request only when the owner tells it to merge that
+  pull request, in that session. The instruction covers the pull requests it
+  names and no others. No kind of change merges automatically: not docs, and
+  not inbox items.
 - Use the repository's PR template; new repositories copy
   [templates/pull_request_template.md](../templates/pull_request_template.md)
   to `.github/pull_request_template.md`.
@@ -33,6 +37,20 @@
 - Before marking a PR ready, run the repository's "verify before done"
   command (named in its `AGENTS.md`) and say in the PR what you ran.
 
+## After a merge
+
+- Delete the merged branch on the remote and in the local clone, so no
+  merged branch is left behind. Whoever merges does it: the owner, or the
+  session the owner told to merge.
+- Confirm the pull request is merged before deleting. Delete the local
+  branch with `git branch -d`, which refuses a branch that is not merged;
+  never force it with `-D`.
+- Remove the branch's worktree, if it had one, before deleting the branch.
+- Never delete a branch that is not merged, or one another session is using.
+
+*Check:* review. GitHub's "Automatically delete head branches" setting would
+enforce the remote half in each repository; turning it on is **proposed**.
+
 ## Sources
 
 The rules come from the guides of centurion-engine, impulsor and planar, and
@@ -40,4 +58,6 @@ the locumipsum workspace guide, as of December 2026. centurion-engine and
 planar required sign-off, and centurion-engine required red tests; the owner
 made both rules org-wide on 2026-12-06. The `refactor` and `test` commit types
 and the one-PR-per-repository rule are additions that match current
-practice.
+practice. The owner decided on 2026-12-06 that a session may merge a pull
+request on the owner's explicit instruction, that nothing merges
+automatically, and that a merged branch is deleted on the remote and locally.
