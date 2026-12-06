@@ -42,8 +42,10 @@ see [AGENTS.md](AGENTS.md#writing-a-language-guide).
 
 ## Using these standards in a repository
 
-- Link to the guide at a commit from the repository's `AGENTS.md`, and
-  record in [general/adoption.md](general/adoption.md) which commit it follows.
+- Link to the guide on `main` from the repository's `AGENTS.md`, and record
+  in [general/adoption.md](general/adoption.md) which guides it follows. A
+  change to a standard lists in `adoption.md` the repositories it leaves
+  behind, so linking `main` never hides a difference.
 - Copy configuration files (such as `.clang-format`, `.clang-tidy` and
   `Doxyfile.lint` for C++) into the repository root. They are copies: update them by copying again.
 - A repository that needs a different rule records the exception and its
