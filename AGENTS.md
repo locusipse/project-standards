@@ -13,6 +13,7 @@ files to copy into new repositories in `templates/`. See
 | A language's rules | That language's `README.md` (for example [cpp/README.md](cpp/README.md)) |
 | Project kinds and their layout in each language | [shapes/README.md](shapes/README.md) |
 | Git, docs, agent guides | [general/](general/) |
+| How agent sessions hand work to each other (the inbox) | [general/inbox.md](general/inbox.md) |
 | Which repository follows which commit, and known differences | [general/adoption.md](general/adoption.md) |
 
 ## Rules
