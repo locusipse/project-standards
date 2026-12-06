@@ -106,7 +106,10 @@ The source prohibits `std::format_to(std::back_inserter(out), ...)` because of a
 recorded libc++ stack-buffer problem when an argument's byte length is a nonzero
 multiple of 256. Revalidate the workaround on toolchain upgrades.
 
-Some source public fields, including `db_error::code_` and `message_`, retain
-suffixes despite the bare-public-member convention. Harness headers exist under
-both `src/cmd/` and `src/lib/http/`. These examples qualify source compliance
-claims; they do not prescribe a new naming or directory rule.
+Public fields take a trailing underscore (`db_error::code_`, `message_`). The
+original capture of these conventions said bare `snake_case`, but no codebase
+followed it: on 2026-12-06 centurion-engine declared about 1,300
+trailing-underscore members in 44 files, including its exported consumer API,
+and impulsor about 580. The owner chose to make the guide match the code
+rather than rename the engine's public API. Harness headers exist under both
+`src/cmd/` and `src/lib/http/`; that does not prescribe a directory rule.

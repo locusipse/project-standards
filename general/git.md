@@ -17,12 +17,10 @@
 - Commits are authored under the owner's identity. Don't add AI co-author
   trailers.
 - Stage explicit paths. Don't use `git add -A` or `git add .`.
-- Sign off with `git commit -s` (DCO) in the repositories whose guide
-  requires it: centurion-engine and planar. **Proposed:** require it in
-  every repository.
+- Sign off every commit with `git commit -s` (DCO), in every repository.
 - **Bug fixes start with a red test**: commit a failing test first, with a
-  subject starting `Red test:`, then the fix. centurion-engine requires this.
-  **Proposed:** require it in every repository that has a test suite.
+  subject starting `Red test:`, then the fix. This holds in every repository
+  that has a test suite.
 
 ## Pull requests
 
@@ -38,6 +36,8 @@
 ## Sources
 
 The rules come from the guides of centurion-engine, impulsor and planar, and
-the locumipsum workspace guide, as of December 2026. The `refactor` and
-`test` commit types and the one-PR-per-repository rule are additions that
-match current practice.
+the locumipsum workspace guide, as of December 2026. centurion-engine and
+planar required sign-off, and centurion-engine required red tests; the owner
+made both rules org-wide on 2026-12-06. The `refactor` and `test` commit types
+and the one-PR-per-repository rule are additions that match current
+practice.

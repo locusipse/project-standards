@@ -30,12 +30,18 @@ translation units, and justified test harness headers are practical exceptions.
 | Variables and parameters | `snake_case` | `request_body` |
 | Enum types and enumerators | `snake_case` | `step_result::done` |
 | Private/protected data members | Leading underscore | `_timeout` |
-| Public data members and struct fields | Bare `snake_case` | `timeout` |
+| Public data members and struct fields | Trailing underscore | `timeout_` |
 | Template parameters | CamelCase | `ValueType` |
 
-A trailing underscore is an escape for a keyword or a real name collision, not
-the member convention: `import_` is an example. The Lua API's `L` is an explicit
-recognizable-name exception. Do not use double underscores or other
+A data member is always marked: a leading underscore when it is private or
+protected, a trailing one when it is public, including every field of a plain
+struct. So `run.status_` and `_status` are data and `status()` is a function,
+wherever you read them. Serialization strips the trailing underscore from
+field names (impulsor's `underscore_keys<T>`), so JSON keys stay bare.
+
+For a local variable or parameter, a trailing underscore is an escape for a
+keyword or a real name collision: `import_` is an example. The Lua API's `L` is
+an explicit recognizable-name exception. Do not use double underscores or other
 implementation-reserved identifiers.
 
 The tidy exclusions preserve these exceptions, but their regex also accepts more

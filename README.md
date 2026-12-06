@@ -29,13 +29,13 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 | Documentation | [general/documentation.md](general/documentation.md) | Written |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
 | Which repository follows what | [general/adoption.md](general/adoption.md) | Written |
-| Project shapes | [shapes/README.md](shapes/README.md) | Written; C++ layouts only |
+| Project shapes | [shapes/README.md](shapes/README.md) | Written |
 | C++ | [cpp/README.md](cpp/README.md) | Written (from `rdrsss/conventions-cpp`, history kept) |
-| Lua | — | To write, from the workflow code in centurion-engine, centurion and impulsor |
-| Python | — | To write, from planar's `evals/` |
-| Shell | — | To write, from the `scripts/` directories |
+| Lua | [lua/README.md](lua/README.md) | Written; [open decisions](lua/DECISIONS.md) |
+| Python | [python/README.md](python/README.md) | Written from planar; [open decisions](python/DECISIONS.md) |
+| Shell | [shell/README.md](shell/README.md) | Written |
+| Agent plugins (skills, agents, manifests) | [plugins/README.md](plugins/README.md) | Written from planar; [open decisions](plugins/DECISIONS.md) |
 | Swift | — | To write, from media-vault |
-| Skills, agents and plugins (Markdown) | — | To write, from planar |
 
 A language guide is written from the code we already have, not from scratch:
 see [AGENTS.md](AGENTS.md#writing-a-language-guide).
@@ -44,8 +44,8 @@ see [AGENTS.md](AGENTS.md#writing-a-language-guide).
 
 - Link to the guide at a commit from the repository's `AGENTS.md`, and
   record in [general/adoption.md](general/adoption.md) which commit it follows.
-- Copy configuration files (`.clang-format`, `.clang-tidy`, `Doxyfile.lint`)
-  into the repository root. They are copies: update them by copying again.
+- Copy configuration files (such as `.clang-format`, `.clang-tidy` and
+  `Doxyfile.lint` for C++) into the repository root. They are copies: update them by copying again.
 - A repository that needs a different rule records the exception and its
   reason in its own guide. If the exception should apply everywhere, change
   the standard here instead.
