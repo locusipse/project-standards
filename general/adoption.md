@@ -3,18 +3,26 @@
 Which standards each repository follows, and where it differs. Update this
 when a standard changes or a repository adopts one.
 
-| Repository | C++ | Agent guide | Known differences |
-|---|---|---|---|
-| centurion-engine | Copy of `rdrsss/conventions-cpp` at `a5e4c1d` in `docs/conventions/` | `AGENTS.md` and `CLAUDE.md` as two copies | — |
-| centurion | Links to centurion-engine's copy | `AGENTS.md` and `CLAUDE.md` as two copies | — |
-| impulsor | Follows centurion-engine's copy | `AGENTS.md` and `CLAUDE.md` as two copies | Its guide says data members of plain structs take a trailing underscore; [cpp-style](../cpp/docs/cpp-style.md#naming) says bare `snake_case`. Owner to decide which. |
-| planar | — (Python, Markdown) | `CLAUDE.md` links to `AGENTS.md` | — |
-| products | — (documents) | `CLAUDE.md` links to `AGENTS.md` | — |
-| media-vault (`rdrsss`) | — (Swift) | `AGENTS.md` | — |
+| Repository | Languages | Follows | Agent guide | Known differences |
+|---|---|---|---|---|
+| centurion-engine | C++, Lua | [cpp](../cpp/README.md), [lua](../lua/README.md), [shell](../shell/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
+| centurion | C++, Lua | cpp, lua, shell | `CLAUDE.md` links to `AGENTS.md` | — |
+| impulsor | C++, Lua | cpp, lua, shell | `CLAUDE.md` links to `AGENTS.md` | — |
+| planar | Python, Markdown plugins | [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
+| products | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
+| workspace | Shell | shell | `CLAUDE.md` links to `AGENTS.md` | — |
+| locusipse.com | Hugo templates, CSS, Python (`scripts/engrave.py`) | python, shell | `CLAUDE.md` links to `AGENTS.md` | No Hugo or web guide yet |
+| .github, .github-private | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
+| media-vault (`rdrsss`) | Swift | — (Swift guide to write) | `AGENTS.md` | — |
 
-## To do when the repositories move to locusipse
+Every repository follows [git](git.md) (sign-off on every commit, red test
+before every bug fix), [documentation](documentation.md) and
+[agent guides](agent-guides.md).
 
-- Point centurion-engine's `docs/conventions/` at this repository's `cpp/`
-  instead of `rdrsss/conventions-cpp`, and archive `rdrsss/conventions-cpp`
-  with a link here.
-- Replace the duplicate `CLAUDE.md` files with symlinks.
+## History
+
+- 2026-12-06: the C++ guide now says public fields take a trailing
+  underscore, matching the engine and impulsor. centurion-engine's copy of
+  the guide (`docs/conventions/`, from `rdrsss/conventions-cpp`) was replaced
+  with links to `cpp/` here. Sign-off and red tests became org-wide.
+  The repositories' guides were brought in line in one PR each.

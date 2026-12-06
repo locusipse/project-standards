@@ -3,7 +3,7 @@
 <One paragraph: what this repository is, its role in the organization, its
 language and build, and what it must never become.>
 
-Follow [project-standards](https://github.com/locusipse/project-standards/tree/<commit>)
+Follow [project-standards](https://github.com/locusipse/project-standards)
 for <language> and the <shape> shape. This guide adds only what is specific to
 this repository.
 
@@ -15,7 +15,7 @@ Find the area you're touching and read that source of truth first.
 |---|---|
 | Layers, module names, where code goes | [docs/architecture.md](docs/architecture.md) |
 | Recorded decisions | [docs/adr/README.md](docs/adr/README.md) |
-| Style, naming, comments, build, tests | [project-standards/<language>](https://github.com/locusipse/project-standards/tree/<commit>/<language>) |
+| Style, naming, comments, build, tests | [project-standards/<language>](https://github.com/locusipse/project-standards/tree/main/<language>) |
 
 Register every new README or guide in this table or from a linked document.
 
