@@ -1,5 +1,8 @@
 # C++ conventions
 
+> Moved here from [rdrsss/conventions-cpp](https://github.com/rdrsss/conventions-cpp)
+> at `a5e4c1d`, with its history. This is now the canonical copy.
+
 The doctrine for how I organize C++ projects, write C++, and build and verify
 the result. This repository is the reusable reference for those choices across
 projects.
