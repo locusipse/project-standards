@@ -28,6 +28,7 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
 | Documentation | [general/documentation.md](general/documentation.md) | Written |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
+| Handing work between sessions (the inbox) | [general/inbox.md](general/inbox.md) | Decided 2026-12-06 |
 | Which repository follows what | [general/adoption.md](general/adoption.md) | Written |
 | Project shapes | [shapes/README.md](shapes/README.md) | Written |
 | C++ | [cpp/README.md](cpp/README.md) | Written (from `rdrsss/conventions-cpp`, history kept) |
