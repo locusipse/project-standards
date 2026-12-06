@@ -26,8 +26,9 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 | Area | Guide | Status |
 |---|---|---|
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
-| Documentation | [general/documentation.md](general/documentation.md) | Written |
+| Documentation: layers, required documents, developer documentation | [general/documentation.md](general/documentation.md) | Written; rules decided 2026-12-06, some proposed |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
+| Setting, applying and checking standards | [general/standards.md](general/standards.md) | Decided 2026-12-06 |
 | Handing work between sessions (the inbox) | [general/inbox.md](general/inbox.md) | Decided 2026-12-06 |
 | Which repository follows what | [general/adoption.md](general/adoption.md) | Written |
 | Project shapes | [shapes/README.md](shapes/README.md) | Written |
@@ -50,8 +51,9 @@ see [AGENTS.md](AGENTS.md#writing-a-language-guide).
 - Copy configuration files (such as `.clang-format`, `.clang-tidy` and
   `Doxyfile.lint` for C++) into the repository root. They are copies: update them by copying again.
 - A repository that needs a different rule records the exception and its
-  reason in its own guide. If the exception should apply everywhere, change
-  the standard here instead.
+  reason in its own guide and in [general/adoption.md](general/adoption.md#known-differences)
+  ([standards](general/standards.md#set-here-first-applied-second)). If the
+  exception should apply everywhere, change the standard here instead.
 
 ## License
 

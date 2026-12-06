@@ -1,5 +1,16 @@
 # Documentation
 
+How we keep documents current, how we write them, which documents each
+repository has and where they go. The rules under [Layers](#layers) to
+[Diagrams](#diagrams) were **decided** by the owner on 2026-12-06. The rules
+under [Proposed](#proposed) are **proposed** until the owner confirms them.
+Where each repository stands against them is in
+[adoption.md](adoption.md#documentation-layers-and-developer-documentation).
+
+Each rule says what checks it. The workspace checks are listed in
+[standards](standards.md#the-workspace-checks); a rule key such as
+`docs:spec` is what the check prints.
+
 ## Keeping docs current
 
 - **Same change as the code.** A change that alters behaviour, an interface,
@@ -19,14 +30,219 @@
 - **Check before finishing.** Check every changed link, command, diagram and
   claim against the files it describes.
 
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+fails on a top-level document missing from the routing table (`docs:routing`)
+and on a relative link or anchor that does not resolve (`docs:links`). The
+rest is checked by review.
+
 ## Writing
 
 - Write for someone new to the area. Lead with the purpose, define unfamiliar
   terms, and use concrete examples.
-- Use Mermaid when a workflow, a state machine or an ownership boundary is
-  easier to follow as a diagram. Keep diagrams in step with the code.
+- Use Mermaid diagrams to explain structure and flow wherever they help: a
+  workflow, a state machine, an ownership boundary. See [Diagrams](#diagrams).
 - For claims about results (evals, benchmarks), name the evidence and the
   scope it supports.
+
+*Check:* review.
+
+## Layers
+
+Each kind of question has one layer of documents that answers it.
+
+| Layer | Answers | Document | Where |
+|---|---|---|---|
+| Product | Why, for whom, and in what order | The PRD | Only in the private [products](https://github.com/locusipse/products) repository, as `<product>/prd.md`. A component repository links to its owning product ([agent guides](agent-guides.md)) and copies nothing from it. |
+| Behaviour | What a component does | Its spec: the living document of its behaviour | The component repository ([Required documents](#required-documents)) |
+| Construction | How it is built | Its architecture document, as deep as it needs | The component repository |
+| Decisions | Why a choice was made | ADRs, with an index | `docs/adr/` in the component repository |
+
+```mermaid
+flowchart TD
+    prd["PRD (products, private)<br/>why, for whom, in what order"] --> spec["Spec<br/>what the component does"]
+    spec --> arch["Architecture<br/>how it is built"]
+    adr["ADRs, docs/adr/<br/>why a choice was made"] -.-> spec
+    adr -.-> arch
+```
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+fails where a layer's document is missing (`docs:spec`, `docs:architecture`,
+`docs:adr`) and where `docs/adr/` has no index listing every ADR
+(`docs:adr-index`). That each document holds its own layer's content, and
+not another's, is checked by review.
+
+## Required documents
+
+Every repository that holds code exposes:
+
+| Document | Where | Status of the location |
+|---|---|---|
+| `README.md` | Repository root | Decided |
+| `AGENTS.md`, with `CLAUDE.md` linking to it | Repository root ([agent guides](agent-guides.md)) | Decided |
+| A spec | `docs/spec.md`, or `docs/spec/` for one in several files | **Proposed** |
+| An architecture document | `docs/architecture.md` | **Proposed** |
+| ADRs | `docs/adr/NNNN-<title>.md` | Decided |
+| The ADR index | `docs/adr/README.md` | Decided (from [Where docs go](#where-docs-go)) |
+
+Which repositories hold code, which are public and which are consumed is
+kept in one workspace manifest,
+[`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/blob/main/scripts/repo-kinds.txt).
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+(`docs:readme`, `docs:agents`, `docs:spec`, `docs:architecture`, `docs:adr`,
+`docs:adr-index`). [`make check-guides`](https://github.com/locusipse/workspace/blob/main/scripts/check-guides.py)
+checks the agent guide itself.
+
+## Developer documentation
+
+A repository that others consume also exposes developer documentation:
+
+| Document | Written how | Where |
+|---|---|---|
+| A quickstart | By hand | `docs/quickstart.md` (**proposed** location) |
+| Guides | By hand | `docs/guides/` (**proposed** location) |
+| An API reference | Generated from comments in the source, in the form the language guide requires | Where the generator writes it; the generator is not chosen yet ([generator and hosting](#generator-and-hosting)) |
+| Examples | Real code ([Examples](#examples)) | `examples/` (**proposed** location) |
+
+Treat every public repository, and every one about to become public, as
+consumed.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+(`docs:quickstart`, `docs:guides`, `docs:examples`). Until a generator is
+chosen, a missing API reference is reported, never failed
+(`docs:api-reference`).
+
+## Examples
+
+- Examples are real code in an examples directory, not snippets kept only
+  in prose.
+- They build and run under the repository's verify command, the one its
+  `AGENTS.md` names.
+- The documentation takes its snippets from them, so a snippet that stops
+  working fails the build.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+checks that the directory exists (`docs:examples`). That the verify command
+builds and runs them, and that snippets come from them, is checked by review.
+
+## Publishing
+
+- Developer documentation is published to a hosted site.
+- Only a public repository publishes.
+
+*Check:* review. Nothing publishes developer documentation yet
+([generator and hosting](#generator-and-hosting)).
+
+## Public repositories
+
+- A public repository carries nothing about strategy, revenue, funding,
+  competitors or the owner's employer.
+- It may link to where the product context lives, such as its owning
+  product in the private products repository, and names that path only.
+
+*Check:* review.
+
+## Diagrams
+
+- Use Mermaid diagrams to explain structure and flow wherever they help.
+- Keep diagrams in step with the code they describe.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+parses every Mermaid block where a Mermaid parser is installed, and says so
+where none is (`docs:mermaid`). Where a diagram would help is review.
+
+## Proposed
+
+Nothing in this section is decided. A check reports these rules and never
+fails on them.
+
+### Order of authority
+
+**Proposed.** When documents disagree, the one higher in this list is right,
+and the lower one is fixed:
+
+1. An accepted ADR.
+2. The spec.
+3. The architecture document.
+4. The README.
+
+How this fits the existing rule that Centurion's
+[direction](https://github.com/locusipse/centurion/blob/main/docs/direction.md)
+wins over products (products' `AGENTS.md`): the two rank different things.
+The order above ranks the documents inside one component repository. The
+existing rule ranks Centurion's direction above the product documents in
+products. Where direction.md sits against an accepted ADR in the same
+repository is not settled: the workspace guide puts the direction first when
+a decision changes it, and direction.md defers engine semantics to the
+engine's ADRs. It is a question in
+[adoption.md](adoption.md#questions-for-the-owner). A disagreement found
+between any two documents is reported to the owner, as both rules already
+say.
+
+*Check:* review.
+
+### Diagram minimums
+
+**Proposed.** An architecture document has at least one diagram of the
+system's parts, and one sequence or state diagram for each main flow.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+reports, never fails (`docs:diagrams`). Which flows are main is review.
+
+### Acceptance scenarios in a PRD
+
+**Proposed.** Each feature in a PRD has acceptance scenarios in
+Given/When/Then form, tied to the requirement's ID, only where a test or an
+acceptance check can be mapped to it.
+
+*Check:* review.
+
+### Documents by shape
+
+**Proposed.** The required documents scale with the project's
+[shape](../shapes/README.md). Every cell below is proposed, including the
+cells that only restate a decided rule for that shape.
+
+| Shape | `README.md`, `AGENTS.md` | Spec, architecture, ADRs | Quickstart, guides, examples (if consumed) | API reference (if consumed) |
+|---|---|---|---|---|
+| Library | Required | Required | Required | Required, from source comments |
+| Command-line tool | Required | Required | Required | Ask: whether the command reference (commands, exit codes) is the API reference |
+| Service | Required | Required | Required | Required |
+| Workflow | The host repository's | The host repository's | Workflows are the examples of their host | The host's |
+| Desktop or mobile app | Required | Required | Ask | Ask |
+| Agent plugin | Required | Required | Required | Ask: a plugin has no source comments to generate from |
+| Test harness | Required | Required | Required | Ask, as for a command-line tool |
+| Website | Required | Required as written, because it holds code; ask whether that is meant | Required as written if it is public; ask whether that is meant | Ask |
+| Documents only (no code) | Required | Not required | Not required | Not required |
+
+A repository with more than one shape meets the requirements of each.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+reports, never fails (`docs:shape`), reading each repository's shapes from
+[`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/blob/main/scripts/repo-kinds.txt).
+
+### Generator and hosting
+
+**Open: the owner chooses.** Which generator builds the API reference and the
+site for each language, and where they are hosted. Nothing is chosen here.
+These are the options that fit the tools already in use:
+
+| For | Already in use | Options |
+|---|---|---|
+| C++ API reference | Doxygen: every C++ repository runs `doxygen Doxyfile.lint` as a gate, and the [profile](../cpp/Doxyfile.lint) already writes HTML to the ignored `doxygen-lint-output/` ([cpp comments](../cpp/docs/comments.md#documentation-lint)) | (a) Doxygen HTML from a second, publishing profile. (b) Doxygen's output placed inside the site below. |
+| Lua API reference | None. Lua files take plain `--` comments ([lua style](../lua/docs/style.md#comments)) | (a) A hand-written reference, as centurion-engine's host surfaces are written today. (b) A generator not yet in use: ask before adding one. |
+| Python API reference | None. The contract lives in docstrings, unchecked ([python comments](../python/docs/comments.md)) | (a) `pydoc`, which ships with the CPython the [Python guide](../python/README.md) already requires. (b) A generator not yet in use: ask before adding one. |
+| Agent plugins | None. The Markdown is the product ([plugins](../plugins/README.md)) | The skills, agents and references rendered as pages by the site below. |
+| Swift | No guide yet | Ask when the Swift guide is written. |
+| The site | Hugo builds [locusipse.com](https://github.com/locusipse/locusipse.com), with no theme dependency | (a) A section of locusipse.com, built by its Hugo. (b) A Hugo site in each public repository. (c) Doxygen's HTML on its own, for a C++ repository. |
+| Hosting | GitHub Pages serves locusipse.com, deployed by a GitHub Actions workflow on every push to `main` | (a) locusipse.com, under its own domain. (b) Each public repository's own GitHub Pages site. |
+
+Only a public repository publishes ([Publishing](#publishing)), so a consumed
+private repository has nowhere to publish until it is public. That is a
+question in [adoption.md](adoption.md#questions-for-the-owner).
+
+*Check:* none until a choice is made. [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+reports a missing API reference, never fails (`docs:api-reference`).
 
 ## Where docs go
 
@@ -34,11 +250,25 @@
 |---|---|
 | What the repository is and how to start | `README.md` |
 | Rules and routing for agents and people working in it | `AGENTS.md` (`CLAUDE.md` links to it); see [agent-guides.md](agent-guides.md) |
-| Architecture, data model, CLI, dependencies, toolchain | `docs/<topic>.md` |
+| What the component does | Its spec ([Required documents](#required-documents)) |
+| Architecture, data model, CLI, dependencies, toolchain | `docs/<topic>.md`; the architecture document is `docs/architecture.md` (**proposed**) |
 | Decisions | `docs/adr/NNNN-<title>.md`, indexed in `docs/adr/README.md` |
+| Developer documentation, in a consumed repository | [Developer documentation](#developer-documentation) |
 | API contracts | In the code, in the form the language guide requires (Doxygen `///` for C++) |
 
 ## Sources
 
-From the locumipsum workspace guide and the guides of centurion-engine and
-planar, as of December 2026.
+The sections [Keeping docs current](#keeping-docs-current),
+[Writing](#writing) and [Where docs go](#where-docs-go) come from the
+locumipsum workspace guide and the guides of centurion-engine and planar, as
+of December 2026. The rules in [Layers](#layers), [Required
+documents](#required-documents), [Developer
+documentation](#developer-documentation), [Examples](#examples),
+[Publishing](#publishing), [Public repositories](#public-repositories) and
+[Diagrams](#diagrams) are the owner's decision of 2026-12-06; the default
+locations of the spec, the architecture document, the quickstart, the guides
+and the examples are **proposed**, because the owner named no path for them.
+Everything under [Proposed](#proposed) is **proposed**, and the generator and
+hosting are open. The options for them were read from the tools in use on
+2026-12-06: `cpp/Doxyfile.lint`, locusipse.com's `hugo.toml` and
+`.github/workflows/pages.yml`, and the Lua and Python guides.
