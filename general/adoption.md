@@ -11,6 +11,8 @@ when a standard changes or a repository adopts one.
 | planar | Python, Markdown plugins | [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
 | products | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | workspace | Shell | shell | `CLAUDE.md` links to `AGENTS.md` | — |
+| locusipse.com | Hugo templates, CSS, Python (`scripts/engrave.py`) | python, shell | `CLAUDE.md` links to `AGENTS.md` | No Hugo or web guide yet |
+| .github, .github-private | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | media-vault (`rdrsss`) | Swift | — (Swift guide to write) | `AGENTS.md` | — |
 
 Every repository follows [git](git.md) (sign-off on every commit, red test

@@ -1,7 +1,8 @@
 # Agent guides
 
-Every repository has an `AGENTS.md` at its root: the guide a coding agent
-(or a person) reads before working there. `CLAUDE.md` is a symlink to it
+Every repository has an `AGENTS.md` at its root, with no exceptions: code,
+documents, profile repositories and the website alike. It is the guide a
+coding agent (or a person) reads before working there. `CLAUDE.md` is a symlink to it
 (`ln -s AGENTS.md CLAUDE.md`), so Claude Code and Codex read the same file.
 Start from [templates/AGENTS.md](../templates/AGENTS.md).
 
@@ -23,6 +24,25 @@ Start from [templates/AGENTS.md](../templates/AGENTS.md).
    requirements (sign-off, red tests).
 6. **Verify before done**: the exact commands that must pass before an agent
    reports work done, such as `make test-all` and `make test PRESET=asan`.
+
+## Checked
+
+The workspace's `make check-guides` checks every repository it lists: a
+regular `AGENTS.md` file, `CLAUDE.md` a symlink to it, a context routing
+table, a link to project-standards, and a "before reporting work done" line.
+A new repository passes it before its first PR is merged.
+
+## Keeping it current
+
+The guide changes in the same change as what it describes:
+
+- a new top-level doc or directory gets a routing row;
+- a new or changed rule, command, layout or boundary updates the rules or
+  the verify line;
+- a standards change here lists the repositories it affects in
+  [adoption.md](adoption.md), and each one's guide is updated in its own PR.
+
+A guide that is out of date is a bug: fix it in the change that noticed it.
 
 ## Writing it
 
