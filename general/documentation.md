@@ -189,18 +189,14 @@ and the lower one is fixed:
 3. The architecture document.
 4. The README.
 
-How this fits the existing rule that Centurion's
-[direction](https://github.com/locusipse/centurion/blob/main/docs/direction.md)
-wins over products (products' `AGENTS.md`): the two rank different things.
-The order above ranks the documents inside one component repository. The
-existing rule ranks Centurion's direction above the product documents in
-products. On 2026-12-07 the owner placed
-direction.md in the PRD's layer: it is product content held in a component
-repository. What follows from that (whether it moves to products, and what
-becomes of the rule that it wins over products) is a question in
-[adoption.md](adoption.md#questions-for-the-owner). A disagreement found
-between any two documents is reported to the owner, as both rules already
-say.
+This order ranks the documents inside one component repository. Across
+repositories each layer answers its own questions
+([Layers](#layers)): the PRD and the other product documents in products
+are right about why, for whom and in what order; a component's ADRs, spec
+and architecture are right about what it does and how it is built. Until
+2026-12-07 Centurion's `docs/direction.md` held both and was ranked above
+products; the owner split it by layer on that date, and it is now a pointer.
+A disagreement found between any two documents is reported to the owner.
 
 *Check:* review.
 

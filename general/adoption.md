@@ -63,17 +63,13 @@ differs today; each one is the owner's to keep, change or drop
 | workspace | `git:conventional-subject` | 8 non-merge commits dated 2026-12-06 use a valid type and no (scope); the rule has no date yet (check ASK) | 2026-12-06 |
 | workspace | `git:sign-off` | 7 of 16 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | centurion-engine | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix, so make cpp-lint does not check the trailing underscore on public fields (check FAIL) | 2026-12-06 |
-| centurion-engine | `docs:diagrams` | docs/architecture.md has one layers diagram as a text block, no Mermaid, and no sequence or state diagram (rule 14 proposed; check REPORT) | 2026-12-06 |
 | centurion-engine | `docs:examples` | meets the examples rule (owner, 2026-12-07): 18 examples in src/examples/ build and run under make test-all; only the directory differs from the proposed default examples/ | 2026-12-06 |
 | centurion-engine | `docs:guides` | no docs/guides/; topic pages sit directly in docs/ (check FAIL) | 2026-12-06 |
-| centurion-engine | `docs:links` | 2 relative links do not resolve: docs/adr/0018-evaluation-leases.md:130 and src/examples/at-most-once/README.md:44 (check FAIL); the audit adds a stale anchor into docs/extraction-plan.md in ADR-0007 (lines 12, 194) and ADR-0008 (line 7) | 2026-12-06 |
+| centurion-engine | `docs:links` | docs/adr/0018-evaluation-leases.md:130 does not resolve, inside an accepted ADR, which is not edited (check FAIL) | 2026-12-06 |
 | centurion-engine | `docs:quickstart` | no docs/quickstart.md; README.md has a Quick start section (check FAIL) | 2026-12-06 |
-| centurion-engine | `docs:spec` | no document called a spec; the behaviour is in docs/cli.md, docs/protocol.md and docs/data-model.md; whether to index or rename them is open (question 3) | 2026-12-06 |
 | centurion-engine | `git:sign-off` | 15 of 36 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | centurion | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
-| centurion | `docs:architecture` | no docs/architecture.md; AGENTS.md:26 points at the engine one (rule 7, proposed location; check FAIL) | 2026-12-06 |
-| centurion | `docs:shape` | command-line-tool shape: spec and architecture absent; owner to say whether the engine command reference is the API reference (rule 16 proposed; check REPORT) | 2026-12-06 |
-| centurion | `docs:spec` | no docs/spec.md or docs/spec/ (rule 7, proposed location); docs/direction.md is product content, not the spec (owner, 2026-12-07); the old specs are superseded in docs/legacy/ (check FAIL) | 2026-12-06 |
+| centurion | `docs:shape` | command-line-tool shape: quickstart, guides and examples absent; owner to say whether the engine command reference is the API reference (rule 16 proposed; check REPORT) | 2026-12-06 |
 | centurion | `docs:quickstart` | consumed since the owner's answer of 2026-12-07; no docs/quickstart.md and no quickstart section in README.md (check FAIL) | 2026-12-07 |
 | centurion | `docs:guides` | consumed since 2026-12-07; no docs/guides/ (check FAIL) | 2026-12-07 |
 | centurion | `docs:examples` | consumed since 2026-12-07; no examples directory (check FAIL) | 2026-12-07 |
@@ -81,33 +77,19 @@ differs today; each one is the owner's to keep, change or drop
 | centurion | `git:conventional-subject` | all 11 non-merge commits since 2026-12-06 use type docs and no scope; the rule has no date yet | 2026-12-06 |
 | centurion | `git:sign-off` | 6 of 19 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | impulsor | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
-| impulsor | `docs:adr` | no docs/adr/; decisions are kept in prose in docs/engine.md and docs/handoff.md (check FAIL) | 2026-12-06 |
-| impulsor | `docs:adr-index` | no docs/adr/README.md (audit differs; the check reports no line) | 2026-12-06 |
-| impulsor | `docs:architecture` | no docs/architecture.md; docs/design.md plays that role (rule 7, proposed location; check FAIL) | 2026-12-06 |
-| impulsor | `docs:routing` | docs/prior-art.md is not in the AGENTS.md routing table (check FAIL); the audit also finds scenarios/session/README.md unrouted | 2026-12-06 |
-| impulsor | `docs:spec` | the spec is docs/requirements.md, behaviour plus its acceptance tests (owner, 2026-12-07); only the name differs from the proposed default docs/spec.md | 2026-12-06 |
 | impulsor | `git:sign-off` | 4 of 9 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
-| planar | `docs:adr` | no docs/adr/; decisions are in docs/methodology.md and in the external spec project (question 4; check FAIL) | 2026-12-06 |
-| planar | `docs:adr-index` | no docs/adr/README.md (audit differs; the check reports no line) | 2026-12-06 |
-| planar | `docs:diagrams` | docs/architecture.md has one flowchart and no sequence or state diagram for the task lifecycle or recovery (rule 14 proposed; check REPORT) | 2026-12-06 |
 | planar | `docs:examples` | no examples/; plugins/planar/examples/ holds one sample settings file (check FAIL) | 2026-12-06 |
 | planar | `docs:guides` | no docs/guides/ (check FAIL) | 2026-12-06 |
 | planar | `docs:quickstart` | no docs/quickstart.md; README.md has an Installation and status section (question 8; check FAIL) | 2026-12-06 |
-| planar | `docs:spec` | no docs/spec.md or docs/spec/; the specs live outside the repository in ~/.planar/projects/planar/ (question 2; check FAIL) | 2026-12-06 |
 | planar | `git:conventional-subject` | 3 of 4 non-merge commits since 2026-12-06 have no scope; the rule has no date yet | 2026-12-06 |
 | planar | `git:sign-off` | 3 of 7 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | products | `inbox:backlink` | centurion/inbox/2026-12-06-open-questions-settled.md names no document, so there is no back-link (check FAIL) | 2026-12-06 |
-| products | `inbox:destination` | one accepted inbox item, centurion/inbox/2026-12-06-open-questions-settled.md, names no destination document (check FAIL) | 2026-12-06 |
 | products | `pr-template` | no .github/pull_request_template.md | 2026-12-06 |
 | products | `git:no-ai-trailer` | 13 non-merge commits on main carry an AI co-author trailer; the rule has no date yet | 2026-12-06 |
 | products | `git:sign-off` | 5 of 29 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
-| locusipse.com | `docs:adr` | no docs/adr/; the decisions are recorded in AGENTS.md (check FAIL) | 2026-12-06 |
-| locusipse.com | `docs:adr-index` | no docs/adr/README.md (audit differs; the check reports no line) | 2026-12-06 |
-| locusipse.com | `docs:architecture` | no docs/architecture.md (rule 7, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `docs:examples` | no examples/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `docs:guides` | no docs/guides/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `docs:quickstart` | no docs/quickstart.md (rule 8, proposed location; check FAIL); applies if a public repository counts as consumed | 2026-12-06 |
-| locusipse.com | `docs:spec` | no docs/spec.md or docs/spec/ (rule 7, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `pr-template` | no .github/pull_request_template.md; .github/ holds only workflows/ | 2026-12-06 |
 | locusipse.com | `git:conventional-subject` | cde1ecd uses type docs with no scope; the rule has no date yet | 2026-12-06 |
 | locusipse.com | `git:sign-off` | 1 of 2 commits since 2026-12-06 is a Merge pull request commit made on GitHub and carries no sign-off | 2026-12-06 |
@@ -144,13 +126,13 @@ workspace's [`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/bl
 
 | Repository | Kind | Links its owning product | Spec | Architecture | ADRs and index |
 |---|---|---|---|---|---|
-| centurion-engine | Code; private; consumed (pinned by centurion and impulsor, and meant to be open source: owner, 2026-12-07) | Yes, Centurion, in `AGENTS.md` | No document called a spec | `docs/architecture.md` | `docs/adr/`, indexed in `docs/adr/README.md` |
-| centurion | Code; private; consumed (meant to be open source: owner, 2026-12-07) | Yes, Centurion, in `AGENTS.md` | No current one. `docs/legacy/product-spec.md` and `docs/legacy/tech-spec.md` are history. `docs/direction.md` is product content, the PRD's layer, held in a component repository (owner, 2026-12-07; question 11) | No current one. `docs/legacy/tech-spec.md` is history | `docs/adr/`, indexed in `docs/adr/README.md` |
-| impulsor | Code; private | Yes, Planar, in `AGENTS.md` | `docs/requirements.md`, its behaviour and acceptance tests (owner, 2026-12-07) | `docs/design.md` (components, host readers, outcomes, evidence) | No `docs/adr/` |
-| planar | Code; public; consumed | Yes, Planar, in `AGENTS.md` | Kept outside the repository, under `~/.planar/projects/planar/` | `docs/architecture.md` | No `docs/adr/` |
-| locusipse.com | Code (Hugo templates, `scripts/engrave.py`); public; consumed | No product named | None | None | No `docs/adr/` |
+| centurion-engine | Code; private; consumed (pinned by centurion and impulsor, and meant to be open source: owner, 2026-12-07) | Yes, Centurion, in `AGENTS.md` | `docs/spec.md`, the anchor, linking `cli.md`, `protocol.md`, `data-model.md`, `schema.md` and `use-cases.md` (2026-12-07) | `docs/architecture.md` | `docs/adr/`, indexed in `docs/adr/README.md`; ADR-0033 records the engine boundary |
+| centurion | Code; private; consumed (meant to be open source: owner, 2026-12-07) | Yes, Centurion, in `AGENTS.md` | `docs/spec.md` (2026-12-07). `docs/direction.md` is a pointer: its product content is in products, its build decisions in ADR-0062 to ADR-0070. `docs/legacy/` is history | `docs/architecture.md` (2026-12-07); `docs/substrate-roadmap.md` is the construction plan, its order and status are in products | `docs/adr/`, indexed in `docs/adr/README.md` |
+| impulsor | Code; private | Yes, Impulsor, its own product in products since 2026-12-07, in `AGENTS.md` | `docs/spec.md`, with `docs/requirements.md` folded in, linking `cli.md` and `scenario-api.md` (2026-12-07) | `docs/architecture.md`, with `docs/design.md` folded in (2026-12-07) | `docs/adr/`, indexed in `docs/adr/README.md` (2026-12-07) |
+| planar | Code; public; consumed | Yes, Planar, in `AGENTS.md` | `docs/spec.md`, linking `docs/methodology.md` and the plugin references; it names the working spec set under `~/.planar/projects/planar/`, which is not copied into the repository (2026-12-07) | `docs/architecture.md` | `docs/adr/`, indexed in `docs/adr/README.md` (2026-12-07) |
+| locusipse.com | Code (Hugo templates, `scripts/engrave.py`); public; consumed | Yes, company, in `AGENTS.md` (owner, 2026-12-07) | `docs/spec.md` (2026-12-07) | `docs/architecture.md` (2026-12-07) | `docs/adr/`, indexed in `docs/adr/README.md` (2026-12-07) |
 | workspace | Scripts; private. Whether it holds code in this sense is a question | Not a component | None | None | No `docs/adr/` |
-| products | Documents; private. Holds the PRDs, `centurion/prd.md` and `planar/prd.md` | Not a component | Not required | Not required | Not required |
+| products | Documents; private. Holds the PRDs, `centurion/prd.md`, `planar/prd.md` and `impulsor/prd.md` | Not a component | Not required | Not required | Not required |
 | project-standards, .github | Documents; public | Not components | Not required | Not required | Not required |
 | .github-private | Documents; private. Has no root `README.md`, only `profile/README.md` | Not a component | Not required | Not required | Not required |
 
@@ -158,7 +140,7 @@ workspace's [`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/bl
 
 | Repository | Developer documentation (if consumed) | Examples | Publishes | Public content | Mermaid |
 |---|---|---|---|---|---|
-| centurion-engine | Quickstart: sections of `README.md` ("Quick start", "Using it from your project"); no `docs/quickstart.md`. Guides: no `docs/guides/`. API reference: Doxygen `///` contracts, linted by `make doc-lint`, none generated | `src/examples/`, built and tested by `make test-all`; meets the examples rule (owner, 2026-12-07); only the name differs from the proposed `examples/` | No: private | Not public | `docs/data-model.md`; none in `docs/architecture.md` |
+| centurion-engine | Quickstart: sections of `README.md` ("Quick start", "Using it from your project"); no `docs/quickstart.md`. Guides: no `docs/guides/`. API reference: Doxygen `///` contracts, linted by `make doc-lint`, none generated | `src/examples/`, built and tested by `make test-all`; meets the examples rule (owner, 2026-12-07); only the name differs from the proposed `examples/` | No: private | Not public | `docs/data-model.md`; `docs/architecture.md`, six diagrams with four sequence diagrams (2026-12-07) |
 | centurion | Consumed (owner, 2026-12-07). Quickstart: none. Guides: none. API reference: none generated | No examples directory | No: private | Not public | Only in `docs/legacy/` |
 | impulsor | Not consumed | No examples directory; `scenarios/` holds scenario files | No: private | Not public | None |
 | planar | Quickstart: the "Installation and status" section of `README.md`; no `docs/quickstart.md`. Guides: no `docs/guides/`. API reference: none generated | No examples directory of code; `plugins/planar/examples/` holds a sample user configuration | No site | A search on 2026-12-06 for the words revenue, funding, competitor, investor and employer found none. Not otherwise reviewed | `docs/architecture.md`, `docs/methodology.md`, `docs/evals/`, `docs/formal/README.md` |
@@ -256,6 +238,12 @@ Also found while writing this:
 
 ## History
 
+- 2026-12-07: centurion-engine, centurion, impulsor, planar and locusipse.com
+  each gained `docs/spec.md`, an architecture document and an indexed
+  `docs/adr/` where they lacked them, and their product content moved to
+  products, each in its own pull request. Their Known differences for
+  `docs:spec`, `docs:architecture`, `docs:adr`, `docs:adr-index`,
+  `docs:routing` and `docs:diagrams` are removed.
 - 2026-12-07: [The spec](documentation.md#the-spec) is decided: `docs/spec.md`
   is the anchor and references specialized spec documents. Question 3 and
   the follow-up to question 11 are answered. Each repository is brought in
