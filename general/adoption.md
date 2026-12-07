@@ -174,7 +174,9 @@ and then the answer is written in the standard it changes.
 
 1. **Answered 2026-12-07.** `docs/requirements.md` is impulsor's spec: the
    PRD lives only in products, so it cannot be a PRD, and its content is
-   behaviour plus tests.
+   behaviour plus tests. It is folded into `docs/spec.md`
+   ([The spec](documentation.md#the-spec)). impulsor gets its own product
+   folder in products for its product content.
    *The question was:* **impulsor keeps a requirements document in its repository.**
    `docs/requirements.md` holds requirements and their acceptance tests, while
    the [layers](documentation.md#layers) put the PRD only in products. Is it
@@ -185,8 +187,12 @@ and then the answer is written in the standard it changes.
    ([plugins decision 9](../plugins/DECISIONS.md))?
 3. **Partly answered 2026-12-07.** impulsor's spec is `docs/requirements.md`
    (question 1). The engine's behaviour is in `docs/cli.md`,
-   `docs/protocol.md` and `docs/data-model.md`. **Still open:** index them as
-   the engine's spec, or rename them. *The question was:*
+   `docs/protocol.md` and `docs/data-model.md`. **Answered later on
+   2026-12-07:** every repository that holds code writes a `docs/spec.md` as
+   the spec's anchor; specialized documents such as `protocol.md` and
+   `data-model.md` stay and are referenced; a spec under another name, such
+   as impulsor's `requirements.md`, is folded in
+   ([The spec](documentation.md#the-spec)). *The question was:*
    **No repository has a document called a spec.** Which existing documents,
    if any, are the specs? Candidates: centurion-engine's `docs/cli.md`,
    `docs/protocol.md`, `docs/data-model.md` and `docs/use-cases.md`;
@@ -227,11 +233,12 @@ Also found while writing this:
 11. **Answered 2026-12-07, with a follow-up.** `direction.md` calls itself the
     canonical statement of what Centurion is for, so it is product content,
     the PRD's layer, held in a component repository; the PRD lives only in
-    products. **Still open:** what follows. Does it move to products, or is
-    it recorded as an exception? The workspace guide routes direction to
-    `repos/centurion/docs/direction.md` as the canonical copy, and products'
-    `AGENTS.md` says direction.md wins over products: both change with the
-    answer. *The question was:* **Where `direction.md` sits.** Which layer is centurion's
+    products. **Answered later on 2026-12-07:** it is split by layer. What
+    Centurion is for, for whom, in what order and its non-goals go to
+    products; decisions about how it is built become centurion's ADRs or its
+    architecture document; `direction.md` becomes a pointer. The workspace
+    guide and products' `AGENTS.md`, which call it canonical, change with it,
+    each in its own pull request. *The question was:* **Where `direction.md` sits.** Which layer is centurion's
     `docs/direction.md`, and where does it rank against an accepted ADR in
     the proposed [order of authority](documentation.md#order-of-authority)?
 12. **Partly answered 2026-12-07.** The inbox rules take effect on the date of
@@ -249,6 +256,10 @@ Also found while writing this:
 
 ## History
 
+- 2026-12-07: [The spec](documentation.md#the-spec) is decided: `docs/spec.md`
+  is the anchor and references specialized spec documents. Question 3 and
+  the follow-up to question 11 are answered. Each repository is brought in
+  line in its own pull request.
 - 2026-12-07: the owner answered questions 1, 7 and part of 3, 9, 11 and 12.
   impulsor's spec is `docs/requirements.md`; the engine's `src/examples/`
   meet the examples rule; centurion-engine and centurion are consumed, since

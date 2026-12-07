@@ -79,7 +79,7 @@ Every repository that holds code exposes:
 |---|---|---|
 | `README.md` | Repository root | Decided |
 | `AGENTS.md`, with `CLAUDE.md` linking to it | Repository root ([agent guides](agent-guides.md)) | Decided |
-| A spec | `docs/spec.md`, or `docs/spec/` for one in several files | **Proposed** |
+| A spec | `docs/spec.md`, the spec's anchor ([The spec](#the-spec)) | Decided |
 | An architecture document | `docs/architecture.md` | **Proposed** |
 | ADRs | `docs/adr/NNNN-<title>.md` | Decided |
 | The ADR index | `docs/adr/README.md` | Decided (from [Where docs go](#where-docs-go)) |
@@ -87,6 +87,29 @@ Every repository that holds code exposes:
 Which repositories hold code, which are public and which are consumed is
 kept in one workspace manifest,
 [`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/blob/main/scripts/repo-kinds.txt).
+
+### The spec
+
+**Decided** by the owner on 2026-12-07.
+
+- `docs/spec.md` is the main spec: the anchor for what the component does.
+  Every repository that holds code has one.
+- It states the component's behaviour in its own words, and references the
+  specialized spec documents that hold the detail of one area, such as the
+  engine's `docs/protocol.md` or `docs/data-model.md`. A specialized
+  document keeps its name and stays in use; the anchor links it and does not
+  copy it.
+- A document that is the spec under another name, and not a specialized
+  part of it, is folded into `docs/spec.md` completely, and the links to it
+  are updated (for example impulsor's `docs/requirements.md`).
+- The spec describes behaviour. Why the component exists, for whom and in
+  what order belong to the PRD in products ([Layers](#layers)); how it is
+  built belongs to the architecture document.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+(`docs:spec`) checks that `docs/spec.md` exists. That it is the anchor, that
+it links every specialized spec document, and that no other document is the
+spec under another name, is checked by review.
 
 *Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
 (`docs:readme`, `docs:agents`, `docs:spec`, `docs:architecture`, `docs:adr`,
