@@ -236,6 +236,13 @@ Also found while writing this:
   changed to follow them; each is applied in its own pull request. The inbox
   READMEs in products are brought in line with the status line in their own
   pull request.
+- 2026-12-06: [git](git.md) now lets a session merge a pull request on the
+  owner's explicit instruction, and requires a merged branch to be deleted on
+  the remote and locally. The repositories' guides still say "the owner
+  merges", which stays true as the default and needs no change. One document
+  differs: workspace's `docs/methodology.md` says sessions never merge, and
+  needs the exception added. No repository has "Automatically delete head
+  branches" turned on.
 - 2026-12-06: the C++ guide now says public fields take a trailing
   underscore, matching the engine and impulsor. centurion-engine's copy of
   the guide (`docs/conventions/`, from `rdrsss/conventions-cpp`) was replaced
