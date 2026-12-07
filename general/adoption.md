@@ -24,7 +24,7 @@ before every bug fix), [documentation](documentation.md) and
 
 The [shared PR template](../pr-templates/README.md) includes Verification for
 all changes (owner decision, 2026-12-07). Centurion, Centurion Explorer,
-centurion-engine and impulsor adopt it through repository-local copies.
+centurion-engine and impulsor have installed it in their repository-local templates.
 
 ## Rule dates
 
@@ -77,7 +77,6 @@ differs today; each one is the owner's to keep, change or drop
 | centurion | `docs:quickstart` | consumed since the owner's answer of 2026-12-07; no docs/quickstart.md and no quickstart section in README.md (check FAIL) | 2026-12-07 |
 | centurion | `docs:guides` | consumed since 2026-12-07; no docs/guides/ (check FAIL) | 2026-12-07 |
 | centurion | `docs:examples` | consumed since 2026-12-07; no examples directory (check FAIL) | 2026-12-07 |
-| centurion | `pr-template` | a repository-local template with the Verification section is pending adoption | 2026-12-06 |
 | centurion | `git:conventional-subject` | all 11 non-merge commits since 2026-12-06 use type docs and no scope; the rule has no date yet | 2026-12-06 |
 | centurion | `git:sign-off` | 6 of 19 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | impulsor | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
