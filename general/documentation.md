@@ -171,10 +171,10 @@ How this fits the existing rule that Centurion's
 wins over products (products' `AGENTS.md`): the two rank different things.
 The order above ranks the documents inside one component repository. The
 existing rule ranks Centurion's direction above the product documents in
-products. Where direction.md sits against an accepted ADR in the same
-repository is not settled: the workspace guide puts the direction first when
-a decision changes it, and direction.md defers engine semantics to the
-engine's ADRs. It is a question in
+products. On 2026-12-07 the owner placed
+direction.md in the PRD's layer: it is product content held in a component
+repository. What follows from that (whether it moves to products, and what
+becomes of the rule that it wins over products) is a question in
 [adoption.md](adoption.md#questions-for-the-owner). A disagreement found
 between any two documents is reported to the owner, as both rules already
 say.
