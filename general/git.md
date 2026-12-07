@@ -30,12 +30,15 @@
   names and no others. No kind of change merges automatically: not docs, and
   not inbox items.
 - Use the repository's PR template; new repositories copy
-  [templates/pull_request_template.md](../templates/pull_request_template.md)
+  [pr-templates/pull_request_template.md](../pr-templates/pull_request_template.md)
   to `.github/pull_request_template.md`.
 - One PR per repository. Work that spans repositories is one branch and one
   PR in each, linked to each other, each saying which must merge first.
 - Before marking a PR ready, run the repository's "verify before done"
-  command (named in its `AGENTS.md`) and say in the PR what you ran.
+  command (named in its `AGENTS.md`). In the PR’s Verification section,
+  describe what you ran and what you observed. Attach relevant artifacts to
+  the PR description and caption them. Include a screenshot or video from
+  the running application for visual changes (owner, 2026-12-07).
 
 ## After a merge
 

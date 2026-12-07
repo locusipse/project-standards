@@ -22,11 +22,9 @@ Every repository follows [git](git.md) (sign-off on every commit, red test
 before every bug fix), [documentation](documentation.md) and
 [agent guides](agent-guides.md).
 
-The shared PR template asks for a screenshot or video from the running
-application when a change is visual (owner decision, 2026-12-07).
-Centurion Explorer adopts the wording in its companion template PR.
-The existing centurion-engine and impulsor copies still use the earlier
-screenshot guidance.
+The [shared PR template](../pr-templates/README.md) includes Verification for
+all changes (owner decision, 2026-12-07). Centurion, Centurion Explorer,
+centurion-engine and impulsor adopt it through repository-local copies.
 
 ## Rule dates
 
@@ -79,7 +77,7 @@ differs today; each one is the owner's to keep, change or drop
 | centurion | `docs:quickstart` | consumed since the owner's answer of 2026-12-07; no docs/quickstart.md and no quickstart section in README.md (check FAIL) | 2026-12-07 |
 | centurion | `docs:guides` | consumed since 2026-12-07; no docs/guides/ (check FAIL) | 2026-12-07 |
 | centurion | `docs:examples` | consumed since 2026-12-07; no examples directory (check FAIL) | 2026-12-07 |
-| centurion | `pr-template` | no .github/pull_request_template.md; the organization .github repository has none either | 2026-12-06 |
+| centurion | `pr-template` | a repository-local template with the Verification section is pending adoption | 2026-12-06 |
 | centurion | `git:conventional-subject` | all 11 non-merge commits since 2026-12-06 use type docs and no scope; the rule has no date yet | 2026-12-06 |
 | centurion | `git:sign-off` | 6 of 19 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | impulsor | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
@@ -107,7 +105,7 @@ differs today; each one is the owner's to keep, change or drop
 | .github-private | `git:conventional-subject` | a0b94a4 and cdd9bdb use type docs with no scope; the rule has no date yet | 2026-12-06 |
 | .github-private | `git:sign-off` | 3 of 5 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | project-standards | `docs:links` | 7 relative links at templates/AGENTS.md:16-17 and templates/language-guide.md:19-23 point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
-| project-standards | `pr-template` | no .github/pull_request_template.md; templates/pull_request_template.md is the copy source | 2026-12-06 |
+| project-standards | `pr-template` | no .github/pull_request_template.md; pr-templates/pull_request_template.md is the copy source | 2026-12-06 |
 | project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
 | project-standards | `git:sign-off` | 2 of 8 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 
