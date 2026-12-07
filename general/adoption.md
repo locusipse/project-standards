@@ -22,6 +22,12 @@ Every repository follows [git](git.md) (sign-off on every commit, red test
 before every bug fix), [documentation](documentation.md) and
 [agent guides](agent-guides.md).
 
+The shared PR template asks for a screenshot or video from the running
+application when a change is visual (owner decision, 2026-12-07).
+Centurion Explorer adopts the wording in its companion template PR.
+The existing centurion-engine and impulsor copies still use the earlier
+screenshot guidance.
+
 ## Rule dates
 
 The date each rule took effect, for the rules the workspace checks apply by
