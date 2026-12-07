@@ -35,7 +35,10 @@
 - One PR per repository. Work that spans repositories is one branch and one
   PR in each, linked to each other, each saying which must merge first.
 - Before marking a PR ready, run the repository's "verify before done"
-  command (named in its `AGENTS.md`) and say in the PR what you ran.
+  command (named in its `AGENTS.md`). In the PR’s Verification section,
+  describe what you ran and what you observed. Attach relevant artifacts to
+  the PR description and caption them. Include a screenshot or video from
+  the running application for visual changes (owner, 2026-12-07).
 
 ## After a merge
 
