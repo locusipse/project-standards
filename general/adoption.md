@@ -50,8 +50,75 @@ name from the workspace's
 `workspace`. Rule is the key named in the rule's *Check* line, such as
 `docs:spec`. Since is the date the difference was recorded.
 
+The rows below were proposed by the first workspace audit on 2026-12-06
+(`make check-standards` and the workspace plugin's audit). They record what
+differs today; each one is the owner's to keep, change or drop
+([standards](standards.md#checks-detect-and-report)).
+
 | Repository | Rule | Difference | Since |
 |---|---|---|---|
+| workspace | `docs:links` | 9 relative links at AGENTS.md:26-34 point at repos/<name>/, which are untracked symlinks (check FAIL) | 2026-12-06 |
+| workspace | `docs:routing` | docs/move-from-locumipsum.md and docs/why-not-submodules.md are not in the AGENTS.md routing table (check FAIL) | 2026-12-06 |
+| workspace | `pr-template` | no .github/pull_request_template.md; git.md does not say whether an existing repository needs one (check REPORT) | 2026-12-06 |
+| workspace | `git:conventional-subject` | 8 non-merge commits dated 2026-12-06 use a valid type and no (scope); the rule has no date yet (check ASK) | 2026-12-06 |
+| workspace | `git:sign-off` | 7 of 16 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| centurion-engine | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix, so make cpp-lint does not check the trailing underscore on public fields (check FAIL) | 2026-12-06 |
+| centurion-engine | `docs:diagrams` | docs/architecture.md has one layers diagram as a text block, no Mermaid, and no sequence or state diagram (rule 14 proposed; check REPORT) | 2026-12-06 |
+| centurion-engine | `docs:examples` | no examples/; 18 examples live in src/examples/ and run under make test-all (check FAIL) | 2026-12-06 |
+| centurion-engine | `docs:guides` | no docs/guides/; topic pages sit directly in docs/ (check FAIL) | 2026-12-06 |
+| centurion-engine | `docs:links` | 2 relative links do not resolve: docs/adr/0018-evaluation-leases.md:130 and src/examples/at-most-once/README.md:44 (check FAIL); the audit adds a stale anchor into docs/extraction-plan.md in ADR-0007 (lines 12, 194) and ADR-0008 (line 7) | 2026-12-06 |
+| centurion-engine | `docs:quickstart` | no docs/quickstart.md; README.md has a Quick start section (check FAIL) | 2026-12-06 |
+| centurion-engine | `docs:spec` | no docs/spec.md or docs/spec/ (rule 7, proposed location); behaviour is spread over docs/cli.md, protocol.md, data-model.md and use-cases.md (check FAIL) | 2026-12-06 |
+| centurion-engine | `git:sign-off` | 15 of 36 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| centurion | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
+| centurion | `docs:architecture` | no docs/architecture.md; AGENTS.md:26 points at the engine one (rule 7, proposed location; check FAIL) | 2026-12-06 |
+| centurion | `docs:shape` | command-line-tool shape: spec and architecture absent; owner to say whether the engine command reference is the API reference (rule 16 proposed; check REPORT) | 2026-12-06 |
+| centurion | `docs:spec` | no docs/spec.md or docs/spec/ (rule 7, proposed location); docs/direction.md holds intent and decisions, the old specs are superseded in docs/legacy/ (check FAIL) | 2026-12-06 |
+| centurion | `pr-template` | no .github/pull_request_template.md; the organization .github repository has none either | 2026-12-06 |
+| centurion | `git:conventional-subject` | all 11 non-merge commits since 2026-12-06 use type docs and no scope; the rule has no date yet | 2026-12-06 |
+| centurion | `git:sign-off` | 6 of 19 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| impulsor | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
+| impulsor | `docs:adr` | no docs/adr/; decisions are kept in prose in docs/engine.md and docs/handoff.md (check FAIL) | 2026-12-06 |
+| impulsor | `docs:adr-index` | no docs/adr/README.md (audit differs; the check reports no line) | 2026-12-06 |
+| impulsor | `docs:architecture` | no docs/architecture.md; docs/design.md plays that role (rule 7, proposed location; check FAIL) | 2026-12-06 |
+| impulsor | `docs:routing` | docs/prior-art.md is not in the AGENTS.md routing table (check FAIL); the audit also finds scenarios/session/README.md unrouted | 2026-12-06 |
+| impulsor | `docs:spec` | no docs/spec.md or docs/spec/ (rule 7, proposed location); docs/requirements.md and docs/scenario-api.md may hold the behaviour layer (check FAIL) | 2026-12-06 |
+| impulsor | `git:sign-off` | 4 of 9 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| planar | `docs:adr` | no docs/adr/; decisions are in docs/methodology.md and in the external spec project (question 4; check FAIL) | 2026-12-06 |
+| planar | `docs:adr-index` | no docs/adr/README.md (audit differs; the check reports no line) | 2026-12-06 |
+| planar | `docs:diagrams` | docs/architecture.md has one flowchart and no sequence or state diagram for the task lifecycle or recovery (rule 14 proposed; check REPORT) | 2026-12-06 |
+| planar | `docs:examples` | no examples/; plugins/planar/examples/ holds one sample settings file (check FAIL) | 2026-12-06 |
+| planar | `docs:guides` | no docs/guides/ (check FAIL) | 2026-12-06 |
+| planar | `docs:quickstart` | no docs/quickstart.md; README.md has an Installation and status section (question 8; check FAIL) | 2026-12-06 |
+| planar | `docs:spec` | no docs/spec.md or docs/spec/; the specs live outside the repository in ~/.planar/projects/planar/ (question 2; check FAIL) | 2026-12-06 |
+| planar | `git:conventional-subject` | 3 of 4 non-merge commits since 2026-12-06 have no scope; the rule has no date yet | 2026-12-06 |
+| planar | `git:sign-off` | 3 of 7 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| products | `inbox:backlink` | centurion/inbox/2026-12-06-open-questions-settled.md names no document, so there is no back-link (check FAIL) | 2026-12-06 |
+| products | `inbox:destination` | one accepted inbox item, centurion/inbox/2026-12-06-open-questions-settled.md, names no destination document (check FAIL) | 2026-12-06 |
+| products | `pr-template` | no .github/pull_request_template.md | 2026-12-06 |
+| products | `git:no-ai-trailer` | 13 non-merge commits on main carry an AI co-author trailer; the rule has no date yet | 2026-12-06 |
+| products | `git:sign-off` | 5 of 29 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| locusipse.com | `docs:adr` | no docs/adr/; the decisions are recorded in AGENTS.md (check FAIL) | 2026-12-06 |
+| locusipse.com | `docs:adr-index` | no docs/adr/README.md (audit differs; the check reports no line) | 2026-12-06 |
+| locusipse.com | `docs:architecture` | no docs/architecture.md (rule 7, proposed location; check FAIL) | 2026-12-06 |
+| locusipse.com | `docs:examples` | no examples/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
+| locusipse.com | `docs:guides` | no docs/guides/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
+| locusipse.com | `docs:quickstart` | no docs/quickstart.md (rule 8, proposed location; check FAIL); applies if a public repository counts as consumed | 2026-12-06 |
+| locusipse.com | `docs:spec` | no docs/spec.md or docs/spec/ (rule 7, proposed location; check FAIL) | 2026-12-06 |
+| locusipse.com | `pr-template` | no .github/pull_request_template.md; .github/ holds only workflows/ | 2026-12-06 |
+| locusipse.com | `git:conventional-subject` | cde1ecd uses type docs with no scope; the rule has no date yet | 2026-12-06 |
+| locusipse.com | `git:sign-off` | 1 of 2 commits since 2026-12-06 is a Merge pull request commit made on GitHub and carries no sign-off | 2026-12-06 |
+| .github | `pr-template` | no .github/pull_request_template.md; AGENTS.md:5-6 and 23-25 keep it so on purpose, because a template in this repository becomes the organization default | 2026-12-06 |
+| .github | `git:conventional-subject` | both authored commits (53a91dc, 1d89bcf) omit the scope and 0433230 (web edit) is not in the form; the rule has no date yet | 2026-12-06 |
+| .github | `git:sign-off` | 3 of 7 commits since 2026-12-06 carry no sign-off: 2 Merge pull request commits made on GitHub, and 0433230 (a web edit) | 2026-12-06 |
+| .github-private | `docs:shape` | documents-only shape expects a root README.md; none is tracked, only profile/README.md; rule 16 is proposed (check REPORT) | 2026-12-06 |
+| .github-private | `pr-template` | no .github/pull_request_template.md; whether the organization default in .github supplies one was not checked | 2026-12-06 |
+| .github-private | `git:conventional-subject` | a0b94a4 and cdd9bdb use type docs with no scope; the rule has no date yet | 2026-12-06 |
+| .github-private | `git:sign-off` | 3 of 5 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
+| project-standards | `docs:links` | 7 relative links at templates/AGENTS.md:16-17 and templates/language-guide.md:19-23 point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
+| project-standards | `pr-template` | no .github/pull_request_template.md; templates/pull_request_template.md is the copy source | 2026-12-06 |
+| project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
+| project-standards | `git:sign-off` | 2 of 8 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 
 ## Documentation layers and developer documentation
 
