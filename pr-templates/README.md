@@ -13,6 +13,6 @@ cmp ../project-standards/pr-templates/pull_request_template.md .github/pull_requ
 ```
 
 Fill in **Verification** with what you ran and what happened. To attach evidence,
-drop the file into the PR description on GitHub. With the GitHub CLI, use
+drop the file into the PR description on GitHub. For screenshots and video, you can also use
 `gh pr edit --attach`, then check that the caption and attachment appear in the
 description. The [git guide](../general/git.md#pull-requests) defines the review rule.
