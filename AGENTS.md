@@ -12,6 +12,7 @@ files to copy into new repositories in `templates/`. See
 | What exists and what is still to write | [README.md](README.md#contents) |
 | A language's rules | That language's `README.md` (for example [cpp/README.md](cpp/README.md)) |
 | Project kinds and their layout in each language | [shapes/README.md](shapes/README.md) |
+| Pull request template, verification evidence and adoption | [pr-templates/README.md](pr-templates/README.md) |
 | Git, docs, agent guides | [general/](general/) |
 | How a standard is set, applied and checked; which workspace check enforces what | [general/standards.md](general/standards.md) |
 | How agent sessions hand work to each other (the inbox) | [general/inbox.md](general/inbox.md) |

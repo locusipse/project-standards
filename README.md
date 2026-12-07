@@ -25,6 +25,7 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 
 | Area | Guide | Status |
 |---|---|---|
+| Pull request template and adoption instructions | [pr-templates/](pr-templates/README.md) | Written |
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
 | Documentation: layers, required documents, developer documentation | [general/documentation.md](general/documentation.md) | Written; rules decided 2026-12-06, some proposed |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
