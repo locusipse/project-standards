@@ -236,8 +236,57 @@ Also found while writing this:
     [documents by shape](documentation.md#documents-by-shape) require one in
     every repository.
 
+Raised in pull request descriptions before 2026-12-07 and written here on
+that date, so they are not lost:
+
+14. **Merge commits and sign-off.** Are GitHub's "Merge pull request" commits
+    exempt from [sign-off](git.md)? They cause every `git:sign-off` known
+    difference above.
+15. **Which repositories need a PR template?** [git](git.md) says only that a
+    new repository copies one.
+16. **A scope in every commit subject?** [git](git.md) shows `type(scope):`;
+    most recent commits leave the scope out.
+17. **Whose sign-off?** Must `Signed-off-by` match the commit's author? The
+    check accepts any sign-off.
+18. **The day a rule takes effect.** An inbox item dated on that day counts
+    as after it. Is that right?
+19. **Where inbox back-links go.** A source column on each PRD requirement, a
+    separate line under it, or another place?
+20. **Committing digests.** The workspace's digests are ignored by git. Should
+    they be committed, and where?
+21. **Pruning worktrees of other tools.** `make prune APPLY=1` removes a merged
+    branch's worktree first, including worktrees made by other tools. Should
+    it skip those?
+22. **Two timeouts chosen without a source.** 10 seconds for the SSH probe in
+    `make setup`, 60 seconds for the Mermaid parser in `make check-docs`.
+23. **The workspace plugin's choices.** The docs and drift auditors run inside
+    `audit`; `change` uses general-purpose workers; `change` prunes only the
+    branches it has just merged. Confirm or change each.
+24. **More shared files.** Should `scripts/shared-files.txt` in the workspace
+    also list `.clangd`, the three `cmake/*.cmake` files, the PR template and
+    `Doxyfile.lint` (which differs everywhere today)?
+
+Raised by the documentation round of 2026-12-07:
+
+25. **An engine word in the engine's store.** centurion-engine ADR-0033 says
+    the engine never learns the words model, prompt, token or tool, but
+    `src/store` carries a `token_limit` key in budget provenance. Rename the
+    key, or qualify the rule?
+26. **Is planar's `docs/methodology.md` the spec under another name?** It
+    covers most of Planar's behaviour. Today `docs/spec.md` links it as a
+    specialized document; [The spec](documentation.md#the-spec) would fold it
+    in if it is the spec itself.
+27. **Public pages for private repositories.** Should locusipse.com keep a
+    project page for repositories that are still private?
+28. **centurion's `docs/documentation-guide.md`** (question 5) now
+    contradicts [The spec](documentation.md#the-spec): it names legacy
+    documents as the spec and says status changes in the component's
+    roadmap.
+
 ## History
 
+- 2026-12-07: questions 14 to 28 are written down: twelve raised only in
+  pull request descriptions, and four from the documentation round.
 - 2026-12-07: centurion-engine, centurion, impulsor, planar and locusipse.com
   each gained `docs/spec.md`, an architecture document and an indexed
   `docs/adr/` where they lacked them, and their product content moved to
