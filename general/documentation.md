@@ -79,7 +79,7 @@ Every repository that holds code exposes:
 |---|---|---|
 | `README.md` | Repository root | Decided |
 | `AGENTS.md`, with `CLAUDE.md` linking to it | Repository root ([agent guides](agent-guides.md)) | Decided |
-| A spec | `docs/spec.md`, or `docs/spec/` for one in several files | **Proposed** |
+| A spec | `docs/spec.md`, the spec's anchor ([The spec](#the-spec)) | Decided |
 | An architecture document | `docs/architecture.md` | **Proposed** |
 | ADRs | `docs/adr/NNNN-<title>.md` | Decided |
 | The ADR index | `docs/adr/README.md` | Decided (from [Where docs go](#where-docs-go)) |
@@ -87,6 +87,29 @@ Every repository that holds code exposes:
 Which repositories hold code, which are public and which are consumed is
 kept in one workspace manifest,
 [`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/blob/main/scripts/repo-kinds.txt).
+
+### The spec
+
+**Decided** by the owner on 2026-12-07.
+
+- `docs/spec.md` is the main spec: the anchor for what the component does.
+  Every repository that holds code has one.
+- It states the component's behaviour in its own words, and references the
+  specialized spec documents that hold the detail of one area, such as the
+  engine's `docs/protocol.md` or `docs/data-model.md`. A specialized
+  document keeps its name and stays in use; the anchor links it and does not
+  copy it.
+- A document that is the spec under another name, and not a specialized
+  part of it, is folded into `docs/spec.md` completely, and the links to it
+  are updated (for example impulsor's `docs/requirements.md`).
+- The spec describes behaviour. Why the component exists, for whom and in
+  what order belong to the PRD in products ([Layers](#layers)); how it is
+  built belongs to the architecture document.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+(`docs:spec`) checks that `docs/spec.md` exists. That it is the anchor, that
+it links every specialized spec document, and that no other document is the
+spec under another name, is checked by review.
 
 *Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
 (`docs:readme`, `docs:agents`, `docs:spec`, `docs:architecture`, `docs:adr`,
@@ -166,18 +189,14 @@ and the lower one is fixed:
 3. The architecture document.
 4. The README.
 
-How this fits the existing rule that Centurion's
-[direction](https://github.com/locusipse/centurion/blob/main/docs/direction.md)
-wins over products (products' `AGENTS.md`): the two rank different things.
-The order above ranks the documents inside one component repository. The
-existing rule ranks Centurion's direction above the product documents in
-products. Where direction.md sits against an accepted ADR in the same
-repository is not settled: the workspace guide puts the direction first when
-a decision changes it, and direction.md defers engine semantics to the
-engine's ADRs. It is a question in
-[adoption.md](adoption.md#questions-for-the-owner). A disagreement found
-between any two documents is reported to the owner, as both rules already
-say.
+This order ranks the documents inside one component repository. Across
+repositories each layer answers its own questions
+([Layers](#layers)): the PRD and the other product documents in products
+are right about why, for whom and in what order; a component's ADRs, spec
+and architecture are right about what it does and how it is built. Until
+2026-12-07 Centurion's `docs/direction.md` held both and was ranked above
+products; the owner split it by layer on that date, and it is now a pointer.
+A disagreement found between any two documents is reported to the owner.
 
 *Check:* review.
 
