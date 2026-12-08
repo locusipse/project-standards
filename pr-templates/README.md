@@ -4,6 +4,8 @@ The [default template](pull_request_template.md) is the source for each reposito
 `.github/pull_request_template.md`. Edit the source here first. Once it merges,
 copy it into each adopting repository and open a pull request there.
 
+The [organization default](https://github.com/locusipse/.github/blob/main/.github/pull_request_template.md) supplies this template when a repository has no local override.
+
 From an adopting repository with a current sibling checkout of project-standards:
 
 ```sh
