@@ -12,7 +12,18 @@ cp ../project-standards/pr-templates/pull_request_template.md .github/pull_reque
 cmp ../project-standards/pr-templates/pull_request_template.md .github/pull_request_template.md
 ```
 
-Fill in **Verification** with what you ran and what happened. To attach evidence,
-drop the file into the PR description on GitHub. For screenshots and video, you can also use
-`gh pr edit --attach`, then check that the caption and attachment appear in the
-description. The [git guide](../general/git.md#pull-requests) defines the review rule.
+In **Verification**, describe what you ran and caption the behavior each attachment shows.
+Capture PR-only screenshots and recordings in a temporary directory outside the checkout.
+Drop the files into the description editor on GitHub or upload them with the CLI:
+
+```sh
+gh pr edit 123 --attach '/tmp/demo.mp4'
+```
+
+Place the uploaded video URL on its own line below its caption in **Verification**.
+Use image Markdown with meaningful alt text for uploaded screenshots. Save and inspect
+the rendered description before marking the PR ready. The reviewer must be able to
+play the video and see the image there. A repository, release, download or external
+watch link alone does not meet this check. A README may link to the PR for the demo.
+Track media in Git only when it has a separate product, documentation or test-fixture
+purpose. The [git guide](../general/git.md#pull-requests) records the owner decision.
