@@ -18,6 +18,8 @@
   trailers.
 - Stage explicit paths. Don't use `git add -A` or `git add .`.
 - Sign off every commit with `git commit -s` (DCO), in every repository.
+  The merge commits GitHub makes when a pull request merges are exempt: they
+  add no code of their own.
 - **Bug fixes start with a red test**: commit a failing test first, with a
   subject starting `Red test:`, then the fix. This holds in every repository
   that has a test suite.
@@ -61,7 +63,8 @@ enforce the remote half in each repository; turning it on is **proposed**.
 The rules come from the guides of centurion-engine, impulsor and planar, and
 the locumipsum workspace guide, as of December 2026. centurion-engine and
 planar required sign-off, and centurion-engine required red tests; the owner
-made both rules org-wide on 2026-12-06. The `refactor` and `test` commit types
+made both rules org-wide on 2026-12-06. On 2026-12-08 the owner exempted GitHub's
+pull-request merge commits from sign-off. The `refactor` and `test` commit types
 and the one-PR-per-repository rule are additions that match current
 practice. The owner decided on 2026-12-06 that a session may merge a pull
 request on the owner's explicit instruction, that nothing merges
