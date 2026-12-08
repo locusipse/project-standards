@@ -8,7 +8,7 @@ every language.
 
 | Shape | What it is | Example | Layout |
 |---|---|---|---|
-| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | `centurion-workflow` in centurion-engine | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md) |
+| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | `centurion-workflow` in centurion-engine | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs) |
 | Library | Reusable code with no product rules in it, consumed by other targets or repositories. | centurion-engine's `src/libs/` | C++: [`src/libs/<library>/`](../cpp/docs/organization.md#where-code-belongs) |
 | Service | A long-running process: start up, serve requests or events, shut down cleanly. | `centuriond` (planned) | C++: [`src/services/<service>/`](../cpp/docs/organization.md#where-code-belongs) |
 | Workflow | A Lua script the engine runs and replays: steps, activity calls, a result. | centurion-engine `src/examples/` | Lua: [layouts](../lua/README.md#layout) |
