@@ -38,7 +38,9 @@
   command (named in its `AGENTS.md`). In the PR’s Verification section,
   describe what you ran and what you observed. Attach relevant artifacts to
   the PR description and caption them. Include a screenshot or video from
-  the running application for visual changes (owner, 2026-12-07).
+  the running application for visual changes (owner, 2026-12-07). Upload
+  PR-only verification media directly and keep it outside Git. Review the
+  saved description for inline images and playable videos (owner, 2026-12-08).
 
 ## After a merge
 
