@@ -100,6 +100,10 @@ differs today; each one is the owner's to keep, change or drop
 | .github-private | `git:conventional-subject` | a0b94a4 and cdd9bdb use type docs with no scope; the rule has no date yet | 2026-12-06 |
 | project-standards | `docs:links` | 7 relative links at templates/AGENTS.md:16-17 and templates/language-guide.md:19-23 point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
 | project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
+| centurion | `git:sign-off` | 3 non-merge commits on main since 2026-12-06 carry no sign-off: a373e67, 858a849, 83da02c | 2026-12-08 |
+| products | `git:sign-off` | 7 commits on main since 2026-12-06 carry no sign-off, 2 of them local merges of main into a branch: 3496b02, 76193d7, 8974f55, 11e58c9, 03d58f1, 8cc93b7, 23927dc | 2026-12-08 |
+| centurion-explorer | `git:sign-off` | 18 commits on main since 2026-12-06 carry no sign-off, 2 of them local merges of main into a branch: 9919bf2, e7148c8, f02e710, 7fb1f36, 13e2f31, 15037ee, 9440727, 4b53ede, 4ae9c35, 9a5c5ed, 68cc4b1, 3023442, 0be6604, 4924cc8, 8e0cb65, 553fbfc, 14ddebf, 2928e50 | 2026-12-08 |
+| product-workbench | `git:sign-off` | 2 commits on main since 2026-12-06 carry no sign-off: 62d146b, aff3b4f | 2026-12-08 |
 
 ## Documentation layers and developer documentation
 
@@ -284,6 +288,9 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-08: the owner keeps the unsigned non-merge commits on centurion,
+  products, centurion-explorer and product-workbench as known differences
+  rather than rewriting their default branches.
 - 2026-12-08: question 14 is answered: GitHub's pull-request merge commits
   are exempt from sign-off ([git](git.md)). The ten `git:sign-off` known
   differences that merge commits caused are removed.
