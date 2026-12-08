@@ -72,7 +72,6 @@ differs today; each one is the owner's to keep, change or drop
 |---|---|---|---|
 | workspace | `docs:links` | 9 relative links at AGENTS.md:26-34 point at repos/<name>/, which are untracked symlinks (check FAIL) | 2026-12-06 |
 | workspace | `docs:routing` | docs/move-from-locumipsum.md and docs/why-not-submodules.md are not in the AGENTS.md routing table (check FAIL) | 2026-12-06 |
-| workspace | `pr-template` | no .github/pull_request_template.md; git.md does not say whether an existing repository needs one (check REPORT) | 2026-12-06 |
 | workspace | `git:conventional-subject` | 8 non-merge commits dated 2026-12-06 use a valid type and no (scope); the rule has no date yet (check ASK) | 2026-12-06 |
 | workspace | `git:sign-off` | 7 of 16 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | centurion-engine | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix, so make cpp-lint does not check the trailing underscore on public fields (check FAIL) | 2026-12-06 |
@@ -96,24 +95,19 @@ differs today; each one is the owner's to keep, change or drop
 | planar | `git:conventional-subject` | 3 of 4 non-merge commits since 2026-12-06 have no scope; the rule has no date yet | 2026-12-06 |
 | planar | `git:sign-off` | 3 of 7 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | products | `inbox:backlink` | centurion/inbox/2026-12-06-open-questions-settled.md names no document, so there is no back-link (check FAIL) | 2026-12-06 |
-| products | `pr-template` | no .github/pull_request_template.md | 2026-12-06 |
 | products | `git:no-ai-trailer` | 13 non-merge commits on main carry an AI co-author trailer; the rule has no date yet | 2026-12-06 |
 | products | `git:sign-off` | 5 of 29 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | locusipse.com | `docs:examples` | no examples/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `docs:guides` | no docs/guides/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `docs:quickstart` | no docs/quickstart.md (rule 8, proposed location; check FAIL); applies if a public repository counts as consumed | 2026-12-06 |
-| locusipse.com | `pr-template` | no .github/pull_request_template.md; .github/ holds only workflows/ | 2026-12-06 |
 | locusipse.com | `git:conventional-subject` | cde1ecd uses type docs with no scope; the rule has no date yet | 2026-12-06 |
 | locusipse.com | `git:sign-off` | 1 of 2 commits since 2026-12-06 is a Merge pull request commit made on GitHub and carries no sign-off | 2026-12-06 |
-| .github | `pr-template` | no .github/pull_request_template.md; AGENTS.md:5-6 and 23-25 keep it so on purpose, because a template in this repository becomes the organization default | 2026-12-06 |
 | .github | `git:conventional-subject` | both authored commits (53a91dc, 1d89bcf) omit the scope and 0433230 (web edit) is not in the form; the rule has no date yet | 2026-12-06 |
 | .github | `git:sign-off` | 3 of 7 commits since 2026-12-06 carry no sign-off: 2 Merge pull request commits made on GitHub, and 0433230 (a web edit) | 2026-12-06 |
 | .github-private | `docs:shape` | documents-only shape expects a root README.md; none is tracked, only profile/README.md; rule 16 is proposed (check REPORT) | 2026-12-06 |
-| .github-private | `pr-template` | no .github/pull_request_template.md; whether the organization default in .github supplies one was not checked | 2026-12-06 |
 | .github-private | `git:conventional-subject` | a0b94a4 and cdd9bdb use type docs with no scope; the rule has no date yet | 2026-12-06 |
 | .github-private | `git:sign-off` | 3 of 5 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 | project-standards | `docs:links` | 7 relative links at templates/AGENTS.md:16-17 and templates/language-guide.md:19-23 point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
-| project-standards | `pr-template` | no .github/pull_request_template.md; pr-templates/pull_request_template.md is the copy source | 2026-12-06 |
 | project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
 | project-standards | `git:sign-off` | 2 of 8 commits since 2026-12-06 are Merge pull request commits made on GitHub and carry no sign-off | 2026-12-06 |
 
@@ -254,8 +248,10 @@ that date, so they are not lost:
 14. **Merge commits and sign-off.** Are GitHub's "Merge pull request" commits
     exempt from [sign-off](git.md)? They cause every `git:sign-off` known
     difference above.
-15. **Which repositories need a PR template?** [git](git.md) says only that a
-    new repository copies one.
+15. **PR template coverage (resolved 2026-12-08).** The organization
+    [default template](https://github.com/locusipse/.github/blob/main/.github/pull_request_template.md)
+    covers repositories without an override. The workspace inventory checks
+    local paths. Review verifies embedded evidence on individual PRs.
 16. **A scope in every commit subject?** [git](git.md) shows `type(scope):`;
     most recent commits leave the scope out.
 17. **Whose sign-off?** Must `Signed-off-by` match the commit's author? The
