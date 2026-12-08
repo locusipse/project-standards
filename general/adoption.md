@@ -62,6 +62,9 @@ name from the workspace's
 [`repos.txt`](https://github.com/locusipse/workspace/blob/main/repos.txt), or
 `workspace`. Rule is the key named in the rule's *Check* line, such as
 `docs:spec`. Since is the date the difference was recorded.
+A known difference for a git rule that lists commit hashes covers only those
+commits; any other commit that breaks the rule fails the check. One that
+lists none covers the rule for the whole repository.
 
 The rows below were proposed by the first workspace audit on 2026-12-06
 (`make check-standards` and the workspace plugin's audit). They record what
@@ -288,6 +291,8 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-08: a known difference for a git rule that lists commits covers
+  only those commits.
 - 2026-12-08: the owner keeps the unsigned non-merge commits on centurion,
   products, centurion-explorer and product-workbench as known differences
   rather than rewriting their default branches.
