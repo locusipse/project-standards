@@ -10,13 +10,17 @@ page says which repositories still differ.
 |---|---|---|---|---|
 | centurion-engine | C++, Lua | [cpp](../cpp/README.md), [lua](../lua/README.md), [shell](../shell/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | centurion | C++, Lua | cpp, lua, shell | `CLAUDE.md` links to `AGENTS.md` | — |
-| impulsor | C++, Lua | cpp, lua, shell | `CLAUDE.md` links to `AGENTS.md` | — |
-| planar | Python, Markdown plugins | [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
+| impulsor | C++, Lua; Zig compiler for vendored code | cpp, lua, shell, [Zig toolchain](../zig/README.md#toolchain-and-builds) | `CLAUDE.md` links to `AGENTS.md` | — |
+| planar | Zig, Python, Markdown plugins | [SQL migrations](sql-migrations.md), [zig](../zig/README.md), [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
 | products | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | workspace | Shell | shell | `CLAUDE.md` links to `AGENTS.md` | — |
 | locusipse.com | Hugo templates, CSS, Python (`scripts/engrave.py`) | python, shell | `CLAUDE.md` links to `AGENTS.md` | No Hugo or web guide yet |
 | .github, .github-private | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | media-vault (`rdrsss`) | Swift | — (Swift guide to write) | `AGENTS.md` | — |
+
+Planar adopts the [SQL migration standard](sql-migrations.md) in its native
+ledger change. Centurion-engine already embeds its paired migrations and
+owns its history table. SQLFluff adoption there still needs verification.
 
 Every repository follows [git](git.md) (sign-off on every commit, red test
 before every bug fix), [documentation](documentation.md) and
