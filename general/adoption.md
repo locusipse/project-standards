@@ -30,6 +30,11 @@ The [shared PR template](../pr-templates/README.md) includes Verification for
 all changes (owner decision, 2026-12-07). Centurion, Centurion Explorer,
 centurion-engine and impulsor have installed it in their repository-local templates.
 
+The owner extended verification on 2026-12-08 to require inline GitHub uploads
+for PR-only media. The rollout covers the organization default and the local
+templates in Centurion, Centurion Engine, Centurion Explorer, Forma, Impulsor
+and Product Workbench. Review checks the saved description.
+
 ## Rule dates
 
 The date each rule took effect, for the rules the workspace checks apply by
