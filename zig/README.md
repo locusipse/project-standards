@@ -1,21 +1,21 @@
 # Zig conventions
 
 Planar uses Zig for a standalone ledger executable. Impulsor uses the Zig
-compiler to build its vendored terminal library. Those projects pin the
-compiler independently.
+compiler to build its vendored terminal library. Each repository pins the latest stable compiler for reproducible builds.
 
 ## Toolchain and builds
 
-- **Observed.** Impulsor pins Zig 0.17.1 and fails configuration when the
-  compiler differs. Planar's native build checks the same version. Record
-  the exact compiler and target when reporting a passing build.
+- **Use the latest stable Zig release.** Keep an exact repository pin and
+  compare it with the latest stable entry on the [official releases page](https://ziglang.org/download/).
+  Verify the installed compiler against the pin during builds. Run the
+  upstream comparison in an online check so ordinary builds work offline.
+  When a stable release ships, update the pin and rerun the target tests.
 - **Shared build rule.** Pin and vendor or cache dependencies so the build
   can run offline. Keep third-party source separate from first-party Zig.
   Follow the [project shape rules](../shapes/README.md#rules-for-every-shape).
-- **Proposed.** Run `zig fmt --check` over first-party Zig files in the
-  verification target. The formatter takes its rules from the pinned Zig
-  toolchain. Planar uses this check. There is no organization-wide linter
-  configuration for Zig.
+- **Format and lint first-party Zig.** Run `zig fmt --check` and ZLint
+  with `--deny-warnings` in verification. Pin the lint tool in CI and
+  keep third-party code outside the first-party check.
 
 ## Command-line programs
 
@@ -35,7 +35,7 @@ actually ran.
 
 ## Sources
 
-The owner requested standalone tools and a Zig guide on December 8, 2026.
+The owner requested standalone tools and a Zig guide, the latest stable compiler and enforced Zig linting on December 8, 2026.
 The [Impulsor toolchain](https://github.com/locusipse/impulsor/blob/main/docs/toolchain.md#zig-and-libghostty-vt)
 records its compiler pin and dependency policy. The CLI layout, error and
 resource rules derive from the [shared shapes](../shapes/README.md).
