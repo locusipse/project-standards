@@ -85,6 +85,8 @@ differs today; each one is the owner's to keep, change or drop
 | centurion | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
 | centurion | `docs:shape` | command-line-tool shape: quickstart, guides and examples absent; owner to say whether the engine command reference is the API reference (rule 16 proposed; check REPORT) | 2026-12-06 |
 | planar | `zig:module-comment` | none of the 9 files in native/ opens with a `//!` comment (review) | 2026-12-09 |
+| planar | `zig:cli-etcli` | native/main.zig parses arguments by hand (`Options.parse`, 21 `eq(u8, arg, …)` branches) and writes its usage text by hand; the refactor onto etcli closes it (review) | 2026-12-09 |
+| planar | `zig:cli-handlers` | native/main.zig handles about 20 verbs itself, with no handlers/ directory; the same refactor closes it (review) | 2026-12-09 |
 | etcli-zig | `zig:pub-doc-comment` | on master, 40 of 125 top-level `pub` declarations in src/cli/ have a `///` comment; locusipse/etcli-zig#10 documents all of them, and this row goes when it merges (review) | 2026-12-09 |
 | centurion | `docs:quickstart` | consumed since the owner's answer of 2026-12-07; no docs/quickstart.md and no quickstart section in README.md (check FAIL) | 2026-12-07 |
 | centurion | `docs:guides` | consumed since 2026-12-07; no docs/guides/ (check FAIL) | 2026-12-07 |
@@ -294,6 +296,12 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-09: Zig gains a CLI layout ([zig cli](../zig/docs/cli.md)): parse
+  arguments with etcli; `main.zig` holds the configuration, builds the tree
+  and runs it; up to three verbs stay in `main.zig`, and from the fourth
+  each verb lives in `handlers/<domain>/`. Planar's `native/` CLI differs
+  until its refactor onto etcli; both differences are recorded under Known
+  differences.
 - 2026-12-09: Zig gains a comment guide ([zig comments](../zig/docs/comments.md)).
   Every Zig file opens with a `//!` comment, and every `pub` declaration of
   a library module has a `///` comment. Review checks both. Planar's

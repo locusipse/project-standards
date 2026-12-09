@@ -24,9 +24,12 @@ Doc comments (`//!`, `///`), doctests and the autodoc API reference:
 
 ## Command-line programs
 
-Apply the [CLI shape](../shapes/README.md#shape-specific-rules). Planar's
-entry point parses arguments, its SQLite module owns the C declarations and
-statement lifetimes, and its capture module owns receipt publication.
+Apply the [CLI shape](../shapes/README.md#shape-specific-rules). Parse
+arguments with etcli, and lay out the program as
+[docs/cli.md](docs/cli.md) says: `main.zig` holds the configuration, builds
+the command tree and runs it, and from the fourth verb each verb lives in
+`handlers/<domain>/`. In Planar, its SQLite module owns the C declarations
+and statement lifetimes, and its capture module owns receipt publication.
 Keep process resources explicit. Review ownership at C boundaries, including
 the lifetime of buffers supplied to SQLite. Use Zig error returns for expected
 failures and translate them into diagnostics and exit codes at the CLI boundary.
