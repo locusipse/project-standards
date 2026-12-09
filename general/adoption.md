@@ -87,7 +87,6 @@ differs today; each one is the owner's to keep, change or drop
 | planar | `zig:module-comment` | none of the 9 files in native/ opens with a `//!` comment (review) | 2026-12-09 |
 | planar | `zig:cli-etcli` | native/main.zig parses arguments by hand (`Options.parse`, 21 `eq(u8, arg, …)` branches) and writes its usage text by hand; the refactor onto etcli closes it (review) | 2026-12-09 |
 | planar | `zig:cli-handlers` | native/main.zig handles about 20 verbs itself, with no handlers/ directory; the same refactor closes it (review) | 2026-12-09 |
-| planar | `ci:manual-only` | .github/workflows/ledger.yml runs on pull requests touching the ledger and daily on a schedule (review) | 2026-12-09 |
 | centurion | `docs:quickstart` | consumed since the owner's answer of 2026-12-07; no docs/quickstart.md and no quickstart section in README.md (check FAIL) | 2026-12-07 |
 | centurion | `docs:guides` | consumed since 2026-12-07; no docs/guides/ (check FAIL) | 2026-12-07 |
 | centurion | `docs:examples` | consumed since 2026-12-07; no examples directory (check FAIL) | 2026-12-07 |
@@ -296,6 +295,10 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-09: the CI rules (`ci:manual-only`) leave these standards. How
+  workflows are triggered is an organization setting, kept with the
+  organization's other settings, and is no longer a standard here. planar's
+  known difference for it is removed.
 - 2026-12-09: etcli-zig documents every `pub` declaration
   (locusipse/etcli-zig#10) and runs its CI workflow by hand only
   (locusipse/etcli-zig#12), so its `zig:pub-doc-comment` and
