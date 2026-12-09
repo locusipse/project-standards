@@ -39,7 +39,7 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 | Shell | [shell/README.md](shell/README.md) | Written |
 | Agent plugins (skills, agents, manifests) | [plugins/README.md](plugins/README.md) | Written from planar; [open decisions](plugins/DECISIONS.md) |
 | Versioned SQL schemas and binary embedding | [general/sql-migrations.md](general/sql-migrations.md) | Decided 2026-12-08 |
-| Zig | [zig/README.md](zig/README.md) | Initial CLI and toolchain guide; proposed checks marked |
+| Zig | [zig/README.md](zig/README.md) | Initial CLI and toolchain guide, and a comment guide ([docs/comments.md](zig/docs/comments.md)); proposed checks marked |
 | Swift | — | To write, from media-vault |
 
 A language guide is written from the code we already have, not from scratch:

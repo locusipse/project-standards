@@ -17,6 +17,11 @@ compiler to build its vendored terminal library. Each repository pins the latest
   with `--deny-warnings` in verification. Pin the lint tool in CI and
   keep third-party code outside the first-party check.
 
+## Comments
+
+Doc comments (`//!`, `///`), doctests and the autodoc API reference:
+[docs/comments.md](docs/comments.md).
+
 ## Command-line programs
 
 Apply the [CLI shape](../shapes/README.md#shape-specific-rules). Planar's
