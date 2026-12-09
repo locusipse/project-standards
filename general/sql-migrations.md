@@ -32,6 +32,6 @@ one database can use separate history tables, as centurion-engine does.
 The owner adopted paired migrations, binary embedding and SQLFluff on
 December 8, 2026. The engine supplies the existing examples of paired
 scripts, build-time embedding and independently owned history.
-[Engine migrations](https://github.com/locusipse/centurion-engine/tree/master/migrations)
-· [Embedding generator](https://github.com/locusipse/centurion-engine/blob/master/cmake/embed-migrations.cmake)
-· [Schema ownership decision](https://github.com/locusipse/centurion-engine/blob/master/docs/adr/0005-engine-schema-ownership-and-sqlite-layer.md)
+[Engine migrations](https://github.com/locusipse/centurion-engine/tree/main/migrations)
+· [Embedding generator](https://github.com/locusipse/centurion-engine/blob/main/cmake/embed-migrations.cmake)
+· [Schema ownership decision](https://github.com/locusipse/centurion-engine/blob/main/docs/adr/0005-engine-schema-ownership-and-sqlite-layer.md)
