@@ -34,24 +34,27 @@ code, and no comments that repeat a name or narrate the next line.
 
 ## Module comments
 
-- **Proposed:** every file opens with a `//!` comment. etcli does this
-  today; Planar's `native/` doesn't yet. One or two sentences are enough
+- Every file opens with a `//!` comment (the owner's decision of
+  2026-12-09). etcli does this today; Planar's `native/` doesn't yet. One or two sentences are enough
   for an internal file. Say what the module owns, and what it refuses or
   never does:
   ```zig
   //! OS-isolated platform layer for the cli library.
   ```
+- *Check:* review (`zig:module-comment`). No tool checks it yet.
 - A program's `main.zig` names the commands it builds and points to the
   module that holds each one. For how a CLI's files are laid out, see the
   [command-line programs](../README.md#command-line-programs) section.
 
 ## Declarations
 
-- **Proposed:** every `pub` declaration of a library module has a `///`
-  comment. That includes functions, types, constants, fields and error set
+- Every `pub` declaration of a library module has a `///` comment (the
+  owner's decision of 2026-12-09). That includes functions, types, constants, fields and error set
   members. Write the comment on the definition. A re-export
   (`pub const Cmd = cmd.Cmd;`) needs its own comment only when it changes
   the name or the meaning.
+- *Check:* review (`zig:pub-doc-comment`); the check proposed under
+  [API reference](#api-reference) would automate it.
 - The first sentence states the result. The rest says what the signature
   can't. In Zig, that is usually:
 
@@ -136,8 +139,9 @@ code, and no comments that repeat a name or narrate the next line.
 ## Sources
 
 - The owner asked for a Zig comment guide to match the C++ and Python ones
-  on 2026-12-09. Every rule above marked **Proposed** waits on the owner's
-  decision.
+  on 2026-12-09, and decided the same day that every file opens with `//!`
+  and every `pub` declaration of a library module has `///`. Every rule
+  still marked **Proposed** waits on the owner's decision.
 - [Zig language reference: comments and doc comments](https://ziglang.org/documentation/0.17.1/#Comments)
   and the doctests and `-femit-docs` behaviour, checked against the pinned
   Zig 0.17.1 on 2026-12-09.
