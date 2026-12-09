@@ -27,7 +27,6 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 |---|---|---|
 | Pull request template and adoption instructions | [pr-templates/](pr-templates/README.md) | Written |
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
-| Continuous integration: workflows run only by hand | [general/ci.md](general/ci.md) | Decided 2026-12-09; deployment exception proposed |
 | Documentation: layers, required documents, developer documentation | [general/documentation.md](general/documentation.md) | Written; rules decided 2026-12-06, some proposed |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
 | Setting, applying and checking standards | [general/standards.md](general/standards.md) | Decided 2026-12-06 |
