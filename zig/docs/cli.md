@@ -75,9 +75,27 @@ in the next section.
   lists. Move all of them at once, so one program doesn't mix both layouts.
 
 *Check:* review (`zig:cli-handlers`).
-*Detect:* search: count the leaf commands (`.run = `) declared in each
-`main.zig`, then judgement: more than three, or a `handlers/` directory
-beside `main.zig` while `main.zig` still declares verbs. Examples: good
+*Detect:* search: every tracked `main.zig` with `pub fn main`, saying
+whether it imports etcli and, if it does, how many `.run = ` lines it has.
+A program not on etcli yet has no `.run = ` to count, so it is listed for
+the reader to count its verbs:
+```sh
+for f in $(git ls-files '*main.zig'); do
+  grep -q 'pub fn main' "$f" || continue
+  if grep -Eq '@import\("(cli|etcli)"\)' "$f"; then
+    echo "$f: on etcli, $(grep -c '\.run = ' "$f") .run in main.zig"
+  else
+    echo "$f: not on etcli"
+  fi
+done
+```
+then judgement: more than three verbs declared in `main.zig` or in the
+file that holds its tree (a `.run` set by the helper that attaches handler
+files is not a verb), or a `handlers/` directory beside `main.zig` while
+`main.zig` still declares verbs; for a program not on etcli, more than three
+verbs in its hand-written dispatch. On Planar at `9a5149d` it lists
+`native/main.zig: not on etcli`, which dispatches about 20 verbs; the first
+version of this line counted only `.run = ` and missed it. Examples: good
 `etcli-zig:examples/quickstart.zig:16` (two verbs, in `main`), good
 `etcli-zig:examples/organized/main.zig:29` (four verbs, in handler files).
 

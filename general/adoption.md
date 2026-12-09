@@ -11,6 +11,7 @@ page says which repositories still differ.
 | centurion-engine | C++, Lua | [cpp](../cpp/README.md), [lua](../lua/README.md), [shell](../shell/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | centurion | C++, Lua | cpp, lua, shell | `CLAUDE.md` links to `AGENTS.md` | — |
 | impulsor | C++, Lua; Zig compiler for vendored code | cpp, lua, shell, [Zig toolchain](../zig/README.md#toolchain-and-builds) | `CLAUDE.md` links to `AGENTS.md` | — |
+| etcli-zig | Zig | [zig](../zig/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | planar | Zig, Python, Markdown plugins | [SQL migrations](sql-migrations.md), [zig](../zig/README.md), [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
 | products | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | workspace | Shell | shell | `CLAUDE.md` links to `AGENTS.md` | — |
@@ -295,6 +296,10 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-09: etcli-zig, the Zig CLI library, joins the table above; it
+  follows the Zig standards. The `zig:cli-handlers` *Detect:* line now also
+  lists a `main.zig` that doesn't use etcli yet, which the refactor scan of
+  Planar missed.
 - 2026-12-09: the CI rules (`ci:manual-only`) leave these standards. How
   workflows are triggered is an organization setting, kept with the
   organization's other settings, and is no longer a standard here. planar's
