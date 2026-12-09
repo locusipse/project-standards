@@ -75,6 +75,39 @@ Each check prints one line per repository and rule, with the rule's key
 (for example `docs:spec`). The key is the one named in the rule's *Check*
 line, and the one [adoption.md](adoption.md) uses.
 
+## How a rule says where it is broken
+
+**Proposed.** A rule that code can break may carry a *Detect:* line beside
+its *Check:* line. *Check:* says what enforces the rule; *Detect:* says how
+to find the places that may break it, so the workspace can list candidates
+to refactor. It gives one of:
+
+- **lint**: the tool and the rule's name, such as
+  `lint: clang-tidy readability-identifier-naming`;
+- **search**: a ripgrep pattern and the files it runs on, such as
+  `` search: `^pub (fn|const|var) ` in `src/**/*.zig` ``, or a short
+  command where one pattern can't say it;
+- **judgement**: the files the rule applies to, which a reader must judge
+  one by one, such as `judgement: every docs/spec.md`.
+
+A search may end with `then judgement: …` when its matches still need a
+reader, for example to skip false positives. An optional
+`Examples:` names a place in our own code that breaks the rule and one that
+follows it, as `repository:path:line`.
+
+```markdown
+*Check:* review (`zig:module-comment`).
+*Detect:* search: Zig files whose first line that is not blank or SPDX
+does not start with `//!`. Examples: bad `planar:native/main.zig:1`, good
+`etcli-zig:src/cli/app.zig:1`.
+```
+
+A match is a candidate, not a failure: *Check:* still decides whether the
+rule is broken, and the owner chooses what to do
+([checks detect and report](#checks-detect-and-report)).
+
+*Check:* review.
+
 ## Sources
 
 The owner's decision of 2026-12-06 set the three rules above. They extend
@@ -82,3 +115,8 @@ two rules this repository already had: changes reach the repositories through
 [adoption.md](adoption.md) ([AGENTS.md](../AGENTS.md#rules)), and a
 repository records its exceptions in its own guide
 ([README.md](../README.md#using-these-standards-in-a-repository)).
+
+The owner asked on 2026-12-09 for the workspace to search the repositories
+for code that breaks a rule and list candidates to refactor. *Detect:*
+lines are the format that search reads; they stay **proposed** until the
+owner decides them.
