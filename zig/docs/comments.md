@@ -70,7 +70,8 @@ code, and no comments that repeat a name or narrate the next line.
   (`src/**/*.zig`, leaving out `main.zig` and test files), keeping each
   match whose previous line does not start with `///`:
   ```sh
-  awk 'FNR == 1 { prev = "" }
+  awk 'FILENAME ~ /(^|\/)main\.zig$|_test\.zig$/ { nextfile }
+       FNR == 1 { prev = "" }
        /^pub (fn|const|var) / && prev !~ /^[[:space:]]*\/\/\// { print FILENAME ":" FNR }
        { prev = $0 }' $(git ls-files 'src/*.zig')
   ```
