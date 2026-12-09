@@ -1,7 +1,7 @@
 # Workflows
 
-The engine's [host surfaces](https://github.com/locusipse/centurion-engine/blob/master/docs/cli.md#host-surfaces)
-and [ADRs](https://github.com/locusipse/centurion-engine/blob/master/docs/adr/README.md)
+The engine's [host surfaces](https://github.com/locusipse/centurion-engine/blob/main/docs/cli.md#host-surfaces)
+and [ADRs](https://github.com/locusipse/centurion-engine/blob/main/docs/adr/README.md)
 define what a script can call. These rules say how to call it so that replay
 holds.
 
