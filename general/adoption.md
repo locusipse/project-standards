@@ -19,6 +19,14 @@ page says which repositories still differ.
 | .github, .github-private | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | media-vault (`rdrsss`) | Swift | — (Swift guide to write) | `AGENTS.md` | — |
 
+Every repository follows [dependencies](dependencies.md) (decided
+2026-12-09). centurion and impulsor already pin their first-party
+dependencies as `extern/` submodules. Planar adds etcli-zig at
+`extern/etcli-zig` in its move onto etcli
+([spec](https://github.com/locusipse/planar/blob/docs/cli-on-etcli-spec/specs/cli-on-etcli/v1/prd.md)).
+centurion-engine's `.gitignore` still lists the unused `external/` cache, to
+remove in its next build change.
+
 Planar adopts the [SQL migration standard](sql-migrations.md) in its native
 ledger change. Centurion-engine already embeds its paired migrations and
 owns its history table. SQLFluff adoption there still needs verification.

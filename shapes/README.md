@@ -36,8 +36,10 @@ Scripts that glue these together follow the [shell guide](../shell/README.md).
 - **A green command proves the work ran.** Each repository names the command
   that must pass before work is reported done, and that command fails if
   the tests it means to run were not found or not run.
-- **Builds are reproducible.** Dependencies are pinned and vendored or
-  cached. Nothing on the build machine decides what the project means.
+- **Builds are reproducible.** Dependencies are pinned: third-party code
+  committed under `vendor/`, locusipse repositories as submodules under
+  `extern/` ([dependencies](../general/dependencies.md)). Nothing on the
+  build machine decides what the project means.
 
 ## Shape-specific rules
 
