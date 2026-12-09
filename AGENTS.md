@@ -14,6 +14,7 @@ files to copy into new repositories in `templates/`. See
 | Project kinds and their layout in each language | [shapes/README.md](shapes/README.md) |
 | Pull request template, verification evidence and adoption | [pr-templates/README.md](pr-templates/README.md) |
 | SQL migration naming, embedding and lint | [SQL migrations](general/sql-migrations.md) |
+| CI workflows and their triggers (manual only) | [CI](general/ci.md) |
 | Git, docs, agent guides | [general/](general/) |
 | How a standard is set, applied and checked; which workspace check enforces what | [general/standards.md](general/standards.md) |
 | How agent sessions hand work to each other (the inbox) | [general/inbox.md](general/inbox.md) |
