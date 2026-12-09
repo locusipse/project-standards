@@ -85,7 +85,7 @@ differs today; each one is the owner's to keep, change or drop
 | centurion | `shared:.clang-tidy` | differs from cpp/.clang-tidy in 4 lines: it lacks PublicMemberCase and PublicMemberSuffix (check FAIL) | 2026-12-06 |
 | centurion | `docs:shape` | command-line-tool shape: quickstart, guides and examples absent; owner to say whether the engine command reference is the API reference (rule 16 proposed; check REPORT) | 2026-12-06 |
 | planar | `zig:module-comment` | none of the 9 files in native/ opens with a `//!` comment (review) | 2026-12-09 |
-| etcli-zig | `zig:pub-doc-comment` | 40 of 125 top-level `pub` declarations in src/cli/ have a `///` comment; part of the rest are re-exports in root.zig, which need none (review) | 2026-12-09 |
+| etcli-zig | `zig:pub-doc-comment` | on master, 40 of 125 top-level `pub` declarations in src/cli/ have a `///` comment; locusipse/etcli-zig#10 documents all of them, and this row goes when it merges (review) | 2026-12-09 |
 | centurion | `docs:quickstart` | consumed since the owner's answer of 2026-12-07; no docs/quickstart.md and no quickstart section in README.md (check FAIL) | 2026-12-07 |
 | centurion | `docs:guides` | consumed since 2026-12-07; no docs/guides/ (check FAIL) | 2026-12-07 |
 | centurion | `docs:examples` | consumed since 2026-12-07; no examples directory (check FAIL) | 2026-12-07 |
