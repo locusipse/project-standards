@@ -19,7 +19,9 @@ where things are and how they were made.
 
 To place a new project: pick its shape in [shapes/](shapes/README.md), open
 the language guide, copy its configs and the templates, and write the
-repository's `AGENTS.md` from [the template](templates/AGENTS.md).
+repository's `AGENTS.md` from [the template](templates/AGENTS.md), its README from
+[templates/repository-README.md](templates/repository-README.md) and, when it is
+public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING.md).
 
 ## Contents
 
@@ -27,7 +29,7 @@ repository's `AGENTS.md` from [the template](templates/AGENTS.md).
 |---|---|---|
 | Pull request template and adoption instructions | [pr-templates/](pr-templates/README.md) | Written |
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
-| Documentation: layers, required documents, developer documentation | [general/documentation.md](general/documentation.md) | Written; rules decided 2026-12-06, some proposed |
+| Documentation: layers, required documents, developer documentation, repository files, the README, tone | [general/documentation.md](general/documentation.md) | Written; rules decided 2026-12-06 and 2026-12-09, some proposed |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
 | Setting, applying and checking standards | [general/standards.md](general/standards.md) | Decided 2026-12-06 |
 | Handing work between sessions (the inbox) | [general/inbox.md](general/inbox.md) | Decided 2026-12-06 |
