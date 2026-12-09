@@ -42,6 +42,17 @@ code, and no comments that repeat a name or narrate the next line.
   //! OS-isolated platform layer for the cli library.
   ```
 - *Check:* review (`zig:module-comment`). No tool checks it yet.
+- *Detect:* search: every tracked `*.zig` file whose first line that is
+  not blank or an `// SPDX-` line does not start with `//!`. One command
+  lists them:
+  ```sh
+  awk 'FNR == 1 { done = 0 }
+       !done && NF && !/^\/\/ SPDX-/ { done = 1; if ($0 !~ /^\/\/!/) print FILENAME }' \
+    $(git ls-files '*.zig')
+  ```
+  Examples: bad `planar:native/main.zig:1`, good
+  `etcli-zig:src/cli/app.zig:1`. (The *Detect:* format is
+  [proposed](../../general/standards.md#how-a-rule-says-where-it-is-broken).)
 - A program's `main.zig` names the commands it builds and points to the
   module that holds each one. For how a CLI's files are laid out, see the
   [command-line programs](../README.md#command-line-programs) section.
@@ -55,6 +66,20 @@ code, and no comments that repeat a name or narrate the next line.
   the name or the meaning.
 - *Check:* review (`zig:pub-doc-comment`); the check proposed under
   [API reference](#api-reference) would automate it.
+- *Detect:* search: `^pub (fn|const|var) ` in a library's modules
+  (`src/**/*.zig`, leaving out `main.zig` and test files), keeping each
+  match whose previous line does not start with `///`:
+  ```sh
+  awk 'FNR == 1 { prev = "" }
+       /^pub (fn|const|var) / && prev !~ /^[[:space:]]*\/\/\// { print FILENAME ":" FNR }
+       { prev = $0 }' $(git ls-files 'src/*.zig')
+  ```
+  then judgement: drop plain re-exports (`pub const Cmd = cmd.Cmd;`) that
+  keep the name and meaning, and read nested `pub` fields and error set
+  members, which the search doesn't reach. Examples: bad
+  `etcli-zig:src/cli/artifacts.zig` at `dcb116e` (12 matches), good
+  `etcli-zig:src/cli/cmd.zig` at the same commit (none). (Format
+  [proposed](../../general/standards.md#how-a-rule-says-where-it-is-broken).)
 - The first sentence states the result. The rest says what the signature
   can't. In Zig, that is usually:
 
