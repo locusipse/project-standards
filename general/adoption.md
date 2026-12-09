@@ -49,6 +49,7 @@ owner gives the date. Never fill in a date no source gives.
 |---|---|---|
 | `git:sign-off` | 2026-12-06 | [git](git.md#sources): the owner made it org-wide on 2026-12-06. centurion-engine and planar required it earlier, from a date no source gives. Observed: the first commit carrying a sign-off is `d2781c7` (2026-11-29) in centurion-engine and `f690cae` (2026-11-14) in planar; that dates the practice, not the rule |
 | `git:conventional-subject` | — | [git](git.md#commits): taken from the repositories' guides as of December 2026; none gives a date. Ask the owner |
+| `git:branch-prefix` | 2026-12-09 | [git](git.md#branches): the owner's decision of 2026-12-09. Branches are not history, so the check reports names outside the set and never fails |
 | `git:no-ai-trailer` | — | [git](git.md#commits): taken from the repositories' guides as of December 2026; none gives a date. Ask the owner |
 | `inbox:destination` | 2026-12-06 | [inbox](inbox.md#sources): the owner's decision of 2026-12-06 that every status other than `new` names its destination or its reason |
 | `inbox:backlink` | 2026-12-06 | [inbox](inbox.md#sources): the same decision, that the destination links back to the item |
@@ -291,6 +292,11 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-09: branch prefixes are `feat/`, `fix/`, `ref/`, `docs/`,
+  `test/`, `build/` and `spike/` ([git](git.md#branches)); `chore/` and the
+  `chore` commit type are gone, and `build` is a commit type. Existing
+  branches keep their names. The workspace check reports branch names
+  outside the set and does not fail on them.
 - 2026-12-08: a known difference for a git rule that lists commits covers
   only those commits.
 - 2026-12-08: the owner keeps the unsigned non-merge commits on centurion,
