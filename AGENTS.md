@@ -15,6 +15,7 @@ files to copy into new repositories in `templates/`. See
 | Pull request template, verification evidence and adoption | [pr-templates/README.md](pr-templates/README.md) |
 | SQL migration naming, embedding and lint | [SQL migrations](general/sql-migrations.md) |
 | Git, docs, agent guides | [general/](general/) |
+| Which files a repository has, what goes in the README and in `docs/`, tone | [Repository files](general/documentation.md#repository-files), [Tone](general/documentation.md#tone) |
 | How a standard is set, applied and checked; which workspace check enforces what | [general/standards.md](general/standards.md) |
 | How agent sessions hand work to each other (the inbox) | [general/inbox.md](general/inbox.md) |
 | Which repository follows which commit, and known differences | [general/adoption.md](general/adoption.md) |

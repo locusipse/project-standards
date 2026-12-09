@@ -2,8 +2,10 @@
 
 How we keep documents current, how we write them, which documents each
 repository has and where they go. The rules under [Layers](#layers) to
-[Diagrams](#diagrams) were **decided** by the owner on 2026-12-06. The rules
-under [Proposed](#proposed) are **proposed** until the owner confirms them.
+[Diagrams](#diagrams) were **decided** by the owner on 2026-12-06, and
+[Tone](#tone) and [Repository files](#repository-files) on 2026-12-09. The
+rules under [Proposed](#proposed) are **proposed** until the owner confirms
+them.
 Where each repository stands against them is in
 [adoption.md](adoption.md#documentation-layers-and-developer-documentation).
 
@@ -46,6 +48,26 @@ rest is checked by review.
 
 *Check:* review.
 
+### Tone
+
+**Decided** by the owner on 2026-12-09.
+
+The reader is in the repository because they want what is in it. Tell them
+what it is, what state it is in and how to use it, and stop.
+
+- Write in a moderately academic register: precise, plain and to the point.
+  State facts and limits; do not persuade.
+- No sales pitch, anywhere: no superlatives ("powerful", "blazing fast",
+  "seamless", "best-in-class"), no promises about how the reader will feel,
+  no calls to action, no exclamation marks, no emoji in prose.
+- Compare with alternatives only to say what differs, with evidence, never
+  to rank.
+- Say what something does not do as plainly as what it does.
+
+*Check:* review. [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+reports, never fails, the marketing words and exclamation marks it finds in
+`README.md` and `docs/` (`docs:tone`).
+
 ## Layers
 
 Each kind of question has one layer of documents that answers it.
@@ -82,7 +104,7 @@ Every repository that holds code exposes:
 | A spec | `docs/spec.md`, the spec's anchor ([The spec](#the-spec)) | Decided |
 | An architecture document | `docs/architecture.md` | **Proposed** |
 | ADRs | `docs/adr/NNNN-<title>.md` | Decided |
-| The ADR index | `docs/adr/README.md` | Decided (from [Where docs go](#where-docs-go)) |
+| The ADR index | `docs/adr/README.md` | Decided (from [docs/](#docs)) |
 
 Which repositories hold code, which are public and which are consumed is
 kept in one workspace manifest,
@@ -174,6 +196,131 @@ builds and runs them, and that snippets come from them, is checked by review.
 parses every Mermaid block where a Mermaid parser is installed, and says so
 where none is (`docs:mermaid`). Where a diagram would help is review.
 
+## Repository files
+
+**Decided** by the owner on 2026-12-09. Every repository uses the same files
+in the same places, so a reader who knows one knows them all.
+
+### The root
+
+The root holds these documents and no others:
+
+| File | Holds | Required in |
+|---|---|---|
+| `README.md` | The front page ([The README](#the-readme)) | Every repository |
+| `AGENTS.md`, with `CLAUDE.md` linking to it | Rules and routing for agents and people working in it ([agent guides](agent-guides.md)) | Every repository |
+| `LICENSE` | The licence; GitHub detects it only at the root | Every public repository |
+| `CHANGELOG.md` | What changed in each release, newest first, with an `## Unreleased` section | Every repository that tags releases |
+| `CONTRIBUTING.md` | How someone outside contributes ([CONTRIBUTING](#contributing)) | Every public repository that holds code |
+
+`CODE_OF_CONDUCT.md` and `SECURITY.md` are kept once for the organization
+([Community files](#community-files)). Every other document goes in `docs/`.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+fails on a missing required file (`docs:license`, `docs:changelog`,
+`docs:contributing`) and on any other Markdown file at the root
+(`docs:root-files`).
+
+### The README
+
+The README is the front page, not the manual. It says what the repository
+is, what state it is in, how to start, and where everything else is. It has
+these parts, in this order:
+
+1. `# <name>`, then one paragraph: what it is and what it is for, in plain
+   terms ([Tone](#tone)).
+2. `## Status`: what works today, what does not, and the date. Not in a
+   repository without code.
+3. `## Getting started`: how to install or build it and one first use,
+   taken from `examples/` where there is one. Not in a repository without
+   code.
+4. `## Documentation`: a table linking the documents in `docs/` a reader
+   needs, the spec first. This table is the index of `docs/`; there is no
+   `docs/README.md`.
+5. `## License`: one line naming the licence and linking `LICENSE`. Only
+   where there is a `LICENSE`.
+
+Other sections may come between 3 and 4 when a reader needs them before the
+documentation (requirements, a short layout table). The README stays under
+300 lines. Feature tours, full command or API references, architecture,
+roadmaps and history go in `docs/` and are linked.
+
+A template is in [templates/repository-README.md](../templates/repository-README.md).
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+fails when a required section is missing or out of order
+(`docs:readme-sections`) and when the README is over 300 lines
+(`docs:readme-length`). Whether each part holds only its own content is
+review.
+
+### CONTRIBUTING
+
+`CONTRIBUTING.md` is short and specific to the repository:
+
+- The prerequisites: the pinned toolchain and optional tools.
+- How to build and test: it links the "verify before reporting done"
+  commands in `AGENTS.md` rather than repeating them, so they have one
+  source.
+- The pull request rules: one change per pull request, a branch named by
+  intent, the CHANGELOG entry, the verification result.
+- Where to report a bug, and that security issues go by the
+  [security policy](#community-files).
+
+A template is in [templates/CONTRIBUTING.md](../templates/CONTRIBUTING.md).
+
+*Check:* review.
+
+### Community files
+
+`CODE_OF_CONDUCT.md` and `SECURITY.md` live once, in the organization's
+public [`.github`](https://github.com/locusipse/.github) repository. GitHub
+shows them in every repository that has no file of its own, so they are the
+same everywhere by construction.
+
+A repository keeps its own `SECURITY.md` only to add what is specific to it,
+such as the scope of its attack surface, and its own `CODE_OF_CONDUCT.md`
+never.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+fails when `.github` lacks either file (`docs:community`) and reports a
+repository's own copy (`docs:community`); whether a copy adds anything is
+review.
+
+### docs/
+
+Everything a reader needs beyond the README is in `docs/`:
+
+| Kind | Location |
+|---|---|
+| What the component does | `docs/spec.md` and the specialized spec documents it links ([The spec](#the-spec)) |
+| How it is built | `docs/architecture.md` (**proposed** location) |
+| Why a choice was made | `docs/adr/NNNN-<title>.md`, indexed in `docs/adr/README.md` |
+| Developer documentation, in a consumed repository | `docs/quickstart.md`, `docs/guides/`, the generated API reference ([Developer documentation](#developer-documentation)) |
+| One topic in depth: data model, CLI, dependencies, toolchain, release | `docs/<topic>.md` |
+| API contracts | In the code, in the form the language guide requires (Doxygen `///` for C++) |
+
+*Check:* the layer and developer documentation checks above;
+`docs:routing` for registration.
+
+### Dated working material
+
+Assessments, reviews of a pull request, handoffs, session notes, plans and
+eval results describe a moment, not the component. They do not go in a
+component repository:
+
+- Eval and test-run results, and assessments of a run, go in
+  [product-workbench](https://github.com/locusipse/product-workbench).
+- Handoffs, plans and open items go in the owning product's inbox in
+  [products](https://github.com/locusipse/products)
+  ([the inbox pattern](inbox.md)), or in the work ledger.
+- What stays true after the moment passes becomes an ADR, a spec section or
+  a guide.
+
+*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+fails on a tracked directory or file under `docs/` named for dated material
+(`assessments`, `reviews`, `handoff`, `notes`, `plans`, `sessions`)
+(`docs:dated`).
+
 ## Proposed
 
 Nothing in this section is decided. A check reports these rules and never
@@ -264,22 +411,10 @@ question in [adoption.md](adoption.md#questions-for-the-owner).
 *Check:* none until a choice is made. [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
 reports a missing API reference, never fails (`docs:api-reference`).
 
-## Where docs go
-
-| Kind | Location |
-|---|---|
-| What the repository is and how to start | `README.md` |
-| Rules and routing for agents and people working in it | `AGENTS.md` (`CLAUDE.md` links to it); see [agent-guides.md](agent-guides.md) |
-| What the component does | Its spec ([Required documents](#required-documents)) |
-| Architecture, data model, CLI, dependencies, toolchain | `docs/<topic>.md`; the architecture document is `docs/architecture.md` (**proposed**) |
-| Decisions | `docs/adr/NNNN-<title>.md`, indexed in `docs/adr/README.md` |
-| Developer documentation, in a consumed repository | [Developer documentation](#developer-documentation) |
-| API contracts | In the code, in the form the language guide requires (Doxygen `///` for C++) |
-
 ## Sources
 
 The sections [Keeping docs current](#keeping-docs-current),
-[Writing](#writing) and [Where docs go](#where-docs-go) come from the
+[Writing](#writing) and the [docs/](#docs) table come from the
 locumipsum workspace guide and the guides of centurion-engine and planar, as
 of December 2026. The rules in [Layers](#layers), [Required
 documents](#required-documents), [Developer
@@ -288,6 +423,11 @@ documentation](#developer-documentation), [Examples](#examples),
 [Diagrams](#diagrams) are the owner's decision of 2026-12-06; the default
 locations of the spec, the architecture document, the quickstart, the guides
 and the examples are **proposed**, because the owner named no path for them.
+[Tone](#tone) and [Repository files](#repository-files) are the owner's
+decision of 2026-12-09: the README is a front page under about 300 lines,
+the code of conduct and security policy live once in `.github`,
+`CONTRIBUTING.md` links the guide's commands, dated material leaves the
+component repositories, and the tone is direct and never a sales pitch.
 Everything under [Proposed](#proposed) is **proposed**, and the generator and
 hosting are open. The options for them were read from the tools in use on
 2026-12-06: `cpp/Doxyfile.lint`, locusipse.com's `hugo.toml` and
