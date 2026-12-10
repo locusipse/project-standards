@@ -160,7 +160,7 @@ A component repository, one that holds a product's code, keeps:
 |---|---|
 | `README.md` | Repository root ([The README](#the-readme)) |
 | `AGENTS.md`, with `CLAUDE.md` linking to it, built from the [component template](../templates/AGENTS.md) | Repository root ([agent guides](agent-guides.md)). It links the owning product's spec folder in products, so an agent in the code finds the spec in one hop |
-| Developer documentation, generated from the product's specs and the code | Served as the repository's GitHub Pages site ([Developer documentation](#developer-documentation)) |
+| Developer documentation, generated from the product's specs and the code | Served as the repository's GitHub Pages site once the repository is public ([Developer documentation](#developer-documentation), [Publishing](#publishing)) |
 | Tests and evals | Beside the code they exercise. A page on how the repository is tested is generated from the product's verification strategy |
 
 It keeps no spec, architecture document or ADR of its own. Each product
@@ -215,7 +215,8 @@ checks the agent guide itself.
 **Decided** by the owner on 2026-12-09: a component repository's developer
 documentation is generated from its product's specs in products and from the
 code, not maintained by hand, and served as the repository's GitHub Pages
-site. The specs stay the single source of truth, so nothing is written
+site. GitHub Pages is generated only for a public repository, so a private
+one publishes nothing until it is public ([Publishing](#publishing)). The specs stay the single source of truth, so nothing is written
 twice. How it is generated and published, and what it may publish from the
 private products repository, is a separate proposal, still open
 ([generator and hosting](#generator-and-hosting)). Until that is decided, a
@@ -471,8 +472,8 @@ reports, never fails (`docs:shape`), reading each repository's shapes from
 builds the developer documentation and the API reference for each language,
 the shared theme, when the sites regenerate and go live, and what they may
 publish from the private products repository. The owner decided on
-2026-12-09 that each component repository's developer documentation is
-served as its own GitHub Pages site, which settles hosting option (b) below;
+2026-12-09 that each public component repository's developer documentation
+is served as its own GitHub Pages site, which settles hosting option (b) below;
 the rest is not chosen here. These are the options that fit the tools
 already in use:
 
@@ -487,11 +488,9 @@ already in use:
 | The site | Hugo builds [locusipse.com](https://github.com/locusipse/locusipse.com), with no theme dependency | (a) A section of locusipse.com, built by its Hugo. (b) A Hugo site in each public repository. (c) Doxygen's HTML on its own, for a C++ repository. |
 | Hosting | GitHub Pages serves locusipse.com, deployed by a GitHub Actions workflow on every push to `main` | (a) locusipse.com, under its own domain. (b) Each public repository's own GitHub Pages site. |
 
-Only a public repository publishes ([Publishing](#publishing)), so a consumed
-private repository has nowhere to publish until it is public, while the
-decision of 2026-12-09 serves every component repository's developer
-documentation as its GitHub Pages site. Both are questions in
-[adoption.md](adoption.md#questions-for-the-owner).
+Only a public repository publishes ([Publishing](#publishing)): GitHub Pages
+is generated only for public repositories (owner, 2026-12-09), so a consumed
+private repository publishes nothing until it is public.
 
 *Check:* none until a choice is made. [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
 reports a missing API reference, never fails (`docs:api-reference`).

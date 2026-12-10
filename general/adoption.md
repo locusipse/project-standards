@@ -361,12 +361,11 @@ Raised by the documentation round of 2026-12-07:
     documents as the spec and says status changes in the component's
     roadmap.
 
-29. **Publishing from private repositories.** [Publishing](documentation.md#publishing)
-    lets only a public repository publish, while the decision of 2026-12-09
-    serves every component repository's developer documentation as its
-    GitHub Pages site. Does the second replace the first, or does a private
-    repository wait until it is public? Proposal 0002 is to settle what the
-    sites may publish.
+29. **Answered 2026-12-09.** Publishing from private repositories: GitHub
+    Pages is generated only for public repositories, so
+    [Publishing](documentation.md#publishing) stands and a private
+    component repository publishes nothing until it is public. Proposal
+    0002 settles what the public sites may publish.
 30. **Names in products.** Partly answered 2026-12-09: the folders are
     `specs/`, `architecture/`, `verification/` and `adrs/` in every product,
     `prd.md` stays a file, and the anchor is `specs/spec.md`. Still
