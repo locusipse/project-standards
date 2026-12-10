@@ -1,7 +1,7 @@
 # Lua conventions
 
-How we write Lua: workflows and Lua activities that run on
-[centurion-engine](https://github.com/locusipse/centurion-engine), and the
+How we write Lua: workflows and Lua activities that run on the
+organization's workflow engine, a private component repository, and the
 libraries they load. Every Lua file we have runs inside the engine's sandbox,
 so these rules are about **replay** as much as style. The engine's own docs
 are the authority on what the host surface offers; this guide says how we use
@@ -30,11 +30,11 @@ it.
 
 | Shape | Layout | Example |
 |---|---|---|
-| Workflow beside the C++ that hosts it | `src/<area>/<name>.lua`, next to the activities it calls and their `*.t.cpp` tests | centurion-engine `src/examples/branch-and-loop/review.lua` |
-| Workflow bundle | `.../bundles/<bundle>/main.lua`, plus modules in the same directory | centurion-engine `src/examples/fan-out/bundles/scan/main.lua` |
-| Lua activity and its modules | `<name>.lua` beside the host code, modules returned as tables | centurion-engine `src/examples/lua-activity/` |
-| Library prepended to scripts | `lua/<project>.lua` at the repository root | impulsor `lua/impulsor.lua` |
-| Scenario or job written as data plus Lua | `scenarios/<scenario>/<step>.lua` with its `config.json` | impulsor `scenarios/t071/` |
+| Workflow beside the C++ that hosts it | `src/<area>/<name>.lua`, next to the activities it calls and their `*.t.cpp` tests | The engine's `src/examples/branch-and-loop/review.lua` |
+| Workflow bundle | `.../bundles/<bundle>/main.lua`, plus modules in the same directory | The engine's `src/examples/fan-out/bundles/scan/main.lua` |
+| Lua activity and its modules | `<name>.lua` beside the host code, modules returned as tables | The engine's `src/examples/lua-activity/` |
+| Library prepended to scripts | `lua/<project>.lua` at the repository root | The terminal library's scenario library, `lua/<project>.lua` |
+| Scenario or job written as data plus Lua | `scenarios/<scenario>/<step>.lua` with its `config.json` | The terminal library's `scenarios/t071/` |
 
 Which of the first two layouts to use for a new workflow is open: see
 [DECISIONS.md](DECISIONS.md).

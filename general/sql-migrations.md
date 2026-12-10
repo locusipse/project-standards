@@ -11,7 +11,7 @@ The migrator verifies the applied versions and the SHA-384 digest of each
 applied up script before changing the schema. Commit the schema change and
 its history row in the same transaction. Use the SQLx metadata format for
 interoperation with its CLI. Components that independently own schemas in
-one database can use separate history tables, as centurion-engine does.
+one database can use separate history tables, as the workflow engine does.
 
 ## Distribution and verification
 
@@ -30,8 +30,7 @@ one database can use separate history tables, as centurion-engine does.
 ## Sources
 
 The owner adopted paired migrations, binary embedding and SQLFluff on
-December 8, 2026. The engine supplies the existing examples of paired
-scripts, build-time embedding and independently owned history.
-[Engine migrations](https://github.com/locusipse/centurion-engine/tree/main/migrations)
-· [Embedding generator](https://github.com/locusipse/centurion-engine/blob/main/cmake/embed-migrations.cmake)
-· [Schema ownership decision](https://github.com/locusipse/centurion-engine/blob/main/docs/adr/0005-engine-schema-ownership-and-sqlite-layer.md)
+December 8, 2026. The workflow engine, a private component repository,
+supplies the existing examples of paired scripts, build-time embedding and
+independently owned history: its `migrations/` directory, its CMake
+embedding generator and the decision record on its schema ownership.

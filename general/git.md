@@ -22,13 +22,13 @@
   or issue number when there is one (`feat/child-runs`,
   `docs/adr-0025-shared-commands`). A branch of a change carries its change
   ID; **proposed** form: the description starts `p-<number>-`
-  (`docs/p-53-centralize-specs`) ([changes](changes.md#the-change-id)).
+  (`docs/p-53-centralize-specs`).
   The proposal's own branch is named before its number exists and carries
   none.
 - Never commit to a repository's default branch. The only exception is the
   first commit of a new, empty repository.
 
-*Check:* `make check-standards` in the workspace reports, as `git:branch-prefix`,
+*Check:* the organization's `check-standards` reports, as `git:branch-prefix`,
 each remote branch made on or after 2026-12-09 whose prefix is not in the
 table. It never fails: older branches keep their names.
 
@@ -38,7 +38,8 @@ table. It never fails: older branches keep their names.
   clone another session may be using, and never in a second clone of the
   repository.
 - Put the worktree where the repository's guide says. Where it says nothing,
-  put it in the workspace's `.worktrees/` directory, which git ignores, as
+  put it in the `.worktrees/` directory of the organization's tooling
+  checkout, which git ignores, as
   `.worktrees/<repo>-<branch with / replaced by ->`
   (`.worktrees/planar-ref-cli-on-etcli`).
 - Never put a worktree inside a directory a tool owns, such as the work
@@ -47,11 +48,12 @@ table. It never fails: older branches keep their names.
   until the branch merges or is dropped.
 - Scratch files, such as logs, screenshots, recordings, drafts of pull
   request bodies and throwaway scripts, go in the session's own scratch
-  directory, or in the workspace's `reports/` (ignored by git) when they
+  directory, or in the `reports/` directory of the organization's tooling
+  checkout (ignored by git) when they
   must outlast the session. They never go in a repository, a worktree or
   `.ledger/`. Evidence a reviewer needs goes in the pull request.
 
-*Check:* review. `make prune` in the workspace lists the worktrees of merged
+*Check:* review. The organization's `prune` command lists the worktrees of merged
 branches.
 
 ## Commits
@@ -73,10 +75,11 @@ branches.
 ## Pull requests
 
 - Open a **draft** PR. The owner reviews and merges.
-- Every change starts with a proposal in products, and the title of each of
+- Every change starts with a proposal in the product repository, and the
+  title of each of
   its pull requests starts with its change ID:
-  `P-53 docs(standards): move specs into products`
-  ([changes](changes.md)). The code pull requests merge first and the
+  `P-53 docs(standards): move specs into the product repository`
+  (the organization's tooling guide holds the change process). The code pull requests merge first and the
   proposal's last.
 - A session merges a pull request only when the owner tells it to merge that
   pull request, in that session. The instruction covers the pull requests it
@@ -118,8 +121,8 @@ branches.
   as soon as that one merges.
 - A worktree whose pull request was closed without merging, and its branch,
   go only on the owner's go-ahead: `-d` refuses them, which is the point.
-- A sweep of other sessions' worktrees and branches (`make prune APPLY=1` in
-  the workspace) runs only on the owner's go-ahead, and only on what is
+- A sweep of other sessions' worktrees and branches (the organization's
+  `prune` command with `APPLY=1`) runs only on the owner's go-ahead, and only on what is
   merged: a worktree may belong to a session still working.
 - Never delete a branch that is not merged, or one another session is using.
 
@@ -128,9 +131,10 @@ enforce the remote half in each repository; turning it on is **proposed**.
 
 ## Sources
 
-The rules come from the guides of centurion-engine, impulsor and planar, and
-the locumipsum workspace guide, as of December 2026. centurion-engine and
-planar required sign-off, and centurion-engine required red tests; the owner
+The rules come from the guides of planar and of two private component
+repositories, and from the organization's tooling guide, as of December
+2026. planar and one of those repositories required sign-off, and that
+repository required red tests; the owner
 made both rules org-wide on 2026-12-06. On 2026-12-08 the owner exempted GitHub's
 pull-request merge commits from sign-off. The `refactor` and `test` commit types
 and the one-PR-per-repository rule are additions that match current

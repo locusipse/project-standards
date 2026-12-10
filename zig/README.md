@@ -1,7 +1,7 @@
 # Zig conventions
 
-Planar uses Zig for a standalone ledger executable. Impulsor uses the Zig
-compiler to build its vendored terminal library. Each repository pins the latest stable compiler for reproducible builds.
+Planar uses Zig for a standalone ledger executable. A private component
+repository uses the Zig compiler to build a vendored terminal library. Each repository pins the latest stable compiler for reproducible builds.
 
 ## Toolchain and builds
 
@@ -47,7 +47,7 @@ actually ran.
 ## Sources
 
 The owner requested standalone tools and a Zig guide, the latest stable compiler and enforced Zig linting on December 8, 2026.
-The [Impulsor toolchain](https://github.com/locusipse/impulsor/blob/main/docs/toolchain.md#zig-and-libghostty-vt)
-records its compiler pin and dependency policy. The CLI layout, error and
+That private repository's toolchain document records its compiler pin and
+dependency policy. The CLI layout, error and
 resource rules derive from the [shared shapes](../shapes/README.md).
 Planar's native ledger is the first application of the proposed CLI checks.

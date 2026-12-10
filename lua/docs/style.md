@@ -4,7 +4,7 @@
 
 - Indent with two spaces. No tabs.
 - Keep lines to 120 columns. Comments in short example scripts may wrap
-  earlier; impulsor's library uses the full width.
+  earlier; the terminal library's scenario library uses the full width.
 - Strings use double quotes. Use single quotes only to avoid escaping.
 - Table constructors have a space inside the braces and after each comma:
   `{ outcome = outcome, reason = reason }`. Long tables put one field per line
@@ -17,12 +17,12 @@
 | Kind | Convention | Example |
 |---|---|---|
 | Locals, functions, parameters, table fields | `snake_case` | `send_window`, `expect_kind` |
-| Module-level state | `snake_case`, prefixed with the module when it could clash | `impulsor_config` |
+| Module-level state | `snake_case`, prefixed with the module when it could clash | `scenario_config` |
 | Method tables | `<thing>_methods`, methods called with `:` | `chat_methods:launch()` |
 | Constants | `snake_case` locals; no `ALL_CAPS` | `duration_units` |
 | Unused values | `_` | `for _, kind in ipairs(kinds)` |
 
-Single capital letters for chats in impulsor scenarios (`local A = chat("A")`)
+Single capital letters for chats in the terminal library's scenarios (`local A = chat("A")`)
 are **observed**, not yet a rule: see [DECISIONS.md](../DECISIONS.md).
 
 ## Scope and functions

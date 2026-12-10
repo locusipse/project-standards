@@ -83,15 +83,14 @@ selection, resources and roles outside the loop.
 
 ## Other repositories
 
-- centurion, centurion-engine, impulsor, products: no plugins, skills or
-  agent definitions of their own. centurion-engine's
-  `vendor/cli11/643a/.agents/skills/prepare-release/SKILL.md` is vendored
-  third-party content and was not used.
-- Centurion plans its own loop-authoring skills and agent
-  ([direction](https://github.com/locusipse/centurion/blob/main/docs/direction.md#loop-authoring-skills-and-agent);
-  products `centurion/inbox/2026-12-05-loop-authoring-skills-and-agent.md`),
-  "owned and versioned by Centurion, not Planar"; where they live is not
-  settled. That will be the second plugin repository to follow this guide.
+- The private component repositories and the product repository: no
+  plugins, skills or agent definitions of their own. One skill file under a
+  component repository's `vendor/` is vendored third-party content and was
+  not used.
+- The agent harness, a private product, plans its own loop-authoring skills
+  and agent, owned and versioned by it rather than by Planar; where they live
+  is not settled. That will be the second plugin repository to follow this
+  guide.
 
 ## Proposed
 

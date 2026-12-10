@@ -23,11 +23,13 @@ Start from [templates/AGENTS.md](../templates/AGENTS.md).
 5. **Workflow**: link to [git.md](git.md) and add only the repository's own
    requirements (sign-off, red tests).
    A component repository also names its owning product and that product's
-   inbox, per [inbox.md](inbox.md#in-a-component-repository).
+   inbox, as the organization's tooling guide says.
 6. **Verify before done**: the exact commands that must pass before an agent
    reports work done, such as `make test-all` and `make test PRESET=asan`.
-7. **In a component repository**: a link to the owning product's spec
-   folder in products, so the spec is one hop from the code; how to run the
+7. **In a component repository**: the owning product's name, whose spec
+   folder the organization's tooling guide routes to
+   ([public and private repositories](documentation.md#public-and-private-repositories));
+   how to run the
    tests; and a note that the repository's developer documentation is
    generated from the specs and the code
    ([documentation](documentation.md#required-documents)). Every component
@@ -36,7 +38,7 @@ Start from [templates/AGENTS.md](../templates/AGENTS.md).
 
 ## Checked
 
-The workspace's `make check-guides` checks every repository it lists: a
+The organization's `check-guides` checks every repository it lists: a
 regular `AGENTS.md` file, `CLAUDE.md` a symlink to it, a context routing
 table, a link to project-standards, and a "before reporting work done" line.
 A new repository passes it before its first PR is merged.
@@ -66,9 +68,12 @@ A guide that is out of date is a bug: fix it in the change that noticed it.
 ## Sources
 
 The component part (item 7) is the owner's decision of 2026-12-09 (P-53),
-when specs, architecture documents and ADRs moved into products.
+when specs, architecture documents and ADRs moved into the product
+repository. On 2026-12-10 the owner moved the link to the spec folder into
+the organization's tooling guide, since a public repository never links to
+a private one.
 
-The shape is the one used by centurion-engine, centurion, impulsor and planar
-as of December 2026. Using a symlink for `CLAUDE.md` everywhere is new:
-planar and products use one; centurion-engine, centurion and impulsor keep
-two copies of the file.
+The shape is the one used by planar and three private component
+repositories as of December 2026. Using a symlink for `CLAUDE.md` everywhere
+is new: planar and the product repository use one; the three private
+component repositories keep two copies of the file.

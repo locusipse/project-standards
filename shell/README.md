@@ -1,7 +1,7 @@
 # Shell conventions
 
 How we write shell scripts: build gates, release scripts, eval checks and
-workspace tooling. Shell is glue. When a script grows logic, data handling
+the organization's tooling. Shell is glue. When a script grows logic, data handling
 or more than about 150 lines, write it in the repository's main language
 instead.
 
@@ -9,7 +9,7 @@ instead.
 
 | Use | Shebang and first line | When |
 |---|---|---|
-| Bash | `#!/usr/bin/env bash` then `set -euo pipefail` | Development tooling run on our machines: gates, checks, workspace scripts |
+| Bash | `#!/usr/bin/env bash` then `set -euo pipefail` | Development tooling run on our machines: gates, checks, the organization's tooling |
 | POSIX sh | `#!/bin/sh` then `set -eu` | Scripts that run where Bash may be missing or old: inside eval containers, release builds on any platform |
 
 Don't mix: a `#!/bin/sh` script uses no Bash features (`[[ ]]`, arrays,
@@ -50,7 +50,8 @@ set -euo pipefail
 - **Quote every expansion**: `"${build}/${preset}"`. Bash scripts use
   `${braces}` for variables.
 - **Locals are `lower_case`** in Bash; POSIX sh scripts may use
-  `UPPER_CASE` for script-wide values, as impulsor's `release.sh` does.
+  `UPPER_CASE` for script-wide values, as one component repository's
+  `release.sh` does.
 - **Errors go to stderr, prefixed with the script's subject**, and exit
   non-zero: `echo "discovery: no test cases compiled" >&2; exit 1`.
 - **Clean up with a trap**: `STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT`.
@@ -67,11 +68,12 @@ repository's lint target.
 
 ## Sources
 
-Written on 2026-12-06 from the 41 first-party scripts in centurion-engine
-(3), centurion (2), impulsor (5), planar (30) and workspace (1). Every Bash
-script there uses `#!/usr/bin/env bash` and `set -euo pipefail`. Every sh
-script uses `#!/bin/sh` and `set -eu`. The root-finding, usage, stderr and
-fail-closed rules come from `centurion-engine/scripts/check-test-discovery.sh`,
-`impulsor/scripts/release.sh` and planar's eval `tests/test.sh` ("Fail
+Written on 2026-12-06 from the 41 first-party scripts in planar (30), three
+private component repositories (10) and the organization's tooling (1).
+Every Bash script there uses `#!/usr/bin/env bash` and `set -euo pipefail`.
+Every sh script uses `#!/bin/sh` and `set -eu`. The root-finding, usage,
+stderr and fail-closed rules come from a test-discovery check and a release
+script in two private component repositories, and planar's eval
+`tests/test.sh` ("Fail
 closed: neither an infrastructure error nor a behavioral failure passes").
 The 150-line threshold and ShellCheck are **proposed**.

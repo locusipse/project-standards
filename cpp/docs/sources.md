@@ -108,8 +108,9 @@ multiple of 256. Revalidate the workaround on toolchain upgrades.
 
 Public fields take a trailing underscore (`db_error::code_`, `message_`). The
 original capture of these conventions said bare `snake_case`, but no codebase
-followed it: on 2026-12-06 centurion-engine declared about 1,300
-trailing-underscore members in 44 files, including its exported consumer API,
-and impulsor about 580. The owner chose to make the guide match the code
+followed it: on 2026-12-06 the workflow engine, a private component
+repository, declared about 1,300 trailing-underscore members in 44 files,
+including its exported consumer API, and another private component
+repository about 580. The owner chose to make the guide match the code
 rather than rename the engine's public API. Harness headers exist under both
 `src/cmd/` and `src/lib/http/`; that does not prescribe a directory rule.

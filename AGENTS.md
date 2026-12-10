@@ -17,11 +17,11 @@ files to copy into new repositories in `templates/`. See
 | SQL migration naming, embedding and lint | [SQL migrations](general/sql-migrations.md) |
 | Git, docs, agent guides | [general/](general/) |
 | Which files a repository has, what goes in the README and in `docs/`, tone | [Repository files](general/documentation.md#repository-files), [Tone](general/documentation.md#tone) |
-| How a standard is set, applied and checked; which workspace check enforces what | [general/standards.md](general/standards.md) |
-| How agent sessions hand work to each other (the inbox) | [general/inbox.md](general/inbox.md) |
+| How a standard is set, applied and checked; which of the organization's checks enforces what | [general/standards.md](general/standards.md) |
 | Where specs, architecture, verification strategies, ADRs and proposals live | [Layers](general/documentation.md#layers) |
-| How a change moves: proposal first, the change ID, merge order | [general/changes.md](general/changes.md) |
-| What counts as verified, levels of testing, evaluation against a proposal | [general/verification.md](general/verification.md) |
+| What a public repository may name or link; the private repositories' roles | [Public and private repositories](general/documentation.md#public-and-private-repositories) |
+| How a change moves: proposal first, the change ID, merge order; the inbox | Not here: the organization's tooling guide holds the change process and the inbox pattern, since both name private repositories |
+| What counts as verified, levels of testing | [general/verification.md](general/verification.md) |
 | Which repository follows which commit, and known differences | [general/adoption.md](general/adoption.md) |
 
 ## Rules

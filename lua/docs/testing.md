@@ -15,8 +15,8 @@ runner.
 - **Test each outcome.** A script that can stop with several outcomes has a
   test that reaches each of them, with fake activities returning the outcome
   that triggers it.
-- **Scenarios with live side effects are not unit tests.** impulsor's
-  scenarios drive real apps; they run only with the owner's go-ahead and are
+- **Scenarios with live side effects are not unit tests.** The terminal
+  library's scenarios drive real apps; they run only with the owner's go-ahead and are
   checked by their own evidence and grader, not by `make test`.
 - **The repository's gate runs the Lua tests.** A change to a `.lua` file is
   not done until the repository's "verify before done" command passes.
