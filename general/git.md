@@ -23,12 +23,32 @@
   `docs/adr-0025-shared-commands`).
 - Never commit to a repository's default branch. The only exception is the
   first commit of a new, empty repository.
-- Put worktrees where the repository's guide or Planar puts them. Don't make
-  a second clone of a repository to get a second working tree.
 
 *Check:* `make check-standards` in the workspace reports, as `git:branch-prefix`,
 each remote branch made on or after 2026-12-09 whose prefix is not in the
 table. It never fails: older branches keep their names.
+
+## Worktrees and scratch files
+
+- Work on a branch in a worktree (`git worktree add`), never by switching a
+  clone another session may be using, and never in a second clone of the
+  repository.
+- Put the worktree where the repository's guide says. Where it says nothing,
+  put it in the workspace's `.worktrees/` directory, which git ignores, as
+  `.worktrees/<repo>-<branch with / replaced by ->`
+  (`.worktrees/planar-ref-cli-on-etcli`).
+- Never put a worktree inside a directory a tool owns, such as the work
+  ledger's `.ledger/`, or inside another repository.
+- One branch, one worktree. The session that makes a worktree owns it
+  until the branch merges or is dropped.
+- Scratch files, such as logs, screenshots, recordings, drafts of pull
+  request bodies and throwaway scripts, go in the session's own scratch
+  directory, or in the workspace's `reports/` (ignored by git) when they
+  must outlast the session. They never go in a repository, a worktree or
+  `.ledger/`. Evidence a reviewer needs goes in the pull request.
+
+*Check:* review. `make prune` in the workspace lists the worktrees of merged
+branches.
 
 ## Commits
 
@@ -74,7 +94,21 @@ table. It never fails: older branches keep their names.
 - Confirm the pull request is merged before deleting. Delete the local
   branch with `git branch -d`, which refuses a branch that is not merged;
   never force it with `-D`.
-- Remove the branch's worktree, if it had one, before deleting the branch.
+- Remove the branch's worktree, if it had one, before deleting the branch,
+  with `git worktree remove`, which refuses a worktree with uncommitted
+  changes; never force it.
+- In this order: remove the worktree, fast-forward the clone's default
+  branch to the remote, then delete the branch with `git branch -d`. If
+  `-d` refuses, stop and look.
+- The session that owns a worktree removes it as soon as its branch is
+  merged, in the same session when it can. A branch stacked on another keeps
+  its worktree until it merges itself; the worktree of the branch below goes
+  as soon as that one merges.
+- A worktree whose pull request was closed without merging, and its branch,
+  go only on the owner's go-ahead: `-d` refuses them, which is the point.
+- A sweep of other sessions' worktrees and branches (`make prune APPLY=1` in
+  the workspace) runs only on the owner's go-ahead, and only on what is
+  merged: a worktree may belong to a session still working.
 - Never delete a branch that is not merged, or one another session is using.
 
 *Check:* review. GitHub's "Automatically delete head branches" setting would
@@ -93,3 +127,7 @@ above, chose `ref/` for refactors, and replaced the `chore` commit type with
 `build`. The owner decided on 2026-12-06 that a session may merge a pull
 request on the owner's explicit instruction, that nothing merges
 automatically, and that a merged branch is deleted on the remote and locally.
+On 2026-12-09 the owner asked for the worktree and scratch rules above after
+the work ledger's directory had collected 17 GB of worktrees and session
+leftovers. The rules give worktrees their own directory, keep scratch out of
+it, and add removal after the merge.
