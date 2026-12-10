@@ -95,9 +95,9 @@ in two of them:
 | Proposal spec | One intended change: what will be different. It lists the products it affects, and covers architectural changes too ([changes](changes.md#the-proposal)) | While it is in flight; once merged it is a closed record | products, `proposals/` |
 | Developer documentation | How to use what was built | It is regenerated | The component repository ([Developer documentation](#developer-documentation)) |
 
-The folder names `specs/`, `architecture/`, `verification/` and `adrs/` are
-**proposed**: the owner's sketch leaves them to be settled. `<product>/prd.md`
-and the top-level `proposals/` are decided.
+The owner chose the folder names `specs/`, `architecture/`, `verification/`
+and `adrs/` on 2026-12-09, with `<product>/prd.md` staying a file, and every
+product in products gets them.
 
 Three rules keep the types apart:
 
@@ -174,8 +174,6 @@ folder in products holds the rest:
 | The verification strategy | `<product>/verification/` |
 | ADRs and their index | `<product>/adrs/NNNN-<title>.md`, indexed in `<product>/adrs/README.md` |
 
-The folder names are proposed ([Layers](#layers)).
-
 The workspace, project-standards, infrastructure and site repositories are
 not product components. Their changes still start with a proposal, but
 change no spec: their standards and methodology documents describe them
@@ -190,9 +188,8 @@ kept in one workspace manifest,
 **Decided** by the owner on 2026-12-07; its place moved to products on
 2026-12-09.
 
-- Each product's specs have one anchor document: the main spec, which states
-  what the product does in its own words. Its file name is **proposed**:
-  `<product>/specs/spec.md`.
+- Each product's specs have one anchor document, `<product>/specs/spec.md`:
+  the main spec, which states what the product does in its own words.
 - The anchor references the specialized spec documents that hold the detail
   of one area, such as the engine's protocol or data model. A specialized
   document keeps its name and stays in use; the anchor links it and does not
@@ -529,5 +526,6 @@ component repository keeps its README, its `AGENTS.md` and developer
 documentation generated from the specs and the code and served on GitHub
 Pages, and the three rules that keep the document types apart. The folder
 names under each product, the anchor's file name and the form of a moved
-ADR's prefix are **proposed**: the owner's layout is a sketch with names
-still to settle.
+ADR's prefix were left to settle; the owner chose the folder names and the
+anchor's file name later the same day. The form of a moved ADR's prefix is
+**proposed**.

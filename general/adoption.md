@@ -209,8 +209,9 @@ moved yet.
   `AGENTS.md`. Planar follows. Each product's verification strategy is
   written after its move. Work in flight finishes under the earlier layout
   first.
-- **products** has `proposals/` (from P-53) and no `specs/`,
-  `architecture/`, `verification/` or `adrs/` folder yet.
+- **products** gains `proposals/` (from P-53) and, in a P-53 pull request,
+  the `specs/`, `architecture/`, `verification/` and `adrs/` folders in
+  every product, each holding only a README until its product moves.
 - **Component `AGENTS.md`.** None follows the updated
   [template](../templates/AGENTS.md) yet; each is changed in its own pull
   request, carrying the change ID.
@@ -366,11 +367,12 @@ Raised by the documentation round of 2026-12-07:
     GitHub Pages site. Does the second replace the first, or does a private
     repository wait until it is public? Proposal 0002 is to settle what the
     sites may publish.
-30. **Names in products.** The folder names `specs/`, `architecture/`,
-    `verification/` and `adrs/`, the anchor's name `specs/spec.md`, a moved
-    ADR's prefix (`<repository>-NNNN-<title>.md`), a proposal's file name,
-    the branch form `p-<number>-` and the pin line `Spec:
-    locusipse/products@<sha>` are proposed. Confirm or rename them.
+30. **Names in products.** Partly answered 2026-12-09: the folders are
+    `specs/`, `architecture/`, `verification/` and `adrs/` in every product,
+    `prd.md` stays a file, and the anchor is `specs/spec.md`. Still
+    proposed: a moved ADR's prefix (`<repository>-NNNN-<title>.md`), a
+    proposal's file name, the branch form `p-<number>-` and the pin line
+    `Spec: locusipse/products@<sha>`.
 31. **Repositories without a product folder.** etcli-zig, etcli-cpp and
     installer hold code but have no product folder in products. Which
     product owns their specs and ADRs, or do they get folders of their own?
