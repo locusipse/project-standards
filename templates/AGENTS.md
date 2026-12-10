@@ -40,8 +40,7 @@ go-ahead in the session, and what must never be read or changed.>
 
 Follow [git.md](https://github.com/locusipse/project-standards/blob/main/general/git.md).
 Every change starts with a proposal in the product repository and carries
-its change ID
-([changes](https://github.com/locusipse/project-standards/blob/main/general/changes.md)).
+its change ID, as the organization's tooling guide says.
 Run the tests with `<command>`.
 <Add this repository's own requirements, such as `git commit -s`.>
 

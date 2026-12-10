@@ -22,7 +22,7 @@
   or issue number when there is one (`feat/child-runs`,
   `docs/adr-0025-shared-commands`). A branch of a change carries its change
   ID; **proposed** form: the description starts `p-<number>-`
-  (`docs/p-53-centralize-specs`) ([changes](changes.md#the-change-id)).
+  (`docs/p-53-centralize-specs`).
   The proposal's own branch is named before its number exists and carries
   none.
 - Never commit to a repository's default branch. The only exception is the
@@ -79,7 +79,7 @@ branches.
   title of each of
   its pull requests starts with its change ID:
   `P-53 docs(standards): move specs into the product repository`
-  ([changes](changes.md)). The code pull requests merge first and the
+  (the organization's tooling guide holds the change process). The code pull requests merge first and the
   proposal's last.
 - A session merges a pull request only when the owner tells it to merge that
   pull request, in that session. The instruction covers the pull requests it

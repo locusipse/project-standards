@@ -66,7 +66,7 @@ does. The checks are commands of the organization's tooling:
 | Check | Checks |
 |---|---|
 | `check-guides` | Every repository's agent guide ([agent guides](agent-guides.md#checked)) |
-| `check-inbox` | Inbox items' file names, status lines and destinations ([inbox](inbox.md#the-status-line)) |
+| `check-inbox` | Inbox items' file names, status lines and destinations (the inbox pattern, in the organization's tooling guide) |
 | `check-docs` | Required documents, ADR indexes, routing rows, links and Mermaid blocks ([documentation](documentation.md)) |
 | `check-shared` | Files that must stay identical across the C++ repositories ([cpp](../cpp/README.md)) |
 | `check-standards` | All of the above, plus the pull request template and the [git](git.md) rules that history can show |

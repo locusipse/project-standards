@@ -73,8 +73,8 @@ reports, never fails, the marketing words and exclamation marks it finds in
 
 ## Layers
 
-**Decided** by the owner on 2026-12-09 (change P-53; see
-[changes](changes.md)), replacing the layout decided on 2026-12-06. Every
+**Decided** by the owner on 2026-12-09 (change P-53),
+replacing the layout decided on 2026-12-06. Every
 product's authoritative documents live in the organization's private
 product repository ([Public and private
 repositories](#public-and-private-repositories)), under the owning product.
@@ -104,7 +104,7 @@ in two of them:
 | Architecture document | The structure of the system in depth: its components, their boundaries and how they interact, as built | An architectural proposal merges | The product repository, `<product>/architecture/` |
 | Verification strategy | How this product is tested and verified: which surfaces get which checks, and its acceptance checks. One per product, with a section for any component that needs its own approach | A proposal changes how the product is verified | The product repository, `<product>/verification/` |
 | ADR | One decision: the choice, the alternatives rejected and the reason | Never; a later ADR supersedes it | The product repository, `<product>/adrs/`, in the folder of the product it decides for |
-| Proposal spec | One intended change: what will be different. It lists the products it affects, and covers architectural changes too ([changes](changes.md#the-proposal)) | While it is in flight; once merged it is a closed record | The product repository, `proposals/` |
+| Proposal spec | One intended change: what will be different. It lists the products it affects, and covers architectural changes too (the organization's tooling guide holds the change process) | While it is in flight; once merged it is a closed record | The product repository, `proposals/` |
 | Developer documentation | How to use what was built | It is regenerated | The component repository ([Developer documentation](#developer-documentation)) |
 
 The owner chose the folder names `specs/`, `architecture/`, `verification/`
@@ -187,8 +187,7 @@ folder in the product repository holds the rest:
 
 The repositories of the organization's tooling, its infrastructure and its
 site, and project-standards, are not product components. Their changes still start with a proposal, but
-change no spec: their standards and methodology documents describe them
-([changes](changes.md#the-proposal)).
+change no spec: their standards and methodology documents describe them.
 
 Which repositories hold code, which are public and which are consumed is
 kept in one manifest of the organization's tooling.
@@ -426,7 +425,7 @@ component repository:
   end-to-end scenario repository
   ([Public and private repositories](#public-and-private-repositories)).
 - Handoffs, plans and open items go in the owning product's inbox in the
-  product repository ([the inbox pattern](inbox.md)), or in the work ledger.
+  product repository (the inbox pattern, in the organization's tooling guide), or in the work ledger.
 - What stays true after the moment passes becomes an ADR, a spec section or
   a guide.
 
@@ -454,7 +453,7 @@ This order ranks one product's documents. Each type answers its own
 questions ([Layers](#layers)): the PRD is right about why, for whom and
 which features; the ADRs, spec and architecture are right about what the
 product does and how it is built. Between the spec and the code, the
-evaluation step decides ([verification](verification.md#evaluation)). Until
+evaluation step of the change process decides (the organization's tooling guide). Until
 2026-12-07 one component repository's direction document held both and was
 ranked above the product documents; the owner split it by layer on that
 date, and it is now a pointer.

@@ -53,8 +53,8 @@ owner gives the date. Never fill in a date no source gives.
 | `git:conventional-subject` | — | [git](git.md#commits): taken from the repositories' guides as of December 2026; none gives a date. Ask the owner |
 | `git:branch-prefix` | 2026-12-09 | [git](git.md#branches): the owner's decision of 2026-12-09. Branches are not history, so the check reports names outside the set and never fails |
 | `git:no-ai-trailer` | — | [git](git.md#commits): taken from the repositories' guides as of December 2026; none gives a date. Ask the owner |
-| `inbox:destination` | 2026-12-06 | [inbox](inbox.md#sources): the owner's decision of 2026-12-06 that every status other than `new` names its destination or its reason |
-| `inbox:backlink` | 2026-12-06 | [inbox](inbox.md#sources): the same decision, that the destination links back to the item |
+| `inbox:destination` | 2026-12-06 | the owner's decision of 2026-12-06 that every status other than `new` names its destination or its reason |
+| `inbox:backlink` | 2026-12-06 | the same decision, that the destination links back to the item |
 
 ## Known differences
 
@@ -169,7 +169,7 @@ moved (2026-12-10); the other products have not.
 - **Component `AGENTS.md`.** None follows the updated
   [template](../templates/AGENTS.md) yet; each is changed in its own pull
   request, carrying the change ID.
-- **Changes and verification.** [changes](changes.md) and
+- **Changes and verification.** changes (now in the organization's tooling guide) and
   [verification](verification.md) apply to changes proposed from
   2026-12-09. Changes already in flight that day finish without a proposal.
 - **The organization's checks.** `check-docs` checks the earlier layout
@@ -313,7 +313,7 @@ Raised by the documentation round of 2026-12-07:
     every product, `prd.md` stays a file, and the anchor is `specs/spec.md`.
     Still proposed: a moved ADR's prefix (`<repository>-NNNN-<title>.md`), a
     proposal's file name, the branch form `p-<number>-` and the form of the
-    line that pins a proposal commit ([changes](changes.md)).
+    line that pins a proposal commit (changes (now in the organization's tooling guide)).
 31. **Answered 2026-12-09.** Repositories without a product folder:
     etcli-zig and two private repositories are utilities
     ([documentation](documentation.md#layers)). Each owns itself and gets
@@ -336,7 +336,7 @@ Raised by the documentation round of 2026-12-07:
   ADRs move to the product repository under the owning product, and every
   change starts with a proposal there and carries its change ID (P-53):
   [documentation](documentation.md#layers) is changed, and
-  [changes](changes.md) and [verification](verification.md) are new; git,
+  changes (now in the organization's tooling guide) and [verification](verification.md) are new; git,
   inbox and agent guides gain the change ID and the component guide part,
   and the `AGENTS.md` template links the owning product's folders. A
   utility, a component with no product vision of its own, owns itself and
@@ -410,7 +410,7 @@ Raised by the documentation round of 2026-12-07:
 - 2026-12-06: new rules from the owner's decisions of 2026-12-06:
   [standards](standards.md) (tooling lives in the organization's tooling, a standard is
   set here first and applied second, checks detect and report); the
-  [inbox](inbox.md#the-status-line) status line names a destination or a
+  inbox status line names a destination or a
   reason, and an item not yet merged is visible, not accepted; and
   [documentation](documentation.md) layers, required documents, developer
   documentation, examples, publishing, public repositories and diagrams.

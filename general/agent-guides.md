@@ -23,7 +23,7 @@ Start from [templates/AGENTS.md](../templates/AGENTS.md).
 5. **Workflow**: link to [git.md](git.md) and add only the repository's own
    requirements (sign-off, red tests).
    A component repository also names its owning product and that product's
-   inbox, per [inbox.md](inbox.md#in-a-component-repository).
+   inbox, as the organization's tooling guide says.
 6. **Verify before done**: the exact commands that must pass before an agent
    reports work done, such as `make test-all` and `make test PRESET=asan`.
 7. **In a component repository**: the owning product's name, whose spec
