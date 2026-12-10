@@ -12,7 +12,8 @@ issues were considered for this and not chosen.
 
 Every inbox lives in the private
 [products](https://github.com/locusipse/products) repository, one per
-product, at `products/<product>/inbox/`:
+product, at `products/<product>/inbox/`. A utility counts as a product
+([documentation](documentation.md#layers)):
 
 - [centurion/inbox/](https://github.com/locusipse/products/tree/main/centurion/inbox)
 - [planar/inbox/](https://github.com/locusipse/products/tree/main/planar/inbox)

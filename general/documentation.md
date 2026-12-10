@@ -82,6 +82,17 @@ built from several repositories (Centurion is built from `centurion` and
 `centurion-engine`). Documents kept in products do not move when a
 repository's boundary does, and one change updates them in one place.
 
+A **utility** is a component with no product vision of its own: no one
+would want it except to build or use one of the products, as with a shared
+command-line library or the installer. It owns itself, and wherever these
+standards say *product*, a utility is one too: it has its own folder in
+products with the same documents, including a PRD. Its consumers' needs set
+its requirements, and its PRD names those consumers and states the
+requirements and non-goals a rewrite from the spec alone would lose. It has
+no positioning or roadmap of its own; its order follows its consumers'. The
+[product map](https://github.com/locusipse/products/blob/main/AGENTS.md#product-map)
+marks each owner's kind.
+
 Each document type answers one question, so the same content is not written
 in two of them:
 
@@ -526,5 +537,6 @@ documentation generated from the specs and the code and served on GitHub
 Pages, and the three rules that keep the document types apart. The folder
 names under each product, the anchor's file name and the form of a moved
 ADR's prefix were left to settle; the owner chose the folder names and the
-anchor's file name later the same day. The form of a moved ADR's prefix is
+anchor's file name later the same day, and added the utility: a component
+that owns itself and keeps a PRD, without positioning or a roadmap. The form of a moved ADR's prefix is
 **proposed**.

@@ -372,9 +372,10 @@ Raised by the documentation round of 2026-12-07:
     proposed: a moved ADR's prefix (`<repository>-NNNN-<title>.md`), a
     proposal's file name, the branch form `p-<number>-` and the pin line
     `Spec: locusipse/products@<sha>`.
-31. **Repositories without a product folder.** etcli-zig, etcli-cpp and
-    installer hold code but have no product folder in products. Which
-    product owns their specs and ADRs, or do they get folders of their own?
+31. **Answered 2026-12-09.** Repositories without a product folder:
+    etcli-zig, etcli-cpp and installer are utilities
+    ([documentation](documentation.md#layers)). Each owns itself and gets
+    its own folder in products, with a PRD.
 
 ## History
 
@@ -384,7 +385,8 @@ Raised by the documentation round of 2026-12-07:
   [documentation](documentation.md#layers) is changed, and
   [changes](changes.md) and [verification](verification.md) are new; git,
   inbox and agent guides gain the change ID and the component guide part,
-  and the `AGENTS.md` template links products. Every component repository
+  and the `AGENTS.md` template links products. A utility, a component with
+  no product vision of its own, owns itself and keeps a PRD. Every component repository
   differs until its product moves ([specs in products](#specs-in-products)).
 
 - 2026-12-09: documentation gains [Tone](documentation.md#tone) and
