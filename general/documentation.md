@@ -85,8 +85,9 @@ repository's boundary does, and one change updates them in one place.
 A **utility** is a component with no product vision of its own: no one
 would want it except to build or use one of the products, as with a shared
 command-line library or the installer. It owns itself, and wherever these
-standards say *product*, a utility is one too: it has its own folder in
-products with the same documents, including a PRD. Its consumers' needs set
+standards say *product*, a utility is one too: it has a folder in products
+at `utilities/<utility>/` with the same documents, including a PRD, and
+where a path reads `<product>/` a utility's reads `utilities/<utility>/`. Its consumers' needs set
 its requirements, and its PRD names those consumers and states the
 requirements and non-goals a rewrite from the spec alone would lose. It has
 no positioning or roadmap of its own; its order follows its consumers'. The

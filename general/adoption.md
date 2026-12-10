@@ -375,7 +375,7 @@ Raised by the documentation round of 2026-12-07:
 31. **Answered 2026-12-09.** Repositories without a product folder:
     etcli-zig, etcli-cpp and installer are utilities
     ([documentation](documentation.md#layers)). Each owns itself and gets
-    its own folder in products, with a PRD.
+    a folder in products at `utilities/<utility>/`, with a PRD.
 
 ## History
 
