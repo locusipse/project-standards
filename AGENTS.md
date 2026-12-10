@@ -13,6 +13,7 @@ files to copy into new repositories in `templates/`. See
 | A language's rules | That language's `README.md` (for example [cpp/README.md](cpp/README.md)) |
 | Project kinds and their layout in each language | [shapes/README.md](shapes/README.md) |
 | Pull request template, verification evidence and adoption | [pr-templates/README.md](pr-templates/README.md) |
+| Where dependencies live: `vendor/` and `extern/` submodules | [general/dependencies.md](general/dependencies.md) |
 | SQL migration naming, embedding and lint | [SQL migrations](general/sql-migrations.md) |
 | Git, docs, agent guides | [general/](general/) |
 | Which files a repository has, what goes in the README and in `docs/`, tone | [Repository files](general/documentation.md#repository-files), [Tone](general/documentation.md#tone) |

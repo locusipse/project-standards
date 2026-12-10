@@ -55,7 +55,7 @@ project needs.
 ├── docs/                           # maintained reference documentation
 ├── scripts/                        # build, validation, maintenance scripts
 ├── vendor/                         # committed third-party source cache
-├── external/                       # optional ignored first-party cache
+├── extern/                         # first-party submodules (general/dependencies.md)
 └── build/<preset>/                 # ignored, out-of-source build products
 ```
 

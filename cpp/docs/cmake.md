@@ -188,9 +188,11 @@ source. Configure `CPM_SOURCE_CACHE` before package acquisition. It caches
 source trees; it does not replace each preset's build artifacts. [CPM source
 caching](https://github.com/cpm-cmake/CPM.cmake#cpm_source_cache).
 
-Keep separately fetched first-party dependencies in ignored `external/`, with
-the same archive-and-hash pinning policy. Make that cache routing explicit in
-the dependency setup. Document any first-configure network or credential
+First-party dependencies (other locusipse repositories) are git submodules
+under `extern/`, never fetched into an ignored cache
+([dependencies](../../general/dependencies.md#extern-first-party-dependencies-as-submodules)).
+Add them with `add_subdirectory(extern/<repository>)` or CPM's `SOURCE_DIR`
+pointing there. Document any first-configure network or credential
 requirements. Validate offline claims from a fresh build directory using only
 the committed sources, rather than relying on a developer's populated cache.
 

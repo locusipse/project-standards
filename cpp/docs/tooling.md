@@ -45,8 +45,8 @@ Use CPM.cmake for C++ package management. The
 [CPM guide](cmake.md#package-management-with-cpm) is the authoritative
 package policy: central declarations, versioned archive URLs and SHA256 hashes,
 a pinned CPM bootstrap, and builds from source. Third-party source caches are
-committed under `vendor/`; separately fetched first-party caches live in ignored
-`external/`. Document platform-library exceptions and any network requirements.
+committed under `vendor/`; first-party dependencies are submodules under
+`extern/` ([dependencies](../../general/dependencies.md)). Document platform-library exceptions and any network requirements.
 
 ## Integration
 

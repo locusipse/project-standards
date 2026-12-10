@@ -40,6 +40,7 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Python | [python/README.md](python/README.md) | Written from planar; [open decisions](python/DECISIONS.md) |
 | Shell | [shell/README.md](shell/README.md) | Written |
 | Agent plugins (skills, agents, manifests) | [plugins/README.md](plugins/README.md) | Written from planar; [open decisions](plugins/DECISIONS.md) |
+| Dependencies: third-party code in `vendor/`, locusipse repositories as `extern/` submodules | [general/dependencies.md](general/dependencies.md) | Decided 2026-12-09 |
 | Versioned SQL schemas and binary embedding | [general/sql-migrations.md](general/sql-migrations.md) | Decided 2026-12-08 |
 | Zig | [zig/README.md](zig/README.md) | Initial CLI and toolchain guide, a comment guide ([docs/comments.md](zig/docs/comments.md)) and a CLI layout ([docs/cli.md](zig/docs/cli.md)); proposed checks marked |
 | Swift | — | To write, from media-vault |

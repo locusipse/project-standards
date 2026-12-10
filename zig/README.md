@@ -10,8 +10,11 @@ compiler to build its vendored terminal library. Each repository pins the latest
   Verify the installed compiler against the pin during builds. Run the
   upstream comparison in an online check so ordinary builds work offline.
   When a stable release ships, update the pin and rerun the target tests.
-- **Shared build rule.** Pin and vendor or cache dependencies so the build
-  can run offline. Keep third-party source separate from first-party Zig.
+- **Shared build rule.** Third-party source is committed under `vendor/`;
+  locusipse repositories, such as etcli-zig, are submodules under `extern/`
+  that `build.zig.zon` names as `.path` dependencies
+  ([dependencies](../general/dependencies.md)). The build then runs offline.
+  Keep third-party source separate from first-party Zig.
   Follow the [project shape rules](../shapes/README.md#rules-for-every-shape).
 - **Format and lint first-party Zig.** Run `zig fmt --check` and ZLint
   with `--deny-warnings` in verification. Pin the lint tool in CI and
