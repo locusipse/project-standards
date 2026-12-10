@@ -101,11 +101,13 @@ says otherwise in the session ([git](git.md#pull-requests)).
 ## Tooling
 
 The pipeline is run from the
-[workspace](https://github.com/locusipse/workspace), whose skills will open
-a proposal, start the build in each repository, list the changes in flight
-by change ID and evaluate them ([standards](standards.md#tooling-lives-in-the-workspace)).
-None exists yet; until it does, every step is done by hand, and every rule
-here can be followed without it.
+[workspace](https://github.com/locusipse/workspace)
+([standards](standards.md#tooling-lives-in-the-workspace)): its plugin's
+`/workspace:propose` opens a proposal, `/workspace:change` builds it in each
+repository with the change ID and the pin, `make proposals` lists the
+changes in flight by change ID with each pull request's pin, and
+`/workspace:evaluate` evaluates them. Every rule here can still be followed
+by hand without them.
 
 ## Sources
 

@@ -56,7 +56,7 @@ of its surfaces gets:
 - The result is recorded on the proposal's pull request, which links each
   code pull request.
 
-*Check:* review. A workspace skill to evaluate a change is planned
+*Check:* review, helped by the workspace's `/workspace:evaluate`
 ([changes](changes.md#tooling)).
 
 ## Sources
