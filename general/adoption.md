@@ -169,7 +169,7 @@ workspace's [`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/bl
 | centurion-engine | Code; private; consumed (pinned by centurion and impulsor, and meant to be open source: owner, 2026-12-07) | Yes, Centurion, in `AGENTS.md` | `docs/spec.md`, the anchor, linking `cli.md`, `protocol.md`, `data-model.md`, `schema.md` and `use-cases.md` (2026-12-07) | `docs/architecture.md` | `docs/adr/`, indexed in `docs/adr/README.md`; ADR-0033 records the engine boundary |
 | centurion | Code; private; consumed (meant to be open source: owner, 2026-12-07) | Yes, Centurion, in `AGENTS.md` | `docs/spec.md` (2026-12-07). `docs/direction.md` is a pointer: its product content is in products, its build decisions in ADR-0062 to ADR-0070. `docs/legacy/` is history | `docs/architecture.md` (2026-12-07); `docs/substrate-roadmap.md` is the construction plan, its order and status are in products | `docs/adr/`, indexed in `docs/adr/README.md` |
 | impulsor | Code; private | Yes, Impulsor, its own product in products since 2026-12-07, in `AGENTS.md` | `docs/spec.md`, with `docs/requirements.md` folded in, linking `cli.md` and `scenario-api.md` (2026-12-07) | `docs/architecture.md`, with `docs/design.md` folded in (2026-12-07) | `docs/adr/`, indexed in `docs/adr/README.md` (2026-12-07) |
-| planar | Code; public; consumed | Yes, Planar, in `AGENTS.md` | `docs/spec.md`, linking `docs/methodology.md` and the plugin references; it names the working spec set under `~/.planar/projects/planar/`, which is not copied into the repository (2026-12-07) | `docs/architecture.md` | `docs/adr/`, indexed in `docs/adr/README.md` (2026-12-07) |
+| planar | Code; public; consumed | Yes, Planar, in `AGENTS.md` | Moved to products' `planar/specs/` on 2026-12-10 (`spec.md`, linking `methodology.md` and the plugin references) | Moved to products' `planar/architecture/` on 2026-12-10 | Moved to products' `planar/adrs/` on 2026-12-10, as `planar-NNNN-*.md`, indexed in its `README.md` |
 | locusipse.com | Code (Hugo templates, `scripts/engrave.py`); public; consumed | Yes, company, in `AGENTS.md` (owner, 2026-12-07) | `docs/spec.md` (2026-12-07) | `docs/architecture.md` (2026-12-07) | `docs/adr/`, indexed in `docs/adr/README.md` (2026-12-07) |
 | workspace | Scripts; private. Whether it holds code in this sense is a question | Not a component | None | None | No `docs/adr/` |
 | products | Documents; private. Holds the PRDs, `centurion/prd.md`, `planar/prd.md` and `impulsor/prd.md` | Not a component | Not required | Not required | Not required |
@@ -196,19 +196,23 @@ How each repository stands against the layout the owner decided on
 and ADRs in products under the owning product, proposals at products' top
 level, and generated developer documentation in each component repository
 ([layers](documentation.md#layers),
-[required documents](documentation.md#required-documents)). Nothing has
-moved yet.
+[required documents](documentation.md#required-documents)). Planar has
+moved (2026-12-10); the other products have not.
 
-- **Every component repository differs**: each keeps its spec, architecture
-  document and ADRs in its own `docs/`, as the table
+- **Every component repository but planar differs**: each keeps its spec,
+  architecture document and ADRs in its own `docs/`, as the table
   [above](#layers-and-required-documents) shows, and none generates its
   developer documentation. Until its product has moved, those documents stay
   authoritative ([moving to products](documentation.md#moving-to-products)).
-- **Order of the move.** Centurion first: the specs, architecture documents
-  and ADRs of `centurion` and `centurion-engine`, leaving a pointer in each
-  `AGENTS.md`. Planar follows. Each product's verification strategy is
-  written after its move. Work in flight finishes under the earlier layout
-  first.
+- **planar** keeps no spec, architecture document or ADR of its own: they
+  moved to products' `planar/` folder on 2026-12-10, its ADRs with the
+  prefix `planar-`, and its `AGENTS.md` routes there.
+- **Order of the move.** Centurion was to move first, then Planar. Because
+  Centurion's work in flight had not finished, the owner moved Planar first
+  on 2026-12-10. Centurion follows: the specs, architecture documents and
+  ADRs of `centurion` and `centurion-engine`, leaving a pointer in each
+  `AGENTS.md`. Each product's verification strategy is written after its
+  move. Work in flight finishes under the earlier layout first.
 - **products** gains `proposals/` (from P-53) and, in a P-53 pull request,
   the `specs/`, `architecture/`, `verification/` and `adrs/` folders in
   every product, each holding only a README until its product moves.
@@ -218,9 +222,11 @@ moved yet.
 - **Changes and verification.** [changes](changes.md) and
   [verification](verification.md) apply to changes proposed from
   2026-12-09. Changes already in flight that day finish without a proposal.
-- **The workspace checks.** `make check-docs` still checks the earlier
-  layout (`docs:spec`, `docs:architecture`, `docs:adr`, `docs:adr-index`)
-  in each component repository, and nothing checks the change ID yet. Both
+- **The workspace checks.** `make check-docs` checks the earlier layout
+  (`docs:spec`, `docs:architecture`, `docs:adr`, `docs:adr-index`) in each
+  component repository that has not moved; for one that has, it reads the
+  product's folder in products and fails if the repository still keeps its
+  own copies. Nothing checks the change ID yet. Both
   change in the workspace in their own pull request; a check that compares
   every repository with the new layout confirms when the move is complete.
 
