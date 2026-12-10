@@ -144,8 +144,9 @@ flowchart TD
 
 *Check:* review, until the workspace's
 [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
-reads products. Today it checks the earlier layout in each component
-repository (`docs:spec`, `docs:architecture`, `docs:adr`, `docs:adr-index`);
+reads products. Today it checks the earlier layout (`docs:spec`,
+`docs:architecture`, `docs:adr`, `docs:adr-index`) in each component
+repository whose product has not moved, and reads products for one that has;
 [adoption.md](adoption.md#specs-in-products) says what holds until each
 product has moved.
 
