@@ -1,7 +1,7 @@
 # Open decisions for agent plugins
 
 Questions for the owner where planar's practice is inconsistent, or where a
-new plugin repository (for example Centurion's loop-authoring skills) would
+new plugin repository (for example the agent harness's loop-authoring skills) would
 need a choice planar does not settle. Evidence is at planar `3beb9a9`.
 
 1. **Agent model binding:** front matter `model:` (conductor: `opus`, `sonnet`) or per-host profiles with no front-matter model (planar)? Or profiles for Codex-capable plugins, front matter for Claude-only ones?
@@ -20,4 +20,4 @@ need a choice planar does not settle. Evidence is at planar `3beb9a9`.
 14. **Eval test registration:** keep listing test directories one by one in the Makefile (leaves `clean-retained-a-continuation` unrun), or discover every `cases/*/test_*.py` and fail on an unlisted directory?
 15. **Size limits:** set a line limit for skills (now up to 499) and references (up to 1584), or leave it to review?
 16. **Skill names:** one word only (all 12 today), or allow hyphenated names?
-17. **Centurion's skills:** in the centurion repository as `plugins/<plugin>/` with its own marketplace, or a repository of their own (products inbox, "Not settled")? Same marketplace name scheme (`<plugin>@<repo>`)?
+17. **The agent harness's skills:** in the harness's own repository as `plugins/<plugin>/` with its own marketplace, or a repository of their own (not settled in the product repository)? Same marketplace name scheme (`<plugin>@<repo>`)?

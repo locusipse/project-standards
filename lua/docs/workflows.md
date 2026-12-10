@@ -1,8 +1,7 @@
 # Workflows
 
-The engine's [host surfaces](https://github.com/locusipse/centurion-engine/blob/main/docs/cli.md#host-surfaces)
-and [ADRs](https://github.com/locusipse/centurion-engine/blob/main/docs/adr/README.md)
-define what a script can call. These rules say how to call it so that replay
+The workflow engine's host surfaces (its command-line documentation) and
+its ADRs define what a script can call. These rules say how to call it so that replay
 holds.
 
 ## Replay
@@ -19,7 +18,7 @@ holds.
   or the loop index (`"draft-" .. round`, `"decide." .. name`), never from
   a value that only exists in one evaluation.
 - **One stop per run.** A run that ends with a structured failure does it
-  through one call with a fixed key (impulsor's `stop`), then `error`s so
+  through one call with a fixed key (the terminal library's `stop`), then `error`s so
   nothing runs after it.
 - **Loops are bounded.** Every loop that calls activities has a cap
   (`max_rounds`), so the run always ends. A loop over many items belongs in one
@@ -29,14 +28,14 @@ holds.
 ## Activities
 
 - Name activities `<namespace>.<name>@<version>`: `example.review@1`,
-  `impulsor.stop@1`. The namespace is the consumer that registers the
+  `scenario.stop@1`. The namespace is the consumer that registers the
   activity. Bump the version when the input or result contract changes.
 - Wrap calls in one local helper that encodes the input and decodes the
   result, so scripts read as steps:
 
   ```lua
   local function call(key, name, input)
-    return json.decode(workflow.activity(key, "impulsor." .. name .. "@1", json.encode(input)))
+    return json.decode(workflow.activity(key, "scenario." .. name .. "@1", json.encode(input)))
   end
   ```
 

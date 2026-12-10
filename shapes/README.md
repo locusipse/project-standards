@@ -2,19 +2,19 @@
 
 A shape is the kind of project a repository is, whatever its language. Pick
 the shape first: it decides the layout, and the language guide fills in the
-file names. A repository can contain more than one shape (centurion-engine is
-a library with a command-line tool on top of it). The rules below hold in
+file names. A repository can contain more than one shape (the workflow engine
+is a library with a command-line tool on top of it). The rules below hold in
 every language.
 
 | Shape | What it is | Example | Layout |
 |---|---|---|---|
-| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | `centurion-workflow` in centurion-engine | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs) |
-| Library | Reusable code with no product rules in it, consumed by other targets or repositories. | centurion-engine's `src/libs/` | C++: [`src/libs/<library>/`](../cpp/docs/organization.md#where-code-belongs) |
-| Service | A long-running process: start up, serve requests or events, shut down cleanly. | `centuriond` (planned) | C++: [`src/services/<service>/`](../cpp/docs/organization.md#where-code-belongs) |
-| Workflow | A Lua script the engine runs and replays: steps, activity calls, a result. | centurion-engine `src/examples/` | Lua: [layouts](../lua/README.md#layout) |
+| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | The workflow engine's command-line tool | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs) |
+| Library | Reusable code with no product rules in it, consumed by other targets or repositories. | The workflow engine's `src/libs/` | C++: [`src/libs/<library>/`](../cpp/docs/organization.md#where-code-belongs) |
+| Service | A long-running process: start up, serve requests or events, shut down cleanly. | The workflow engine's daemon (planned) | C++: [`src/services/<service>/`](../cpp/docs/organization.md#where-code-belongs) |
+| Workflow | A Lua script the engine runs and replays: steps, activity calls, a result. | The workflow engine's `src/examples/` | Lua: [layouts](../lua/README.md#layout) |
 | Desktop or mobile app | A program with a user interface and its own lifecycle. | media-vault (Swift) | Swift guide to write |
 | Agent plugin | Skills, agents, references and manifests for Claude Code or Codex. No compiled code. | planar | [Plugins](../plugins/README.md) |
-| Test harness | A program whose product is test runs and their evidence. | impulsor | Command-line tool layout, with scenarios as data ([Lua](../lua/README.md#layout)) |
+| Test harness | A program whose product is test runs and their evidence. | The terminal library's scenario runner | Command-line tool layout, with scenarios as data ([Lua](../lua/README.md#layout)) |
 
 Scripts that glue these together follow the [shell guide](../shell/README.md).
 

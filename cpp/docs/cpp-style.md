@@ -37,7 +37,7 @@ A data member is always marked: a leading underscore when it is private or
 protected, a trailing one when it is public, including every field of a plain
 struct. So `run.status_` and `_status` are data and `status()` is a function,
 wherever you read them. Serialization strips the trailing underscore from
-field names (impulsor's `underscore_keys<T>`), so JSON keys stay bare.
+field names (for example with an `underscore_keys<T>` helper), so JSON keys stay bare.
 
 For a local variable or parameter, a trailing underscore is an escape for a
 keyword or a real name collision: `import_` is an example. The Lua API's `L` is

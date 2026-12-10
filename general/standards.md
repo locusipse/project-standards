@@ -10,23 +10,24 @@ flowchart LR
     propose --> merged[Merged here]
     merged --> adoption[adoption.md lists the<br/>repositories that differ]
     adoption --> apply[Applied: one draft pull<br/>request per repository]
-    merged --> check[Workspace checks<br/>detect and report]
+    merged --> check[The organization's checks<br/>detect and report]
     check --> owner{The owner chooses}
     owner --> repo[Change the repository]
     owner --> standard[Change the standard]
     owner --> exception[Record an exception]
 ```
 
-## Tooling lives in the workspace
+## Tooling lives in the organization's tooling
 
 - Tooling for how we work across the repositories, such as the inbox listing
-  and the checks against these standards, lives only in the
-  [workspace](https://github.com/locusipse/workspace) repository.
+  and the checks against these standards, lives only in the organization's
+  tooling, a private repository
+  ([public and private repositories](documentation.md#public-and-private-repositories)).
 - A member repository carries its `AGENTS.md` for this purpose, and nothing
   more ([agent guides](agent-guides.md)). A repository's own build, test and
   verify scripts are its code, not this tooling.
 - Every rule stays followable from the guides alone. A session without the
-  workspace tooling can follow every rule by reading the guides; the tooling
+  organization's tooling can follow every rule by reading the guides; the tooling
   checks the rules and holds none of them.
 
 *Check:* review.
@@ -42,8 +43,7 @@ flowchart LR
 - An exception is recorded in the repository's guide and in
   [adoption.md](adoption.md#known-differences).
 
-*Check:* review. [`make check-standards`](https://github.com/locusipse/workspace/blob/main/scripts/check-standards.py)
-in the workspace fails on any difference that adoption.md does not record as
+*Check:* review. The organization's `check-standards` fails on any difference that adoption.md does not record as
 known.
 
 ## Checks detect and report
@@ -58,18 +58,18 @@ known.
 
 *Check:* review of the checks themselves.
 
-## The workspace checks
+## The organization's checks
 
 Each rule in `general/` names the check that enforces it, or says that review
-does. The checks are make targets in the workspace:
+does. The checks are commands of the organization's tooling:
 
-| Target | Checks |
+| Check | Checks |
 |---|---|
-| [`make check-guides`](https://github.com/locusipse/workspace/blob/main/scripts/check-guides.py) | Every repository's agent guide ([agent guides](agent-guides.md#checked)) |
-| [`make check-inbox`](https://github.com/locusipse/workspace/blob/main/scripts/check-inbox.py) | Inbox items' file names, status lines and destinations ([inbox](inbox.md#the-status-line)) |
-| [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py) | Required documents, ADR indexes, routing rows, links and Mermaid blocks ([documentation](documentation.md)) |
-| [`make check-shared`](https://github.com/locusipse/workspace/blob/main/scripts/check-shared.py) | Files that must stay identical across the C++ repositories ([cpp](../cpp/README.md)) |
-| [`make check-standards`](https://github.com/locusipse/workspace/blob/main/scripts/check-standards.py) | All of the above, plus the pull request template and the [git](git.md) rules that history can show |
+| `check-guides` | Every repository's agent guide ([agent guides](agent-guides.md#checked)) |
+| `check-inbox` | Inbox items' file names, status lines and destinations ([inbox](inbox.md#the-status-line)) |
+| `check-docs` | Required documents, ADR indexes, routing rows, links and Mermaid blocks ([documentation](documentation.md)) |
+| `check-shared` | Files that must stay identical across the C++ repositories ([cpp](../cpp/README.md)) |
+| `check-standards` | All of the above, plus the pull request template and the [git](git.md) rules that history can show |
 
 Each check prints one line per repository and rule, with the rule's key
 (for example `docs:spec`). The key is the one named in the rule's *Check*
@@ -79,7 +79,7 @@ line, and the one [adoption.md](adoption.md) uses.
 
 **Proposed.** A rule that code can break may carry a *Detect:* line beside
 its *Check:* line. *Check:* says what enforces the rule; *Detect:* says how
-to find the places that may break it, so the workspace can list candidates
+to find the places that may break it, so the organization's tooling can list candidates
 to refactor. It gives one of:
 
 - **lint**: the tool and the rule's name, such as
@@ -116,7 +116,7 @@ two rules this repository already had: changes reach the repositories through
 repository records its exceptions in its own guide
 ([README.md](../README.md#using-these-standards-in-a-repository)).
 
-The owner asked on 2026-12-09 for the workspace to search the repositories
+The owner asked on 2026-12-09 for the organization's tooling to search the repositories
 for code that breaks a rule and list candidates to refactor. *Detect:*
 lines are the format that search reads; they stay **proposed** until the
 owner decides them.

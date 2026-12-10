@@ -7,7 +7,7 @@ repository root:
 - **Third-party code** is code from outside the organization, such as
   SQLite, Catch2 or zstd. It goes in `vendor/`.
 - **First-party dependencies** are other locusipse repositories, such as
-  centurion-engine or etcli-zig. They go in `extern/`.
+  etcli-zig. They go in `extern/`.
 
 These rules hold in every language. The language guides say how each
 build system reads the two directories.
@@ -25,9 +25,9 @@ build system reads the two directories.
 
 *Check:* review (`deps:vendor`).
 *Detect:* search: first-party code under a vendor directory, that is, a
-`vendor/` or `*/vendor/` entry named like a repository in the workspace's
-`repos.txt`, or holding a file with a locusipse SPDX header or a
-`github.com/locusipse/` URL. Examples: good `impulsor:vendor/zstd`.
+`vendor/` or `*/vendor/` entry named like a repository in the list of
+repositories the organization's tooling keeps, or holding a file with a locusipse SPDX header or a
+`github.com/locusipse/` URL. Examples: good `planar:native/vendor/`.
 
 ## extern/: first-party dependencies, as submodules
 
@@ -40,11 +40,11 @@ build system reads the two directories.
   the dependency's default branch while a tag is pending. A pin never
   points at an unmerged branch.
 - A pin moves in its own change, which says what the new pin brings and
-  what was run. Where the consumer records its pin in a document, as
-  impulsor and centurion do for centurion-engine (`docs/engine.md`), the
-  pointer and that document move together.
+  what was run. Where the consumer records its pin in a document, such as
+  a `docs/engine.md`, the pointer and that document move together.
 - Nothing under `extern/` is edited in the consumer. A fix goes to the
-  dependency's own repository first ("engine first" in the workspace guide),
+  dependency's own repository first ("engine first" in the organization's
+  tooling guide),
   and the consumer then moves its pin.
 - The build reads the dependency from `extern/` and nowhere else. If the
   submodule isn't checked out, the build fails and says to run
@@ -59,7 +59,7 @@ build system reads the two directories.
 that name a locusipse repository by URL (`github.com/locusipse/` in
 `build.zig.zon`, `CMakeLists.txt`, `cmake/**`, `Makefile`), then
 judgement: is it a first-party dependency the build reads? Examples: good
-`impulsor:.gitmodules:1`.
+`planar:.gitmodules:1`.
 
 ## Why submodules for our own code
 
@@ -70,9 +70,9 @@ dependency in place. Copying our own code into `vendor/` gives a second
 copy to keep in sync and loses that history. An ignored cache leaves the
 pin out of the repository.
 
-This applies to consumers of a repository, not to the workspace. The
-workspace lists its member repositories instead of pinning them
-([why not submodules](https://github.com/locusipse/workspace/blob/main/docs/why-not-submodules.md)).
+This applies to consumers of a repository, not to the organization's
+tooling, which lists the repositories it works across instead of pinning
+them.
 
 ## Sources
 
@@ -81,9 +81,9 @@ workspace lists its member repositories instead of pinning them
   organization controls, pinned by submodule; third-party code stays in
   `vendor/`; we don't vendor or commit our own repositories. The same
   decision made this a standard for every repository.
-- Existing practice: centurion and impulsor pin centurion-engine (and
-  centurion pins impulsor) as `extern/` submodules with relative URLs.
-  centurion-engine, impulsor, etcli-cpp and Planar commit third-party code
-  under `vendor/`.
+- Existing practice: Planar pins etcli-zig, and private component
+  repositories pin each other, as `extern/` submodules with relative URLs.
+  Planar and private component repositories commit third-party code under
+  `vendor/`.
 - The rule replaces the C++ guide's ignored `external/` cache for
   first-party dependencies, which no repository used.

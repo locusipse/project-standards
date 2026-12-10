@@ -3,7 +3,7 @@
 What counts as verified, the levels of testing, and how a change is checked
 against its proposal. This is the method for any product. How one product
 applies it, naming its components and surfaces, is that product's
-verification strategy in products
+verification strategy in the product repository
 ([documentation](documentation.md#layers)). How each language writes its
 tests is in its guide, such as [cpp testing](../cpp/docs/testing.md) or
 [python testing](../python/docs/testing.md).
@@ -37,8 +37,8 @@ of its surfaces gets:
 |---|---|---|
 | Unit | One module or function, without its collaborators | The component repository, per its language guide |
 | Integration | Components of one repository together, with real storage, processes or protocols | The component repository |
-| End to end | A scenario across repositories or products, as a user runs it | [product-workbench](https://github.com/locusipse/product-workbench) |
-| Eval | The behaviour of an agent or a model-driven step, graded over saved runs | The component repository, or product-workbench across products |
+| End to end | A scenario across repositories or products, as a user runs it | The end-to-end scenario repository ([documentation](documentation.md#public-and-private-repositories)) |
+| Eval | The behaviour of an agent or a model-driven step, graded over saved runs | The component repository, or the end-to-end scenario repository across products |
 | Acceptance | The acceptance checks a proposal states | Wherever the proposal places them; run at [Evaluation](#evaluation) |
 
 *Check:* review.
@@ -66,5 +66,5 @@ rules decided elsewhere, each with its own source. The acceptance-check
 condition and [Evaluation](#evaluation) are the owner's decision of
 2026-12-09 in P-53, which also placed the shared testing and verification
 method here. The [levels](#levels-of-testing) are **proposed**, read from the
-tests and evals the repositories and product-workbench hold as of December
+tests and evals the repositories and the end-to-end scenario repository hold as of December
 2026.
