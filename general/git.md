@@ -96,7 +96,10 @@ branches.
   never force it with `-D`.
 - Remove the branch's worktree, if it had one, before deleting the branch,
   with `git worktree remove`, which refuses a worktree with uncommitted
-  changes; never force it.
+  changes; never force it. One exception: git refuses any worktree with a
+  checked-out submodule, even a clean one. Such a worktree may be removed
+  with `git worktree remove --force`, but only after
+  `git status --porcelain --ignore-submodules=none` prints nothing in it.
 - In this order: remove the worktree, fast-forward the clone's default
   branch to the remote, then delete the branch with `git branch -d`. If
   `-d` refuses, stop and look.
@@ -130,4 +133,5 @@ automatically, and that a merged branch is deleted on the remote and locally.
 On 2026-12-09 the owner asked for the worktree and scratch rules above after
 the work ledger's directory had collected 17 GB of worktrees and session
 leftovers. The rules give worktrees their own directory, keep scratch out of
-it, and add removal after the merge.
+it, and add removal after the merge. The same day the owner allowed `--force` for a clean
+worktree with a checked-out submodule, which git removes no other way.
