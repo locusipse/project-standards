@@ -72,6 +72,10 @@ Status: accepted: [prd.md](../prd.md) R45, R46
 From: <the session or person that raised it>
 ```
 
+- **A proposal takes it on.** When a proposal in products' `proposals/`
+  takes the item on, the item is marked with the change ID
+  ([changes](changes.md#the-proposal)), and the proposal names the item.
+  **Proposed** form: `accepted: <proposal file> P-<number>`.
 - **The destination links back.** The document an `accepted` or
   `open-question` status names contains the item's file name, so the item can
   be found from where it went.

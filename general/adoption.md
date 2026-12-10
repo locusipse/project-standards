@@ -189,6 +189,40 @@ workspace's [`scripts/repo-kinds.txt`](https://github.com/locusipse/workspace/bl
 | .github | Not code | — | No | Its guide forbids private content, plans, funding and people. Not otherwise reviewed | None |
 | workspace, products, .github-private | Not consumed | — | No: private | Not public | workspace's `docs/methodology.md` |
 
+### Specs in products
+
+How each repository stands against the layout the owner decided on
+2026-12-09 (P-53): specs, architecture documents, verification strategies
+and ADRs in products under the owning product, proposals at products' top
+level, and generated developer documentation in each component repository
+([layers](documentation.md#layers),
+[required documents](documentation.md#required-documents)). Nothing has
+moved yet.
+
+- **Every component repository differs**: each keeps its spec, architecture
+  document and ADRs in its own `docs/`, as the table
+  [above](#layers-and-required-documents) shows, and none generates its
+  developer documentation. Until its product has moved, those documents stay
+  authoritative ([moving to products](documentation.md#moving-to-products)).
+- **Order of the move.** Centurion first: the specs, architecture documents
+  and ADRs of `centurion` and `centurion-engine`, leaving a pointer in each
+  `AGENTS.md`. Planar follows. Each product's verification strategy is
+  written after its move. Work in flight finishes under the earlier layout
+  first.
+- **products** has `proposals/` (from P-53) and no `specs/`,
+  `architecture/`, `verification/` or `adrs/` folder yet.
+- **Component `AGENTS.md`.** None follows the updated
+  [template](../templates/AGENTS.md) yet; each is changed in its own pull
+  request, carrying the change ID.
+- **Changes and verification.** [changes](changes.md) and
+  [verification](verification.md) apply to changes proposed from
+  2026-12-09. Changes already in flight that day finish without a proposal.
+- **The workspace checks.** `make check-docs` still checks the earlier
+  layout (`docs:spec`, `docs:architecture`, `docs:adr`, `docs:adr-index`)
+  in each component repository, and nothing checks the change ID yet. Both
+  change in the workspace in their own pull request; a check that compares
+  every repository with the new layout confirms when the move is complete.
+
 ## Questions for the owner
 
 None of these is resolved here. Each stays open until the owner answers it,
@@ -326,7 +360,31 @@ Raised by the documentation round of 2026-12-07:
     documents as the spec and says status changes in the component's
     roadmap.
 
+29. **Publishing from private repositories.** [Publishing](documentation.md#publishing)
+    lets only a public repository publish, while the decision of 2026-12-09
+    serves every component repository's developer documentation as its
+    GitHub Pages site. Does the second replace the first, or does a private
+    repository wait until it is public? Proposal 0002 is to settle what the
+    sites may publish.
+30. **Names in products.** The folder names `specs/`, `architecture/`,
+    `verification/` and `adrs/`, the anchor's name `specs/spec.md`, a moved
+    ADR's prefix (`<repository>-NNNN-<title>.md`), a proposal's file name,
+    the branch form `p-<number>-` and the pin line `Spec:
+    locusipse/products@<sha>` are proposed. Confirm or rename them.
+31. **Repositories without a product folder.** etcli-zig, etcli-cpp and
+    installer hold code but have no product folder in products. Which
+    product owns their specs and ADRs, or do they get folders of their own?
+
 ## History
+
+- 2026-12-09: specs, architecture documents, verification strategies and
+  ADRs move to products under the owning product, and every change starts
+  with a proposal there and carries its change ID (P-53):
+  [documentation](documentation.md#layers) is changed, and
+  [changes](changes.md) and [verification](verification.md) are new; git,
+  inbox and agent guides gain the change ID and the component guide part,
+  and the `AGENTS.md` template links products. Every component repository
+  differs until its product moves ([specs in products](#specs-in-products)).
 
 - 2026-12-09: documentation gains [Tone](documentation.md#tone) and
   [Repository files](documentation.md#repository-files): a fixed set of root

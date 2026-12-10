@@ -2,10 +2,12 @@
 
 How we keep documents current, how we write them, which documents each
 repository has and where they go. The rules under [Layers](#layers) to
-[Diagrams](#diagrams) were **decided** by the owner on 2026-12-06, and
-[Tone](#tone) and [Repository files](#repository-files) on 2026-12-09. The
-rules under [Proposed](#proposed) are **proposed** until the owner confirms
-them.
+[Diagrams](#diagrams) were **decided** by the owner on 2026-12-06,
+[Tone](#tone) and [Repository files](#repository-files) on 2026-12-09, and
+on 2026-12-09 the owner moved specs, architecture documents, verification
+strategies and ADRs into the products repository ([Layers](#layers),
+[Required documents](#required-documents)). The rules under
+[Proposed](#proposed) are **proposed** until the owner confirms them.
 Where each repository stands against them is in
 [adoption.md](adoption.md#documentation-layers-and-developer-documentation).
 
@@ -70,41 +72,114 @@ reports, never fails, the marketing words and exclamation marks it finds in
 
 ## Layers
 
-Each kind of question has one layer of documents that answers it.
+**Decided** by the owner on 2026-12-09 (change P-53; see
+[changes](changes.md)), replacing the layout decided on 2026-12-06. Every
+product's authoritative documents live in the private
+[products](https://github.com/locusipse/products) repository, under the
+owning product. A repository is an implementation unit, not a product
+boundary: it can split or merge as a project grows, and one product can be
+built from several repositories (Centurion is built from `centurion` and
+`centurion-engine`). Documents kept in products do not move when a
+repository's boundary does, and one change updates them in one place.
 
-| Layer | Answers | Document | Where |
+Each document type answers one question, so the same content is not written
+in two of them:
+
+| Document | Captures | Changes when | Where |
 |---|---|---|---|
-| Product | Why, for whom, and in what order | The PRD | Only in the private [products](https://github.com/locusipse/products) repository, as `<product>/prd.md`. A component repository links to its owning product ([agent guides](agent-guides.md)) and copies nothing from it. |
-| Behaviour | What a component does | Its spec: the living document of its behaviour | The component repository ([Required documents](#required-documents)) |
-| Construction | How it is built | Its architecture document, as deep as it needs | The component repository |
-| Decisions | Why a choice was made | ADRs, with an index | `docs/adr/` in the component repository |
+| PRD | Why the product exists, for whom, and which features it offers. No technical implementation | The product's goals or features change | products, `<product>/prd.md` |
+| Spec | How the product behaves and is built now: the living, authoritative description ([The spec](#the-spec)) | A proposal merges | products, `<product>/specs/` |
+| Architecture document | The structure of the system in depth: its components, their boundaries and how they interact, as built | An architectural proposal merges | products, `<product>/architecture/` |
+| Verification strategy | How this product is tested and verified: which surfaces get which checks, and its acceptance checks. One per product, with a section for any component that needs its own approach | A proposal changes how the product is verified | products, `<product>/verification/` |
+| ADR | One decision: the choice, the alternatives rejected and the reason | Never; a later ADR supersedes it | products, `<product>/adrs/`, in the folder of the product it decides for |
+| Proposal spec | One intended change: what will be different. It lists the products it affects, and covers architectural changes too ([changes](changes.md#the-proposal)) | While it is in flight; once merged it is a closed record | products, `proposals/` |
+| Developer documentation | How to use what was built | It is regenerated | The component repository ([Developer documentation](#developer-documentation)) |
+
+The folder names `specs/`, `architecture/`, `verification/` and `adrs/` are
+**proposed**: the owner's sketch leaves them to be settled. `<product>/prd.md`
+and the top-level `proposals/` are decided.
+
+Three rules keep the types apart:
+
+- **The spec states what is true now.** It carries no history and no
+  rationale, and links to ADRs for the why.
+- **The ADR holds the decision and its reasoning.** It does not restate the
+  design; it links to the spec and to the proposal that prompted it.
+- **The proposal describes the change, not the end state.** Once merged it
+  is a closed record and is not maintained.
+
+Not every proposal produces an ADR. An ADR is written only when a change
+makes a lasting decision; a small fix usually makes none.
+
+Methodology splits by scope. What would hold for any product is a standard
+here, such as [verification](verification.md). What names one product's
+components is that product's verification strategy, in products. How the
+work itself moves (the change pipeline, the inbox, the work ledger) is the
+workspace's
+[methodology](https://github.com/locusipse/workspace/blob/main/docs/methodology.md),
+linking the standards it follows.
 
 ```mermaid
 flowchart TD
-    prd["PRD (products, private)<br/>why, for whom, in what order"] --> spec["Spec<br/>what the component does"]
-    spec --> arch["Architecture<br/>how it is built"]
-    adr["ADRs, docs/adr/<br/>why a choice was made"] -.-> spec
+    proposal["Proposal spec, products/proposals/<br/>one intended change"] -->|merges into| spec
+    prd["PRD, products/&lt;product&gt;/prd.md<br/>why, for whom, which features"] --> spec["Spec<br/>how it behaves and is built now"]
+    spec --> arch["Architecture<br/>structure in depth"]
+    spec --> verif["Verification strategy<br/>how it is checked"]
+    adr["ADRs<br/>why a choice was made"] -.-> spec
     adr -.-> arch
+    spec -->|generated from, with the code| dev["Developer documentation<br/>in the component repository"]
 ```
 
-*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
-fails where a layer's document is missing (`docs:spec`, `docs:architecture`,
-`docs:adr`) and where `docs/adr/` has no index listing every ADR
-(`docs:adr-index`). That each document holds its own layer's content, and
-not another's, is checked by review.
+*Check:* review, until the workspace's
+[`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
+reads products. Today it checks the earlier layout in each component
+repository (`docs:spec`, `docs:architecture`, `docs:adr`, `docs:adr-index`);
+[adoption.md](adoption.md#specs-in-products) says what holds until each
+product has moved.
+
+### Moving to products
+
+- Work already in flight when a product moves finishes under the earlier
+  layout. Its documents move with the rest afterward.
+- Until a product's documents have moved, its component repositories'
+  `docs/spec.md`, architecture document and `docs/adr/` stay authoritative
+  under the rules of 2026-12-06 and 2026-12-07.
+- Moved files are copied fresh: the first commit in products names the
+  source repository and commit, where the earlier history stays.
+- ADRs keep their numbers and gain a prefix naming their source repository,
+  so existing references stay valid. The form of the prefix is
+  **proposed**: `<repository>-NNNN-<title>.md`.
+
+*Check:* review.
 
 ## Required documents
 
-Every repository that holds code exposes:
+A component repository, one that holds a product's code, keeps:
 
-| Document | Where | Status of the location |
-|---|---|---|
-| `README.md` | Repository root | Decided |
-| `AGENTS.md`, with `CLAUDE.md` linking to it | Repository root ([agent guides](agent-guides.md)) | Decided |
-| A spec | `docs/spec.md`, the spec's anchor ([The spec](#the-spec)) | Decided |
-| An architecture document | `docs/architecture.md` | **Proposed** |
-| ADRs | `docs/adr/NNNN-<title>.md` | Decided |
-| The ADR index | `docs/adr/README.md` | Decided (from [docs/](#docs)) |
+| Document | Where |
+|---|---|
+| `README.md` | Repository root ([The README](#the-readme)) |
+| `AGENTS.md`, with `CLAUDE.md` linking to it, built from the [component template](../templates/AGENTS.md) | Repository root ([agent guides](agent-guides.md)). It links the owning product's spec folder in products, so an agent in the code finds the spec in one hop |
+| Developer documentation, generated from the product's specs and the code | Served as the repository's GitHub Pages site ([Developer documentation](#developer-documentation)) |
+| Tests and evals | Beside the code they exercise. A page on how the repository is tested is generated from the product's verification strategy |
+
+It keeps no spec, architecture document or ADR of its own. Each product
+folder in products holds the rest:
+
+| Document | Where |
+|---|---|
+| The PRD | `<product>/prd.md` |
+| The spec, its anchor and the documents it links | `<product>/specs/` ([The spec](#the-spec)) |
+| The architecture document | `<product>/architecture/` |
+| The verification strategy | `<product>/verification/` |
+| ADRs and their index | `<product>/adrs/NNNN-<title>.md`, indexed in `<product>/adrs/README.md` |
+
+The folder names are proposed ([Layers](#layers)).
+
+The workspace, project-standards, infrastructure and site repositories are
+not product components. Their changes still start with a proposal, but
+change no spec: their standards and methodology documents describe them
+([changes](changes.md#the-proposal)).
 
 Which repositories hold code, which are public and which are consumed is
 kept in one workspace manifest,
@@ -112,35 +187,43 @@ kept in one workspace manifest,
 
 ### The spec
 
-**Decided** by the owner on 2026-12-07.
+**Decided** by the owner on 2026-12-07; its place moved to products on
+2026-12-09.
 
-- `docs/spec.md` is the main spec: the anchor for what the component does.
-  Every repository that holds code has one.
-- It states the component's behaviour in its own words, and references the
-  specialized spec documents that hold the detail of one area, such as the
-  engine's `docs/protocol.md` or `docs/data-model.md`. A specialized
+- Each product's specs have one anchor document: the main spec, which states
+  what the product does in its own words. Its file name is **proposed**:
+  `<product>/specs/spec.md`.
+- The anchor references the specialized spec documents that hold the detail
+  of one area, such as the engine's protocol or data model. A specialized
   document keeps its name and stays in use; the anchor links it and does not
   copy it.
+- A product built from several repositories has one anchor, with a section,
+  or a linked document, for each component that needs one.
 - A document that is the spec under another name, and not a specialized
-  part of it, is folded into `docs/spec.md` completely, and the links to it
-  are updated (for example impulsor's `docs/requirements.md`).
-- The spec describes behaviour. Why the component exists, for whom and in
-  what order belong to the PRD in products ([Layers](#layers)); how it is
-  built belongs to the architecture document.
+  part of it, is folded into the anchor completely, and the links to it are
+  updated.
+- The spec describes the product as it is. Why it exists, for whom and which
+  features it offers belong to the PRD; the structure in depth belongs to
+  the architecture document.
+
+*Check:* review. The workspace's `docs:spec` checks the earlier
+`docs/spec.md` until it is changed to read products.
 
 *Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
-(`docs:spec`) checks that `docs/spec.md` exists. That it is the anchor, that
-it links every specialized spec document, and that no other document is the
-spec under another name, is checked by review.
-
-*Check:* [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
-(`docs:readme`, `docs:agents`, `docs:spec`, `docs:architecture`, `docs:adr`,
-`docs:adr-index`). [`make check-guides`](https://github.com/locusipse/workspace/blob/main/scripts/check-guides.py)
+(`docs:readme`, `docs:agents`). [`make check-guides`](https://github.com/locusipse/workspace/blob/main/scripts/check-guides.py)
 checks the agent guide itself.
 
 ## Developer documentation
 
-A repository that others consume also exposes developer documentation:
+**Decided** by the owner on 2026-12-09: a component repository's developer
+documentation is generated from its product's specs in products and from the
+code, not maintained by hand, and served as the repository's GitHub Pages
+site. The specs stay the single source of truth, so nothing is written
+twice. How it is generated and published, and what it may publish from the
+private products repository, is a separate proposal, still open
+([generator and hosting](#generator-and-hosting)). Until that is decided, a
+repository that others consume exposes the documents below as they are
+written today:
 
 | Document | Written how | Where |
 |---|---|---|
@@ -235,7 +318,7 @@ these parts, in this order:
    taken from `examples/` where there is one. Not in a repository without
    code.
 4. `## Documentation`: a table linking the documents in `docs/` a reader
-   needs, the spec first. This table is the index of `docs/`; there is no
+   needs, a link to the owning product's specs first. This table is the index of `docs/`; there is no
    `docs/README.md`.
 5. `## License`: one line naming the licence and linking `LICENSE`. Only
    where there is a `LICENSE`.
@@ -292,11 +375,9 @@ Everything a reader needs beyond the README is in `docs/`:
 
 | Kind | Location |
 |---|---|
-| What the component does | `docs/spec.md` and the specialized spec documents it links ([The spec](#the-spec)) |
-| How it is built | `docs/architecture.md` (**proposed** location) |
-| Why a choice was made | `docs/adr/NNNN-<title>.md`, indexed in `docs/adr/README.md` |
+| What the product does, how it is built, why a choice was made | Not here: in the owning product's folder in products ([Layers](#layers)). Until the product has moved, `docs/spec.md`, `docs/architecture.md` and `docs/adr/` stay here ([Moving to products](#moving-to-products)) |
 | Developer documentation, in a consumed repository | `docs/quickstart.md`, `docs/guides/`, the generated API reference ([Developer documentation](#developer-documentation)) |
-| One topic in depth: data model, CLI, dependencies, toolchain, release | `docs/<topic>.md` |
+| One topic in depth for a developer: CLI usage, dependencies, toolchain, release | `docs/<topic>.md`. A topic that states behaviour, such as a data model or a protocol, is part of the spec and moves to products |
 | API contracts | In the code, in the form the language guide requires (Doxygen `///` for C++) |
 
 *Check:* the layer and developer documentation checks above;
@@ -334,13 +415,13 @@ and the lower one is fixed:
 1. An accepted ADR.
 2. The spec.
 3. The architecture document.
-4. The README.
+4. The README and the developer documentation.
 
-This order ranks the documents inside one component repository. Across
-repositories each layer answers its own questions
-([Layers](#layers)): the PRD and the other product documents in products
-are right about why, for whom and in what order; a component's ADRs, spec
-and architecture are right about what it does and how it is built. Until
+This order ranks one product's documents. Each type answers its own
+questions ([Layers](#layers)): the PRD is right about why, for whom and
+which features; the ADRs, spec and architecture are right about what the
+product does and how it is built. Between the spec and the code, the
+evaluation step decides ([verification](verification.md#evaluation)). Until
 2026-12-07 Centurion's `docs/direction.md` held both and was ranked above
 products; the owner split it by layer on that date, and it is now a pointer.
 A disagreement found between any two documents is reported to the owner.
@@ -369,7 +450,7 @@ acceptance check can be mapped to it.
 [shape](../shapes/README.md). Every cell below is proposed, including the
 cells that only restate a decided rule for that shape.
 
-| Shape | `README.md`, `AGENTS.md` | Spec, architecture, ADRs | Quickstart, guides, examples (if consumed) | API reference (if consumed) |
+| Shape | `README.md`, `AGENTS.md` | Spec, architecture, ADRs (in the owning product's folder in products) | Quickstart, guides, examples (if consumed) | API reference (if consumed) |
 |---|---|---|---|---|
 | Library | Required | Required | Required | Required, from source comments |
 | Command-line tool | Required | Required | Required | Ask: whether the command reference (commands, exit codes) is the API reference |
@@ -389,9 +470,14 @@ reports, never fails (`docs:shape`), reading each repository's shapes from
 
 ### Generator and hosting
 
-**Open: the owner chooses.** Which generator builds the API reference and the
-site for each language, and where they are hosted. Nothing is chosen here.
-These are the options that fit the tools already in use:
+**Open: the owner chooses**, in a separate proposal (0002). Which generator
+builds the developer documentation and the API reference for each language,
+the shared theme, when the sites regenerate and go live, and what they may
+publish from the private products repository. The owner decided on
+2026-12-09 that each component repository's developer documentation is
+served as its own GitHub Pages site, which settles hosting option (b) below;
+the rest is not chosen here. These are the options that fit the tools
+already in use:
 
 | For | Already in use | Options |
 |---|---|---|
@@ -405,8 +491,10 @@ These are the options that fit the tools already in use:
 | Hosting | GitHub Pages serves locusipse.com, deployed by a GitHub Actions workflow on every push to `main` | (a) locusipse.com, under its own domain. (b) Each public repository's own GitHub Pages site. |
 
 Only a public repository publishes ([Publishing](#publishing)), so a consumed
-private repository has nowhere to publish until it is public. That is a
-question in [adoption.md](adoption.md#questions-for-the-owner).
+private repository has nowhere to publish until it is public, while the
+decision of 2026-12-09 serves every component repository's developer
+documentation as its GitHub Pages site. Both are questions in
+[adoption.md](adoption.md#questions-for-the-owner).
 
 *Check:* none until a choice is made. [`make check-docs`](https://github.com/locusipse/workspace/blob/main/scripts/check-docs.py)
 reports a missing API reference, never fails (`docs:api-reference`).
@@ -432,3 +520,14 @@ Everything under [Proposed](#proposed) is **proposed**, and the generator and
 hosting are open. The options for them were read from the tools in use on
 2026-12-06: `cpp/Doxyfile.lint`, locusipse.com's `hugo.toml` and
 `.github/workflows/pages.yml`, and the Lua and Python guides.
+
+On 2026-12-09 the owner decided, in change P-53 (the first proposal in
+products' `proposals/`), that specs, architecture documents, verification
+strategies and ADRs move from the component repositories into products under
+the owning product, that proposal specs live at products' top level, that a
+component repository keeps its README, its `AGENTS.md` and developer
+documentation generated from the specs and the code and served on GitHub
+Pages, and the three rules that keep the document types apart. The folder
+names under each product, the anchor's file name and the form of a moved
+ADR's prefix are **proposed**: the owner's layout is a sketch with names
+still to settle.

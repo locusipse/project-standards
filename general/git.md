@@ -20,7 +20,11 @@
   one.
 - The description is short, lowercase kebab-case, and starts with the ADR
   or issue number when there is one (`feat/child-runs`,
-  `docs/adr-0025-shared-commands`).
+  `docs/adr-0025-shared-commands`). A branch of a change carries its change
+  ID; **proposed** form: the description starts `p-<number>-`
+  (`docs/p-53-centralize-specs`) ([changes](changes.md#the-change-id)).
+  The proposal's own branch is named before its number exists and carries
+  none.
 - Never commit to a repository's default branch. The only exception is the
   first commit of a new, empty repository.
 
@@ -69,6 +73,11 @@ branches.
 ## Pull requests
 
 - Open a **draft** PR. The owner reviews and merges.
+- Every change starts with a proposal in products, and the title of each of
+  its pull requests starts with its change ID:
+  `P-53 docs(standards): move specs into products`
+  ([changes](changes.md)). The code pull requests merge first and the
+  proposal's last.
 - A session merges a pull request only when the owner tells it to merge that
   pull request, in that session. The instruction covers the pull requests it
   names and no others. No kind of change merges automatically: not docs, and
@@ -133,5 +142,7 @@ automatically, and that a merged branch is deleted on the remote and locally.
 On 2026-12-09 the owner asked for the worktree and scratch rules above after
 the work ledger's directory had collected 17 GB of worktrees and session
 leftovers. The rules give worktrees their own directory, keep scratch out of
-it, and add removal after the merge. The same day the owner allowed `--force` for a clean
+it, and add removal after the merge. On 2026-12-09 the owner made every
+change carry a change ID in its branches and pull request titles, with the
+code merging before the proposal (P-53). The same day the owner allowed `--force` for a clean
 worktree with a checked-out submodule, which git removes no other way.

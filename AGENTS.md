@@ -19,6 +19,9 @@ files to copy into new repositories in `templates/`. See
 | Which files a repository has, what goes in the README and in `docs/`, tone | [Repository files](general/documentation.md#repository-files), [Tone](general/documentation.md#tone) |
 | How a standard is set, applied and checked; which workspace check enforces what | [general/standards.md](general/standards.md) |
 | How agent sessions hand work to each other (the inbox) | [general/inbox.md](general/inbox.md) |
+| Where specs, architecture, verification strategies, ADRs and proposals live | [Layers](general/documentation.md#layers) |
+| How a change moves: proposal first, the change ID, merge order | [general/changes.md](general/changes.md) |
+| What counts as verified, levels of testing, evaluation against a proposal | [general/verification.md](general/verification.md) |
 | Which repository follows which commit, and known differences | [general/adoption.md](general/adoption.md) |
 
 ## Rules
