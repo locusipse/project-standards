@@ -26,6 +26,13 @@ Start from [templates/AGENTS.md](../templates/AGENTS.md).
    inbox, per [inbox.md](inbox.md#in-a-component-repository).
 6. **Verify before done**: the exact commands that must pass before an agent
    reports work done, such as `make test-all` and `make test PRESET=asan`.
+7. **In a component repository**: a link to the owning product's spec
+   folder in products, so the spec is one hop from the code; how to run the
+   tests; and a note that the repository's developer documentation is
+   generated from the specs and the code
+   ([documentation](documentation.md#required-documents)). Every component
+   repository builds this from the one
+   [template](../templates/AGENTS.md).
 
 ## Checked
 
@@ -57,6 +64,9 @@ A guide that is out of date is a bug: fix it in the change that noticed it.
   repository's own guide wins inside that repository.
 
 ## Sources
+
+The component part (item 7) is the owner's decision of 2026-12-09 (P-53),
+when specs, architecture documents and ADRs moved into products.
 
 The shape is the one used by centurion-engine, centurion, impulsor and planar
 as of December 2026. Using a symlink for `CLAUDE.md` everywhere is new:

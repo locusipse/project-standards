@@ -30,6 +30,8 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Pull request template and adoption instructions | [pr-templates/](pr-templates/README.md) | Written |
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
 | Documentation: layers, required documents, developer documentation, repository files, the README, tone | [general/documentation.md](general/documentation.md) | Written; rules decided 2026-12-06 and 2026-12-09, some proposed |
+| Changes: proposal first, the change ID, the order pull requests merge in | [general/changes.md](general/changes.md) | Decided 2026-12-09, some forms proposed |
+| Verification: what counts as verified, levels of testing, evaluation | [general/verification.md](general/verification.md) | Decided 2026-12-09; levels proposed |
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
 | Setting, applying and checking standards | [general/standards.md](general/standards.md) | Decided 2026-12-06 |
 | Handing work between sessions (the inbox) | [general/inbox.md](general/inbox.md) | Decided 2026-12-06 |
