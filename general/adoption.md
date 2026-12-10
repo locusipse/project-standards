@@ -90,7 +90,6 @@ differs today; each one is the owner's to keep, change or drop
 | .github | `git:conventional-subject` | both authored commits (53a91dc, 1d89bcf) omit the scope and 0433230 (web edit) is not in the form; the rule has no date yet | 2026-12-06 |
 | project-standards | `docs:links` | relative links in templates/ point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
 | project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
-| locusipse.com | `docs:license` | public and no LICENSE at the root (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
 | etcli-zig | `docs:community` | own CODE_OF_CONDUCT.md; the organization's in .github applies (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
 | etcli-cpp | `docs:community` | own CODE_OF_CONDUCT.md; the organization's in .github applies (check FAIL; repository files, decided 2026-12-09) | 2026-12-10 |
 
@@ -341,10 +340,11 @@ Raised by the documentation round of 2026-12-07:
   ([specs in the product repository](#specs-in-the-product-repository)).
 - 2026-12-09: the repositories adopt the repository files: front-page
   READMEs, CHANGELOGs, CONTRIBUTING for planar and locusipse.com, and the
-  dated material moved to the end-to-end scenario repository's `records/`.
-  Two differences stay among the public repositories: locusipse.com's
-  licence (the owner chooses one for site content) and etcli-zig's own code
-  of conduct (goes when `.github` has the organization's).
+  dated material moved to the end-to-end scenario repository's `records/`,
+  and a licence for locusipse.com (content CC BY 4.0, code MIT; owner,
+  2026-12-10). One difference stays among the public repositories:
+  etcli-zig's own code of conduct (goes when `.github` has the
+  organization's).
 - 2026-12-09: documentation gains [Tone](documentation.md#tone) and
   [Repository files](documentation.md#repository-files): a fixed set of root
   files, the README as a front page under 300 lines with fixed sections,
