@@ -8,7 +8,7 @@ language.
 
 | Shape | What it is | Example | Layout |
 |---|---|---|---|
-| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | A command-line tool that manages a local database | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs) |
+| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | A command-line tool that manages a local database | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs). Go: [layout](../go/README.md#layout) |
 | Library | Reusable code with no product rules in it, consumed by other targets or repositories. | A library that parses and validates configuration files | C++: [`src/libs/<library>/`](../cpp/docs/organization.md#where-code-belongs) |
 | Service | A long-running process: start up, serve requests or events, shut down cleanly. | A daemon that runs scheduled jobs and serves their status | C++: [`src/services/<service>/`](../cpp/docs/organization.md#where-code-belongs) |
 | Workflow | A Lua script a durable workflow engine runs and replays: steps, activity calls, a result. | A workflow that reserves stock, charges a card and books shipping | Lua: [layouts](../lua/README.md#layout) |
