@@ -69,7 +69,10 @@ A plugin that supports Codex also has a portable root manifest,
 - `name` is the namespace: it equals the directory under `plugins/`, and skills
   and agents are addressed as `<name>:<skill>` and `<name>:<agent>`. Never
   rename it; planar kept the `planar` namespace through its move into
-  `plugins/planar/`.
+  `plugins/planar/`. One exception (owner, 2026-12-10): a plugin built under
+  an interim name, because another plugin still held its final name, may
+  take that name once, when the name is free. planar's `ledger` plugin did
+  so: it became `planar` when the spec plugin left planar's default branch.
 - A Claude-only plugin has only the Claude manifest and says "Claude Code
   plugin" in its README (conductor).
 - The root manifest packages the files; it does not prove that roles dispatch
