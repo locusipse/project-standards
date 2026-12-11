@@ -9,6 +9,7 @@ page says which repositories still differ.
 | Repository | Languages | Follows | Agent guide | Known differences |
 |---|---|---|---|---|
 | etcli-zig | Zig | [zig](../zig/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
+| etcli-cpp | C++ | [cpp](../cpp/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | planar | Zig, Python, Markdown plugins | [SQL migrations](sql-migrations.md), [zig](../zig/README.md), [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
 | locusipse.com | Hugo templates, CSS, Python (`scripts/engrave.py`) | python, shell | `CLAUDE.md` links to `AGENTS.md` | No Hugo or web guide yet |
 | .github | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
@@ -100,6 +101,7 @@ differs today; each one is the owner's to keep, change or drop
 | etcli-zig | `docs:community` | own CODE_OF_CONDUCT.md; the organization's in .github applies (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
 | etcli-zig | `docs:readme-length` | 544 lines; the limit is 300 (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
 | etcli-zig | `docs:readme-sections` | missing ## Status, ## Getting started (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
+| etcli-cpp | `docs:community` | own CODE_OF_CONDUCT.md; the organization's in .github applies (check FAIL; repository files, decided 2026-12-09) | 2026-12-10 |
 
 ## Documentation layers and developer documentation
 
@@ -321,6 +323,9 @@ Raised by the documentation round of 2026-12-07:
 
 ## History
 
+- 2026-12-10: etcli-cpp, the C++26 CLI library, joins the table above as it
+  goes public; it follows the C++ standards. Like etcli-zig, it keeps its own
+  code of conduct until the organization's is in `.github`.
 - 2026-12-10: a public repository never links to or names a private one,
   and the organization's tooling guide carries all routing into private
   repositories ([public and private repositories](documentation.md#public-and-private-repositories),
