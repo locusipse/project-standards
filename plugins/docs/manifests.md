@@ -171,7 +171,10 @@ Bad:
 
 `name` is the namespace: it equals the directory under `plugins/`, and skills
 and agents are addressed as `<name>:<skill>` and `<name>:<agent>`. Never
-rename it, including when the plugin moves within the repository.
+rename it, including when the plugin moves within the repository. One
+exception (owner, 2026-12-10): a plugin built under an interim name, because
+another plugin still held its final name, may take that name once, when the
+name is free.
 
 Why: operators, other skills and recorded evidence address the plugin by
 its namespace; a rename breaks every one of them.
