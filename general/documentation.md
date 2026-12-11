@@ -424,6 +424,10 @@ component repository:
 - Eval and test-run results, and assessments of a run, go in the
   end-to-end scenario repository
   ([Public and private repositories](#public-and-private-repositories)).
+- A dated document that ADRs or a spec still cite as evidence (an
+  assessment, an old build brief) goes in the end-to-end scenario
+  repository's `records/<repository>/`, keeping its name and anchors, and
+  the citations link there.
 - Handoffs, plans and open items go in the owning product's inbox in the
   product repository (the inbox pattern, in the organization's tooling guide), or in the work ledger.
 - What stays true after the moment passes becomes an ADR, a spec section or

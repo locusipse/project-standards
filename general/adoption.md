@@ -90,17 +90,7 @@ differs today; each one is the owner's to keep, change or drop
 | .github | `git:conventional-subject` | both authored commits (53a91dc, 1d89bcf) omit the scope and 0433230 (web edit) is not in the form; the rule has no date yet | 2026-12-06 |
 | project-standards | `docs:links` | relative links in templates/ point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
 | project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
-| .github | `docs:license` | public and no LICENSE at the root (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| .github | `docs:community` | missing the organization's CODE_OF_CONDUCT.md, SECURITY.md (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| locusipse.com | `docs:license` | public and no LICENSE at the root (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| locusipse.com | `docs:contributing` | public, holds code and no CONTRIBUTING.md (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| locusipse.com | `docs:readme-sections` | missing ## Status, ## Getting started, ## Documentation (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| planar | `docs:contributing` | public, holds code and no CONTRIBUTING.md (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| planar | `docs:changelog` | tags releases and has no CHANGELOG.md (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| planar | `docs:readme-sections` | missing ## Status, ## Getting started, ## Documentation, ## License (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
 | etcli-zig | `docs:community` | own CODE_OF_CONDUCT.md; the organization's in .github applies (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| etcli-zig | `docs:readme-length` | 544 lines; the limit is 300 (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
-| etcli-zig | `docs:readme-sections` | missing ## Status, ## Getting started (check FAIL; repository files, decided 2026-12-09) | 2026-12-09 |
 | etcli-cpp | `docs:community` | own CODE_OF_CONDUCT.md; the organization's in .github applies (check FAIL; repository files, decided 2026-12-09) | 2026-12-10 |
 
 ## Documentation layers and developer documentation
@@ -348,7 +338,13 @@ Raised by the documentation round of 2026-12-07:
   utility, a component with no product vision of its own, owns itself and
   keeps a PRD. Every component repository differs until its product moves
   ([specs in the product repository](#specs-in-the-product-repository)).
-
+- 2026-12-09: the repositories adopt the repository files: front-page
+  READMEs, CHANGELOGs, CONTRIBUTING for planar and locusipse.com, and the
+  dated material moved to the end-to-end scenario repository's `records/`,
+  and a licence for locusipse.com (content CC BY 4.0, code MIT; owner,
+  2026-12-10). One difference stays among the public repositories:
+  etcli-zig's own code of conduct (goes when `.github` has the
+  organization's).
 - 2026-12-09: documentation gains [Tone](documentation.md#tone) and
   [Repository files](documentation.md#repository-files): a fixed set of root
   files, the README as a front page under 300 lines with fixed sections,
