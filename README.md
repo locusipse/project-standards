@@ -36,6 +36,7 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Setting, applying and checking standards; the rule entry | [general/standards.md](general/standards.md) | Written |
 | Project shapes | [shapes/README.md](shapes/README.md) | Written |
 | C++ | [cpp/README.md](cpp/README.md) | Written |
+| Go | [go/README.md](go/README.md) | Initial, written before any Go code; every rule proposed |
 | Lua | [lua/README.md](lua/README.md) | Written; [open decisions](lua/DECISIONS.md) |
 | Python | [python/README.md](python/README.md) | Written; [open decisions](python/DECISIONS.md) |
 | Shell | [shell/README.md](shell/README.md) | Written |
