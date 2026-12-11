@@ -14,9 +14,12 @@ is not affected.
 Every log record a component writes has these parts and no others:
 
 - **time**: when it was written, in UTC.
-- **level**: one of `debug`, `info`, `warn` or `error`. `error` is a
-  failure the component could not recover from in the operation at hand;
-  `warn` is one it recovered from or refused on purpose.
+- **level**: one of `trace`, `debug`, `info`, `warn`, `error` or
+  `critical`. `error` is a failure the component could not recover from in
+  the operation at hand; `warn` is one it recovered from or refused on
+  purpose; `critical` is one after which the program stops or can no longer
+  do its work. A library with other level names maps each to the nearest of
+  these six when it writes the record.
 - **component**: a dotted, lower-case name for the part of the program
   that writes it, such as `store.migrate` or `http.server`. A component's
   name is stable: a query filters on it.
@@ -36,8 +39,11 @@ digests, outcomes and error codes. A field never holds a secret, a
 credential, or text a user or a model wrote.
 
 When the records are exported through OpenTelemetry, the level is the
-record's severity, the message is its body, the component and the fields
-are its attributes, and the trace and span ids are its own.
+record's severity: `trace`, `debug`, `info`, `warn`, `error` and `critical`
+are the severity numbers 1, 5, 9, 13, 17 and 21 (`TRACE`, `DEBUG`, `INFO`,
+`WARN`, `ERROR` and `FATAL`), and the level's name is the severity text. The
+message is the record's body, the component and the fields are its
+attributes, and the trace and span ids are its own.
 
 Why: a fixed message and typed fields let a query count and filter records
 without parsing text, the same field names join records from different
@@ -72,6 +78,6 @@ Bad:
 *Status:* proposed
 *Check:* review (`log:record-shape`).
 *Detect:* search: a log call whose message is built from values, such as
-`` `(log|logger)[.:]+\w+\(\s*(f"|.*format\(|.*%)` `` in source files, then
-judgement: each match, and every log call in a file that has one, against
-the parts above.
+`` `(log|logger)[.:]+\w+\(\s*(f"|`[^`]*\$\{|"[^"]*\{[^"]*\}|.*format\(|.*%)` ``
+in `**/*.{c,cc,cpp,cppm,h,hpp,py,ts,tsx,js,zig,swift}`, then judgement: each
+match, and every log call in a file that has one, against the parts above.
