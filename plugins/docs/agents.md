@@ -10,10 +10,11 @@ and changes nothing else. A skill or another agent dispatches it as
 
 - One file per role: `agents/<agent>.md`. The front matter `name` equals the
   file name without `.md`. *Check:* review; lint **proposed**.
-- Name the role with a lowercase noun, hyphenated when it needs two words:
-  `worker`, `reviewer`, `planner`, `mapper`, `decider`, `auditor`,
-  `check-runner`, `gate-reviewer`, `spec-checker`, `spec-reviewer`,
-  `process-auditor`; `conductor`, `arbiter`.
+- Name the role with a lowercase noun, hyphenated when it needs two words
+  (roles of planar's spec plugin and the conductor, at tags
+  `planar-plugin-v0.1.0` and `conductor-v0.1.1`): `worker`, `reviewer`,
+  `planner`, `mapper`, `decider`, `auditor`, `check-runner`, `gate-reviewer`,
+  `spec-checker`, `spec-reviewer`, `process-auditor`; `conductor`, `arbiter`.
 - Give each new role a row in the agents table of `docs/architecture.md`
   (Agent, Job, Does not).
 
@@ -45,12 +46,13 @@ tools: Read, Grep, Glob, Bash, Write
 
 - A role that must edit code but must not dispatch uses
   `disallowedTools: Agent` instead of an allow-list (worker).
-- A role that omits `tools` inherits every tool. Only the planar
-  orchestrator does this (**observed**; see [DECISIONS](../DECISIONS.md)).
-- **`model`**: see [DECISIONS](../DECISIONS.md). Planar sets no `model` and
-  binds model and effort per host in `profiles/<name>.yaml`; conductor pins
-  `model: opus` / `model: sonnet` in front matter and states the effort in
-  the body ("Your binding is Opus at high effort (TS-9.3)").
+- A role that omits `tools` inherits every tool. Only the spec plugin's
+  orchestrator did this (**observed**; see [DECISIONS](../DECISIONS.md)).
+- **`model`**: see [DECISIONS](../DECISIONS.md). Planar's spec plugin set no
+  `model` and bound model and effort per host in `profiles/<name>.yaml`;
+  the conductor pinned `model: opus` / `model: sonnet` in front matter and
+  stated the effort in the body ("Your binding is Opus at high effort
+  (TS-9.3)").
 
 ## Body
 

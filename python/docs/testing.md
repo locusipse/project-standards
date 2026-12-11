@@ -53,8 +53,9 @@ test is an explicitly enabled control.
 
 ## The gate
 
-The runner is `evals/planar/adapters/eval_test_suite.py`, called once per
-directory by `make evals-test`. It is the model for a meaningful gate (see
+The runner in planar's evaluation workspace (tag `planar-plugin-v0.1.0`) was
+`evals/planar/adapters/eval_test_suite.py`, called once per directory by
+`make evals-test`. It is the model for a meaningful gate (see
 [shapes](../../shapes/README.md#rules-for-every-shape)):
 
 - Discover explicitly: `unittest.defaultTestLoader.discover(directory,

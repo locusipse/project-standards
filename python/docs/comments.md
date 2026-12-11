@@ -16,7 +16,9 @@ planar. Review enforces this page.
   `"""Explicit Planar evaluation project and evidence selection (TS-19.10)."""`
   [spec identifiers in 58 files, task identifiers `T-0nn` in 120.]
 - A script run by people or agents carries its whole manual in the module
-  docstring, as `plugins/planar/scripts/watchdog.py` does:
+  docstring, as planar's spec plugin's
+  [`plugins/planar/scripts/watchdog.py`](https://github.com/locusipse/planar/blob/planar-plugin-v0.1.0/plugins/planar/scripts/watchdog.py)
+  does (tag `planar-plugin-v0.1.0`):
   1. one-line summary;
   2. the spec sections it implements;
   3. its constraints (standard library only, what it reads and writes);
@@ -70,7 +72,8 @@ planar. Review enforces this page.
 ## Documents beside the code
 
 - Keep the workspace's commands, inputs and outputs in its `README.md`
-  (`evals/README.md`), and the design in `docs/` (`docs/evals/harness.md`).
+  (`evals/README.md`), and the design in `docs/` (`docs/evals/harness.md`;
+  both planar at tag `planar-plugin-v0.1.0`).
 - Update them in the same change as a command, flag, output or exit code
   (planar `AGENTS.md`, "Documentation"). See
   [general/documentation.md](../../general/documentation.md).

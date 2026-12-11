@@ -5,9 +5,14 @@ manifests for Claude Code and Codex, with no compiled code. This guide covers
 every repository of the [agent plugin shape](../shapes/README.md). It was
 taken from the planar repository at
 [`3beb9a9`](https://github.com/locusipse/planar/tree/3beb9a99af9f82f6f92f8543bd3296eb64b193a9),
-which holds two plugins: `planar` (Claude Code and Codex) and `conductor`
-(Claude Code only). Python in `evals/` follows the [Python guide](../python/README.md);
-this guide covers only what is installed as a plugin and how it is validated.
+which then held two plugins: `planar`, a spec plugin (Claude Code and
+Codex), and `conductor` (Claude Code only). Both have since left planar's
+default branch; their last versions are tagged
+[`planar-plugin-v0.1.0`](https://github.com/locusipse/planar/tree/planar-plugin-v0.1.0)
+and [`conductor-v0.1.1`](https://github.com/locusipse/planar/tree/conductor-v0.1.1).
+Planar now ships one plugin, `planar`: the work ledger's skills. Python in
+`evals/` follows the [Python guide](../python/README.md); this guide covers
+only what is installed as a plugin and how it is validated.
 
 ## Doctrine
 
@@ -63,8 +68,9 @@ plugins/<plugin>/
 └── examples/                    # sample user configuration
 ```
 
-Create only the directories the plugin needs. The conductor has `skills/`,
-`agents/`, `references/` and a README; planar has all of the above.
+Create only the directories the plugin needs. At `3beb9a9` the conductor had
+`skills/`, `agents/`, `references/` and a README; planar's spec plugin had all
+of the above.
 
 ### Where content belongs
 
@@ -97,6 +103,7 @@ Create only the directories the plugin needs. The conductor has `skills/`,
 ## Configurations
 
 None yet. No linter checks plugin content in planar: every rule here is
-checked by review, except the eval inventory and suite counts that
-`make evals-test` enforces. A plugin lint is **proposed** in
+checked by review. Until the spec plugin left planar, `make evals-test`
+enforced its eval inventory and suite counts (planar at
+`planar-plugin-v0.1.0`). A plugin lint is **proposed** in
 [testing](docs/testing.md#proposed-plugin-lint).

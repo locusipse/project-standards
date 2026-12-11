@@ -1,13 +1,16 @@
 # Python conventions
 
-How locusipse writes Python. The only Python in the organization today is
-planar: the evaluation workspace under `evals/` (a uv project that is both a
-command-line tool and a library of harness modules) and two standard-library
-helper scripts shipped inside the plugin under `plugins/planar/scripts/`. The
-baseline is CPython 3.12 or newer, with dependencies locked by uv. Every rule
-below was read from planar at commit `3beb9a9`; see [Sources](docs/sources.md).
-Rules nobody has decided yet are marked **proposed**; open questions are in
-[DECISIONS.md](DECISIONS.md).
+How locusipse writes Python. The rules were read from planar at commit
+`3beb9a9`, where the only Python in the organization was planar's: the
+evaluation workspace under `evals/` (a uv project that is both a command-line
+tool and a library of harness modules) and two standard-library helper
+scripts shipped inside its spec plugin under `plugins/planar/scripts/`. Both
+have since left planar's default branch with the spec plugin; their last
+versions are at tag
+[`planar-plugin-v0.1.0`](https://github.com/locusipse/planar/tree/planar-plugin-v0.1.0).
+The baseline is CPython 3.12 or newer, with dependencies locked by uv. See
+[Sources](docs/sources.md). Rules nobody has decided yet are marked
+**proposed**; open questions are in [DECISIONS.md](DECISIONS.md).
 
 ## Doctrine
 
@@ -50,7 +53,8 @@ Planar has no `__init__.py` files and no `src/` directory; modules import each
 other by bare name with the directory on `PYTHONPATH` (see
 [DECISIONS.md](DECISIONS.md) before copying that).
 
-**Standalone script shipped in a plugin** (planar's `plugins/planar/scripts/`):
+**Standalone script shipped in a plugin** (planar's spec plugin,
+`plugins/planar/scripts/` at tag `planar-plugin-v0.1.0`):
 
 ```text
 plugins/<plugin>/scripts/

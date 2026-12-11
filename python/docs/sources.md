@@ -3,10 +3,13 @@
 Extracted on 2026-12-06 from the clean local checkout of
 [locusipse/planar](https://github.com/locusipse/planar) at commit
 [`3beb9a99af9f82f6f92f8543bd3296eb64b193a9`](https://github.com/locusipse/planar/tree/3beb9a99af9f82f6f92f8543bd3296eb64b193a9).
-All paths below are relative to that revision. Planar is the only Python in
-the organization: 413 tracked `.py` files, 411 under `evals/` and two under
-`plugins/planar/scripts/`. Counts were taken with `git grep` and an `ast`
-walk over every tracked file; nothing was executed in planar.
+All paths below are relative to that revision. Planar was then the only
+Python in the organization: 413 tracked `.py` files, 411 under `evals/` and two
+under `plugins/planar/scripts/`. The evaluation workspace and the spec plugin
+have since left planar's default branch; their last versions are at tag
+[`planar-plugin-v0.1.0`](https://github.com/locusipse/planar/tree/planar-plugin-v0.1.0).
+Counts were taken with `git grep` and an `ast` walk over every tracked file;
+nothing was executed in planar.
 
 No owner decision about Python exists yet. Rules restating planar's
 `AGENTS.md`, its Makefile or its config are sourced; rules generalized from

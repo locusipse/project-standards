@@ -10,7 +10,7 @@ page says which repositories still differ.
 |---|---|---|---|---|
 | etcli-zig | Zig | [zig](../zig/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | etcli-cpp | C++ | [cpp](../cpp/README.md) | `CLAUDE.md` links to `AGENTS.md` | — |
-| planar | Zig, Python, Markdown plugins | [SQL migrations](sql-migrations.md), [zig](../zig/README.md), [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
+| planar | Zig, Python, Markdown plugin | [SQL migrations](sql-migrations.md), [zig](../zig/README.md), [python](../python/README.md), [plugins](../plugins/README.md), shell | `CLAUDE.md` links to `AGENTS.md` | Manifests still name `rdrsss/planar` ([plugins decision 5](../plugins/DECISIONS.md)) |
 | locusipse.com | Hugo templates, CSS, Python (`scripts/engrave.py`) | python, shell | `CLAUDE.md` links to `AGENTS.md` | No Hugo or web guide yet |
 | .github | Markdown | [documentation](documentation.md) | `CLAUDE.md` links to `AGENTS.md` | — |
 | media-vault (`rdrsss`) | Swift | — (Swift guide to write) | `AGENTS.md` | — |
@@ -79,7 +79,7 @@ differs today; each one is the owner's to keep, change or drop
 | planar | `zig:module-comment` | none of the 9 files in native/ opens with a `//!` comment (review) | 2026-12-09 |
 | planar | `zig:cli-etcli` | native/main.zig parses arguments by hand (`Options.parse`, 21 `eq(u8, arg, …)` branches) and writes its usage text by hand; the refactor onto etcli closes it (review) | 2026-12-09 |
 | planar | `zig:cli-handlers` | native/main.zig handles about 20 verbs itself, with no handlers/ directory; the same refactor closes it (review) | 2026-12-09 |
-| planar | `docs:examples` | no examples/; plugins/planar/examples/ holds one sample settings file (check FAIL) | 2026-12-06 |
+| planar | `docs:examples` | no examples/ (check FAIL); the sample settings file in plugins/planar/examples/ left with the spec plugin (tag planar-plugin-v0.1.0) | 2026-12-06 |
 | planar | `docs:guides` | no docs/guides/ (check FAIL) | 2026-12-06 |
 | planar | `docs:quickstart` | no docs/quickstart.md; README.md has an Installation and status section (question 8; check FAIL) | 2026-12-06 |
 | planar | `git:conventional-subject` | 3 of 4 non-merge commits since 2026-12-06 have no scope; the rule has no date yet | 2026-12-06 |
@@ -132,7 +132,7 @@ manifest of the organization's tooling.
 
 | Repository | Developer documentation (if consumed) | Examples | Publishes | Public content | Mermaid |
 |---|---|---|---|---|---|
-| planar | Quickstart: the "Installation and status" section of `README.md`; no `docs/quickstart.md`. Guides: no `docs/guides/`. API reference: none generated | No examples directory of code; `plugins/planar/examples/` holds a sample user configuration | No site | A search on 2026-12-06 for the words revenue, funding, competitor, investor and employer found none. Not otherwise reviewed | `docs/architecture.md`, `docs/methodology.md`, `docs/evals/`, `docs/formal/README.md` |
+| planar | Quickstart: the "Installation and status" section of `README.md`; no `docs/quickstart.md`. Guides: no `docs/guides/`. API reference: none generated | No examples directory of code; the sample user configuration in `plugins/planar/examples/` left with the spec plugin (tag `planar-plugin-v0.1.0`) | No site | A search on 2026-12-06 for the words revenue, funding, competitor, investor and employer found none. Not otherwise reviewed | None since `docs/evals/` and `docs/formal/` left with the spec plugin (tag `planar-plugin-v0.1.0`) |
 | locusipse.com | None of the four | No examples directory | It is the organization's site, on GitHub Pages; it publishes no developer documentation | Its guide forbids describing private repositories' plans, funding or people. Not otherwise reviewed | None |
 | project-standards | Not code | — | No | The same search found none. Not otherwise reviewed | `general/standards.md`, `general/documentation.md` |
 | .github | Not code | — | No | Its guide forbids private content, plans, funding and people. Not otherwise reviewed | None |
@@ -195,10 +195,11 @@ kept in the organization's tooling
    repository's spec, folded into `docs/spec.md`
    ([The spec](documentation.md#the-spec)); its product content goes to its
    own product folder in the product repository.
-2. **planar keeps its specs under `~/.planar/projects/`**, outside the
-   repository, so a clone has no spec. Does that meet the spec requirement,
-   or should the specs be replicated into the repository
-   ([plugins decision 9](../plugins/DECISIONS.md))?
+2. **planar's spec plugin kept its specs under `~/.planar/projects/`**,
+   outside the repository, so a clone had no spec; the plugin has since left
+   planar (tag `planar-plugin-v0.1.0`). Does a spec kept outside the
+   repository meet the spec requirement, or should specs be replicated into
+   the repository ([plugins decision 9](../plugins/DECISIONS.md))?
 3. **Answered 2026-12-07.** Every repository that holds code writes a
    `docs/spec.md` as the spec's anchor; specialized documents such as
    `protocol.md` and `data-model.md` stay and are referenced; a spec under

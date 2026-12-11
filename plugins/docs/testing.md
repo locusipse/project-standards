@@ -79,12 +79,16 @@ evals/<plugin>/cases/<case>/
 - Report each result under its own host, host version, profile and scenario.
   A pass on one host is not a pass on the other.
 
-## Coverage today
+## Coverage at the source
 
-- Planar: smoke, installed-role, interrupted-review, revision, retained and
-  cross-host handoff cases; see planar's `docs/evals/README.md`.
+The spec plugin and the conductor have left planar; this is their coverage at
+their last versions (tags `planar-plugin-v0.1.0` and `conductor-v0.1.1`).
+
+- Planar's spec plugin: smoke, installed-role, interrupted-review, revision,
+  retained and cross-host handoff cases; see planar's `docs/evals/README.md`
+  at that tag.
 - Conductor: no cases and no tests (**observed**).
-- The TLA+ models in `docs/formal/` are design checks, not a standing gate.
+- The TLA+ models in `docs/formal/` were design checks, not a standing gate.
 
 ## Proposed plugin lint
 
