@@ -24,6 +24,7 @@ This repository has no build.
 | Where specs, architecture, verification strategies, ADRs and proposals live | [Documentation](general/documentation.md) |
 | What a public repository may name or link | [Documentation](general/documentation.md) |
 | What counts as verified, levels of testing | [general/verification.md](general/verification.md) |
+| The shape of a log record: level, component, message, fields, trace and span | [general/logging.md](general/logging.md) |
 
 ## Rules
 

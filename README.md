@@ -42,6 +42,7 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Agent plugins (skills, agents, manifests) | [plugins/README.md](plugins/README.md) | Written; [open decisions](plugins/DECISIONS.md) |
 | Dependencies: third-party code in `vendor/`, first-party repositories as `extern/` submodules | [general/dependencies.md](general/dependencies.md) | Written |
 | Versioned SQL schemas and binary embedding | [general/sql-migrations.md](general/sql-migrations.md) | Written |
+| Logging: the shape of a log record | [general/logging.md](general/logging.md) | Written; proposed |
 | Zig | [zig/README.md](zig/README.md) | Initial CLI and toolchain guide, a comment guide ([docs/comments.md](zig/docs/comments.md)) and a CLI layout ([docs/cli.md](zig/docs/cli.md)); proposed checks marked |
 | Swift | — | To write |
 
