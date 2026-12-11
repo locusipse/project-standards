@@ -87,6 +87,7 @@ differs today; each one is the owner's to keep, change or drop
 | locusipse.com | `docs:guides` | no docs/guides/ (rule 8, proposed location; check FAIL) | 2026-12-06 |
 | locusipse.com | `docs:quickstart` | no docs/quickstart.md (rule 8, proposed location; check FAIL); applies if a public repository counts as consumed | 2026-12-06 |
 | locusipse.com | `git:conventional-subject` | cde1ecd uses type docs with no scope; the rule has no date yet | 2026-12-06 |
+| locusipse.com | `git:sign-off` | 1 commit on main since 2026-12-06 carries no sign-off: d7a3b3c (the licence, merged in #10 on 2026-12-10, found by the standards check on 2026-12-10) | 2026-12-10 |
 | .github | `git:conventional-subject` | both authored commits (53a91dc, 1d89bcf) omit the scope and 0433230 (web edit) is not in the form; the rule has no date yet | 2026-12-06 |
 | project-standards | `docs:links` | relative links in templates/ point at files that exist only in a repository made from the template (check FAIL) | 2026-12-06 |
 | project-standards | `git:conventional-subject` | 7 of 8 own commits have no scope; 3 imported commits (6826155, a5e4c1d, dd90323) and the 2 GitHub merge subjects are not in the form; the rule has no date yet | 2026-12-06 |
