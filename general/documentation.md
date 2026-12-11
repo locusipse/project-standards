@@ -1176,6 +1176,9 @@ component repository:
 
 - Eval and test-run results, and assessments of a run, go where the runs
   are kept, outside the component repository.
+- A dated document that ADRs or a spec still cite as evidence (an
+  assessment, an old build brief) moves to the same place as the run
+  records, keeping its name and anchors, and the citations link there.
 - Handoffs, plans and open items go in the tracker or ledger the team keeps
   for work in flight.
 - What stays true after the moment passes becomes an ADR, a spec section or
