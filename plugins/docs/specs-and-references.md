@@ -8,11 +8,13 @@ any sentence back to a requirement.
 ## The specs
 
 - Each plugin has its own spec project: five Markdown specs (PRD, tech spec,
-  layout, testing spec, task list) with stable section IDs. Planar's are in
-  `~/.planar/projects/planar/`; the conductor's are a separate project
-  (`planar-conductor`, **observed**). They live outside the repository unless
-  replication copies them in; see [DECISIONS](../DECISIONS.md).
-- ID prefixes, from planar's `references/conventions.md`:
+  layout, testing spec, task list) with stable section IDs. Planar's spec
+  plugin kept its specs in `~/.planar/projects/planar/`, and the conductor's
+  were a separate project (`planar-conductor`, **observed**), both outside
+  the repository unless replication copied them in; see
+  [DECISIONS](../DECISIONS.md). Both plugins have since left planar (tags
+  `planar-plugin-v0.1.0` and `conductor-v0.1.1`).
+- ID prefixes, from the spec plugin's `references/conventions.md`:
 
   | Prefix | Identifies | Example |
   |---|---|---|

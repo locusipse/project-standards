@@ -8,7 +8,9 @@ directory (`skills/`, `agents/`).
 ## Marketplace catalog
 
 `.claude-plugin/marketplace.json` at the repository root lists every plugin in
-the repository:
+the repository. The example is planar's catalog at tag `planar-plugin-v0.1.0`,
+when it held the spec plugin and the conductor; planar now lists one plugin,
+`planar` (`./plugins/planar`), the work ledger's skills:
 
 ```json
 {
@@ -27,7 +29,8 @@ the repository:
 ```
 
 - The marketplace `name` is the repository name. Plugins install as
-  `<plugin>@<marketplace>` (`planar@planar`, `conductor@planar`).
+  `<plugin>@<marketplace>` (`planar@planar`; at that tag also
+  `conductor@planar`).
 - Each entry's `source` is `./plugins/<plugin>`, and its `name` equals that
   plugin's manifest `name`.
 - Every directory under `plugins/` has an entry, and every entry has a
@@ -74,8 +77,9 @@ A plugin that supports Codex also has a portable root manifest,
 
 ## Versions
 
-- Versions are semver strings. Both plugins are `0.1.0` and have not changed
-  since the manifests were added, through 182 commits (**observed**).
+- Versions are semver strings. At `3beb9a9` both plugins were `0.1.0` and had
+  not changed since the manifests were added, through 182 commits
+  (**observed**).
 - An eval pins exact plugin bytes in its case's `candidate.json` (a sha256
   inventory of every file under the plugin root), not a version. When to bump
   `version` is open: see [DECISIONS](../DECISIONS.md).
@@ -100,15 +104,16 @@ time:
 - For development, load the working copy without installing:
   `claude --plugin-dir ./plugins/<plugin>`. Disable the installed copy of the
   same name first; which copy wins is not sourced.
-- The Makefile installs only `planar`; conductor is installed through the host
-  (`/plugin install conductor@planar`) (**observed**; see
-  [DECISIONS](../DECISIONS.md)).
+- At tag `planar-plugin-v0.1.0` the Makefile installed only `planar`; the
+  conductor was installed through the host (`/plugin install
+  conductor@planar`) (**observed**; see [DECISIONS](../DECISIONS.md)).
 
 ## Licence and README
 
 - The repository root has `LICENSE` (MIT) and `README.md`.
-- `planar` also has `plugins/planar/LICENSE`; `conductor` has none
-  (**observed**; see [DECISIONS](../DECISIONS.md)).
+- At `3beb9a9`, `planar` also had `plugins/planar/LICENSE`; `conductor` had
+  none (**observed**; see [DECISIONS](../DECISIONS.md)).
 - A plugin whose workings are not described in the repository docs has its
   own `README.md` with what it needs, how to install it, its skills and its
-  agents (conductor). Planar's are in `docs/architecture.md`.
+  agents (the conductor at `conductor-v0.1.1`). Planar's spec plugin had
+  them in `docs/architecture.md`.

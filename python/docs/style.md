@@ -33,8 +33,9 @@ Name exceptions for what went wrong (`Contradiction`, `Incomplete`,
   scripts are the exception: longest lines 106 and 130, few semicolons.
   Whether to adopt a formatter and a line limit is
   [DECISIONS.md](../DECISIONS.md) item 1–2. Until then, **proposed:** match the
-  surrounding file, and write new modules in the spaced style of
-  `plugins/planar/scripts/watchdog.py`.
+  surrounding file, and write new modules in the spaced style of planar's
+  [`plugins/planar/scripts/watchdog.py`](https://github.com/locusipse/planar/blob/planar-plugin-v0.1.0/plugins/planar/scripts/watchdog.py)
+  (tag `planar-plugin-v0.1.0`).
 
 ## Imports
 

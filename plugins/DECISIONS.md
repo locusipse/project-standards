@@ -2,7 +2,11 @@
 
 Questions for the owner where planar's practice is inconsistent, or where a
 new plugin repository (for example the agent harness's loop-authoring skills) would
-need a choice planar does not settle. Evidence is at planar `3beb9a9`.
+need a choice planar does not settle. Evidence is at planar `3beb9a9`, from
+its spec plugin `planar` and its `conductor`, which have since left planar's
+default branch (last versions at tags
+[`planar-plugin-v0.1.0`](https://github.com/locusipse/planar/tree/planar-plugin-v0.1.0) and
+[`conductor-v0.1.1`](https://github.com/locusipse/planar/tree/conductor-v0.1.1)).
 
 1. **Agent model binding:** front matter `model:` (conductor: `opus`, `sonnet`) or per-host profiles with no front-matter model (planar)? Or profiles for Codex-capable plugins, front matter for Claude-only ones?
 2. **Agents with no `tools`:** allow the planar orchestrator's inherit-all form, or require `tools`/`disallowedTools` on every agent?

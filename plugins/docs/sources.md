@@ -2,11 +2,16 @@
 
 Extracted on 2026-12-06 from the planar repository at
 [`3beb9a99af9f82f6f92f8543bd3296eb64b193a9`](https://github.com/locusipse/planar/tree/3beb9a99af9f82f6f92f8543bd3296eb64b193a9),
-read locally. Paths below are relative to that revision. Two plugins were read
-in full at the front-matter level (12 skills, 14 agents, 20 references) and a
-sample in full: skills `amend`, `gap`, `start`; agents `worker`, `arbiter`;
-the openings of every reference; `references/hosts.md` sections on host
-selection, resources and roles outside the loop.
+read locally. Paths below are relative to that revision. The two plugins read
+there, the spec plugin `planar` and the `conductor`, have since left planar's
+default branch; their last versions are tagged
+[`planar-plugin-v0.1.0`](https://github.com/locusipse/planar/tree/planar-plugin-v0.1.0)
+and [`conductor-v0.1.1`](https://github.com/locusipse/planar/tree/conductor-v0.1.1),
+and planar now ships one plugin, `planar`, the work ledger's skills. Both
+plugins were read in full at the front-matter level (12 skills, 14 agents, 20
+references) and a sample in full: skills `amend`, `gap`, `start`; agents
+`worker`, `arbiter`; the openings of every reference; `references/hosts.md`
+sections on host selection, resources and roles outside the loop.
 
 ## Source map
 

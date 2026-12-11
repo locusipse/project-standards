@@ -39,7 +39,8 @@
 
 ## Make targets
 
-Expose the commands through the repository `Makefile`, as planar does:
+Expose the commands through the repository `Makefile`, as planar did for its
+evaluation workspace (tag `planar-plugin-v0.1.0`):
 
 | Target | Runs |
 |---|---|

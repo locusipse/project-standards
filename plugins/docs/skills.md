@@ -9,12 +9,14 @@ Detailed formats and rules live in references; the skill points to them.
 - One skill per directory: `skills/<skill>/SKILL.md`. The front matter `name`
   equals the directory name. *Check:* review; lint **proposed**.
 - Name a skill with one lowercase word for the command: a verb or a noun the
-  operator would type. Planar: `amend`, `check`, `draft`, `gap`, `introspect`,
-  `project`, `replicate`, `review`, `run`. Conductor: `start`, `status`,
-  `stop`. Hyphenated skill names are **proposed** only if one word cannot say
-  it; none exist.
+  operator would type. Planar: `orient`, `commit`, `item`, `handoff`,
+  `history`. Planar's spec plugin (tag `planar-plugin-v0.1.0`): `amend`,
+  `check`, `draft`, `gap`, `introspect`, `project`, `replicate`, `review`,
+  `run`. Conductor (tag `conductor-v0.1.1`): `start`, `status`, `stop`.
+  Hyphenated skill names are **proposed** only if one word cannot say it;
+  none exist.
 - The plugin name is the namespace. Never repeat it in the skill name
-  (`/planar:run`, not `/planar:planar-run`).
+  (`/planar:orient`, not `/planar:planar-orient`).
 
 ## Front matter
 
