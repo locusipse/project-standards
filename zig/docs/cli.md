@@ -2,122 +2,246 @@
 
 How a Zig program that takes commands on its command line is laid out:
 what parses the arguments, what `main.zig` holds, and where each command's
-code lives. It applies the
-[command-line tool shape](../../shapes/README.md#shape-specific-rules) and the
-[rules for every shape](../../shapes/README.md#rules-for-every-shape) to Zig,
-and mirrors the C++ layout's
-[`src/cmds/<command>/handlers/`](../../cpp/docs/organization.md).
+code lives. It applies the [command-line tool shape](../../shapes/README.md)
+and the rules for every shape to Zig, and mirrors the C++ layout's
+`src/cmds/<command>/handlers/` ([C++ organization](../../cpp/docs/organization.md)).
 
 Terms:
-- **verb:** a command the user runs, such as `planar list` or `stock items
-  add`. In etcli it is a leaf `cli.Cmd`: one with no subcommands.
+- **verb:** a command the user runs, such as `tool list` or `stock items
+  add`. In the command tree it is a leaf command: one with no subcommands.
 - **domain:** the area of the product a verb works on, such as `items` or
   `work`.
 - **handler file:** the file that declares one verb, or a few closely
   related verbs, and runs it.
 
-## Parse arguments with etcli
+In the snippets, `cli` stands for the organization's CLI library; its names
+(`cli.Cmd`, `cli.parse`, `cli.run`) are illustrations.
 
-- Every first-party Zig program parses its arguments with
-  [etcli](https://github.com/locusipse/etcli-zig), the org's Zig CLI
-  library. Its command tree is data (`cli.Cmd`), checked at compile time,
-  and it generates help, completions, man pages and a JSON schema from that
-  one tree.
+## Parse arguments
+
+### zig:cli-etcli — Parse arguments with the organization's CLI library, declared as a comptime command tree
+
+- Every first-party Zig program parses its arguments with the
+  organization's CLI library. The command tree is data, checked at compile
+  time, and the library generates help, completions, man pages and a JSON
+  schema from that one tree.
 - No hand-written argument loops. Don't index `argv` or compare arguments
   with `std.mem.eql`, and don't track which verb an option belongs to. No
   hand-written usage text either: `--help` comes from the tree.
-- **Programs with handler files parse and call their handlers
-  themselves.**
-  - `main.zig` calls `cli.parse` and switches on the typed result.
-  - A help request is printed with `cli.writeHelp(root, path, writer)`.
-  - A parse error is printed with `cli.formatError` and exits 2.
-  - A match calls the matched handler file's `run` with the context
-    (next sections).
 
-  The context belongs to the program, and etcli never sees it. The one
-  argument check `main.zig` may write by hand is a lone `--version`
-  (`argv.len == 2`), which `cli.run` would otherwise handle.
-- **A program with three verbs or fewer**, whose handlers need nothing
-  but their arguments, may attach them with `cli.handler` and run the
-  tree with `cli.run`. That gives it the runner's help, `--version`,
-  completion, environment fallback, deprecation warnings and exit codes.
-- Validate the tree at compile time, next to it:
-  `comptime { cli.validate(root); }`.
+Why: one declared tree gives every program the same parsing, help and
+errors, checked by the compiler; a hand-written loop drifts from its usage
+text and ties options to the wrong verbs.
 
-Bad, Planar's `native/main.zig` at `de50b62`: a 21-branch loop in
-`Options.parse` (`main.zig:38`) ties options to verbs with checks such as
-`eq(u8, arg, "--all") and eq(u8, o.command, "list")`. A hand-written `usage`
-string sits at `main.zig:7`, and `run()` dispatches on `if` chains.
-`work.zig` parses the work verbs' own arguments by hand too.
+Good:
 
+```zig
+const root: cli.Cmd = .{
+    .name = "stock",
+    .subcommands = &.{
+        .{ .name = "list", .flags = &.{.{ .name = "all", .type = bool }} },
+        .{ .name = "add", .positionals = &.{.{ .name = "item" }} },
+    },
+};
+```
+
+Bad:
+
+```zig
+const usage = "usage: stock list [--all] | stock add <item>\n";
+
+while (args.next()) |arg| {
+    if (std.mem.eql(u8, arg, "--all") and std.mem.eql(u8, command, "list")) {
+        all = true;
+    } else if (std.mem.eql(u8, arg, "--help")) return out.writeAll(usage);
+}
+```
+
+*Status:* decided
 *Check:* review (`zig:cli-etcli`).
 *Detect:* search: `\beql?\(u8, (arg\b|args?\[|argv\[)|std\.process\.args|argsAlloc`
 in first-party `*.zig` files (`eql?` also catches a local alias of
-`std.mem.eql`, such as Planar's `eq`), then judgement: skip etcli itself,
+`std.mem.eql`, such as `eq`), then judgement: skip the CLI library itself,
 code that reads something other than the command line, and the lone
-`--version` check above. On Planar at
-`de50b62` it finds `native/main.zig` (21 lines) and `native/work.zig`
-(`work.parse`, a second hand-written parser). Examples: bad
-`planar:native/main.zig:47`, good `etcli-zig:examples/quickstart.zig:16`.
+`--version` check in `zig:cli-parse-mode`.
+
+### zig:cli-parse-mode — Programs with handler files parse and call their handlers themselves
+
+- `main.zig` calls the library's parse function and switches on the typed
+  result.
+  - A help request is printed with the library's help writer.
+  - A parse error is printed with the library's error formatter and exits 2.
+  - A match calls the matched handler file's `run` with the context.
+- The context belongs to the program, and the library never sees it. The
+  one argument check `main.zig` may write by hand is a lone `--version`
+  (`argv.len == 2`), which the library's runner would otherwise handle.
+- **A program with three verbs or fewer**, whose handlers need nothing but
+  their arguments, may attach them to the tree and run it with the
+  library's runner. That gives it the runner's help, `--version`,
+  completion, environment fallback, deprecation warnings and exit codes.
+
+Why: the handlers need a context the library has no reason to carry; the
+runner suits only programs whose handlers need nothing else.
+
+Good:
+
+```zig
+switch (cli.parse(root, argv, &diag)) {
+    .help => |path| try cli.writeHelp(root, path, out),
+    .err => { try cli.formatError(diag, err_out); return 2; },
+    .match => |m| try runCommand(&ctx, m),
+}
+```
+
+Bad:
+
+```zig
+var global_ctx: Context = undefined; // smuggled to handlers through a global
+
+pub fn main() !void {
+    global_ctx = try Context.init();
+    return cli.run(root); // handlers read global_ctx
+}
+```
+
+*Status:* decided
+*Check:* review (`zig:cli-parse-mode`).
+
+### zig:cli-validate-tree — Validate the command tree at compile time, next to it
+
+Validate the tree where it is declared:
+`comptime { cli.validate(root); }`.
+
+Why: a duplicate name or a broken flag then fails the build, not a user's
+run.
+
+Good:
+
+```zig
+pub const root: cli.Cmd = .{ .name = "stock", .subcommands = &commands };
+comptime {
+    cli.validate(root);
+}
+```
+
+Bad:
+
+```zig
+pub const root: cli.Cmd = .{ .name = "stock", .subcommands = &commands };
+// validated only in a test, if someone remembers to run it
+```
+
+*Status:* decided
+*Check:* review (`zig:cli-validate-tree`).
 
 ## What main.zig holds
+
+### zig:cli-main — main.zig holds the configuration, the tree and running it
 
 `main.zig` is where the program is put together. It holds:
 
 1. **Configuration:** the program's name, version, defaults, and anything
    read once at startup.
-2. **The command tree:** the root `cli.Cmd`, assembled from the handler
+2. **The command tree:** the root command, assembled from the handler
    files, with `comptime { cli.validate(root); }`.
 3. **Running it:**
    - `pub fn main` builds the context the handlers need, such as the
      writers, the allocator and open resources.
-   - It parses with `cli.parse`, or calls `cli.run` (see above).
+   - It parses, or calls the library's runner (see `zig:cli-parse-mode`).
    - It prints help and parse errors, calls the matched handler file, and
      maps handler errors to messages and exit codes.
 
-Nothing else: no product behaviour, no command bodies beyond those allowed
-in the next section.
+Nothing else: no product behaviour, no command bodies beyond those
+`zig:cli-handlers` allows.
 
+Why: one file that only assembles the program shows its shape at a glance;
+behaviour in it can't be reused or tested apart from the process.
+
+Good:
+
+```zig
+const version = "1.4.0";
+const root: cli.Cmd = .{ .name = "stock", .version = version, .subcommands = &.{
+    handlers.items.list.cmd, handlers.items.add.cmd, handlers.items.remove.cmd,
+    handlers.tags.list.cmd,
+} };
+comptime { cli.validate(root); }
+
+pub fn main() !u8 { ... } // builds ctx, parses, calls runCommand
+```
+
+Bad:
+
+```zig
+pub fn main() !u8 {
+    // ...parse...
+    const rows = try db.query("SELECT name, qty FROM items WHERE qty < ?", .{min});
+    for (rows) |r| if (r.qty == 0) try out.print("{s} (empty)\n", .{r.name});
+}
+```
+
+*Status:* decided
 *Check:* review (`zig:cli-main`).
 *Detect:* judgement: every `main.zig` of a Zig program (a file with
-`pub fn main`). Examples: good `etcli-zig:examples/organized/main.zig:22`.
+`pub fn main`).
 
 ## Up to three verbs stay in main.zig
+
+### zig:cli-handlers — Up to three verbs stay in main.zig; from the fourth, every verb is in a handler file
 
 - A program with **three verbs or fewer** may declare them and their
   handler functions in `main.zig`. Count leaf commands, not groups.
 - From the **fourth** verb, every verb moves into a handler file under
-  `handlers/<domain>/`, and `main.zig` keeps only what the previous section
+  `handlers/<domain>/`, and `main.zig` keeps only what `zig:cli-main`
   lists. Move all of them at once, so one program doesn't mix both layouts.
 
+Why: a few verbs read best in one file; past that, `main.zig` turns into a
+dispatcher full of command bodies.
+
+Good:
+
+```text
+src/
+├── main.zig          the tree and running it
+└── handlers/
+    ├── items/{list,add,remove}.zig
+    └── tags/list.zig
+```
+
+Bad:
+
+```text
+src/
+├── main.zig          declares list, add and remove itself
+└── handlers/
+    └── tags/list.zig the fourth verb only
+```
+
+*Status:* decided
 *Check:* review (`zig:cli-handlers`).
 *Detect:* search: every tracked `main.zig` with `pub fn main`, saying
-whether it imports etcli and, if it does, how many `.run = ` lines it has.
-A program not on etcli yet has no `.run = ` to count, so it is listed for
-the reader to count its verbs:
+whether it imports the CLI library and, if it does, how many `.run = `
+lines it has. A program not on the library yet has no `.run = ` to count,
+so it is listed for the reader to count its verbs:
 ```sh
 for f in $(git ls-files '*main.zig'); do
   grep -q 'pub fn main' "$f" || continue
-  if grep -Eq '@import\("(cli|etcli)"\)' "$f"; then
-    echo "$f: on etcli, $(grep -c '\.run = ' "$f") .run in main.zig"
+  if grep -Eq '@import\("cli"\)' "$f"; then
+    echo "$f: on the CLI library, $(grep -c '\.run = ' "$f") .run in main.zig"
   else
-    echo "$f: not on etcli"
+    echo "$f: not on the CLI library"
   fi
 done
 ```
 then judgement: more than three verbs declared in `main.zig` or in the
 file that holds its tree, or a `handlers/` directory beside `main.zig`
-while `main.zig` still declares verbs; for a program not on etcli, more than three
-verbs in its hand-written dispatch. On Planar at `9a5149d` it lists
-`native/main.zig: not on etcli`, which dispatches about 20 verbs; the first
-version of this line counted only `.run = ` and missed it. Examples: good
-`etcli-zig:examples/quickstart.zig:16` (two verbs, in `main`), good
-`etcli-zig:examples/organized/main.zig:22` (four verbs, in handler files).
+while `main.zig` still declares verbs; for a program not on the library,
+more than three verbs in its hand-written dispatch.
 
 ## Handler files
 
 ```text
-src/                      (native/ in Planar)
+src/
 ├── main.zig              configuration, the tree, running it
 ├── handlers.zig          one namespace per domain: handlers.<domain>.<verb>
 ├── handlers/
@@ -131,73 +255,183 @@ src/                      (native/ in Planar)
 └── <domain>.zig          domain code the handlers call
 ```
 
-- **One file per verb**, in `handlers/<domain>/<verb>.zig`. A file may hold a
-  few verbs of one domain when they share most of their flags and code,
+### zig:cli-handler-file — One handler file per verb declares the verb and runs it
+
+- **One file per verb**, in `handlers/<domain>/<verb>.zig`. A file may hold
+  a few verbs of one domain when they share most of their flags and code,
   such as `claim`, `renew` and `release`. The directory groups by domain
   whether or not the command line has a group command: flat verbs such as
-  `planar new` and `planar update` still live in `handlers/work/`.
+  `tool new` and `tool update` still live in `handlers/work/`.
 - **A handler file declares its verb and runs it.** It exports:
   - `pub const cmd: cli.Cmd`: the verb's name, description, flags,
     positionals and `doc`, **without** `.run`;
   - `pub fn run(ctx: *Context, args: anytype) !void`: the handler.
-- **`main.zig` calls the handlers.**
-  - The tree holds each file's `cmd` as it is.
-  - One function switches on `cli.ResultUnion(root)` and calls
-    `handlers.<domain>.<verb>.run(ctx, args)` for each leaf, one line
-    per verb.
-  - The switch is exhaustive: a verb added to the tree without a line
-    does not compile, and neither does a `run` given another verb's
-    arguments.
-  - Handler files don't import `main.zig`, and don't name their own path
-    in the tree.
-- **A handler is thin.** It reads its arguments, calls domain code and
-  writes the result. Rules, storage and anything a second verb could use
-  live in domain modules, never in another handler file
-  ([entry points are thin](../../shapes/README.md#rules-for-every-shape)).
-- **Process resources come through the context.** `main` builds it and
-  passes it to `run`. There's no global the handler reads, and no
-  file-scope variable in `main.zig`.
-- **Test a handler** by parsing a real command line with `cli.parse` and
-  calling its `run` with a test context, as in
-  `etcli-zig:examples/organized/main.zig` ("a handler runs on a real parse
-  result and a test context").
 
-Good, etcli's `examples/organized/`:
-- `handlers/items/add.zig:8` declares `cmd`, and `handlers/items/add.zig:20`
-  its `run`.
-- `main.zig:54` (`runCommand`) calls it, and `main.zig:68` (`run`) parses
-  and prints help and errors.
-- `docs/guides/organizing-a-cli.md` explains the example.
+Why: a verb's arguments and its code sit in one file, so adding or changing
+a verb touches one place.
 
+Good:
+
+```zig
+//! `stock items add`: adds an item to the stock.
+pub const cmd: cli.Cmd = .{
+    .name = "add",
+    .description = "Add an item",
+    .positionals = &.{.{ .name = "item" }},
+};
+
+pub fn run(ctx: *Context, args: anytype) !void {
+    try items.add(ctx.db, args.item);
+    try ctx.out.print("added {s}\n", .{args.item});
+}
+```
+
+Bad:
+
+```zig
+// handlers/items.zig: every items verb, with its flags declared in main.zig
+pub fn add(name: []const u8) !void { ... }
+pub fn list(all: bool) !void { ... }
+pub fn remove(name: []const u8) !void { ... }
+```
+
+*Status:* decided
 *Check:* review (`zig:cli-handler-file`).
 *Detect:* judgement: every file under a Zig program's `handlers/`.
-Examples: good `etcli-zig:examples/organized/handlers/items/add.zig:8`.
 
-## Sources
+### zig:cli-dispatch — main.zig calls the handlers through one exhaustive switch
 
-- The owner decided on 2026-12-09 that every first-party Zig CLI parses its
-  arguments with etcli, and on its layout: `main.zig` holds the
-  configuration, builds the tree and runs it; with only a couple of verbs
-  everything may stay there; as the program grows, each verb or group of
-  verbs of one domain gets a file in `handlers/<domain>/` that defines the
-  verb, its arguments and its handler, and `main.zig` or a helper builds the
-  tree. The same day the owner set the limit at three verbs.
-- The handler-file exports (`cmd` without `.run`, and `run(ctx, args)`),
-  `handlers.zig` and the testing pattern come from etcli's
-  `examples/organized/`, which `zig build test` in etcli-zig builds and
-  runs. The owner confirmed this layout on 2026-12-09, while specifying
-  Planar's refactor, the first program to follow this page.
-- Parse mode for programs with handler files is the owner's decision of
-  2026-12-09: the context belongs to the program, and the library has no
-  reason to carry it. Programs parse with `cli.parse` and call their
-  handlers themselves. etcli exports `cli.writeHelp` for the help this
-  needs
-  ([etcli-zig#20](https://github.com/locusipse/etcli-zig/pull/20)). It
-  replaces the file-scope context variable this page used to accept as a
-  known gap.
-- The thin-handler and context rules apply the
-  [rules for every shape](../../shapes/README.md#rules-for-every-shape).
-- The `*Detect:*` lines use the
-  [proposed format](../../general/standards.md#how-a-rule-says-where-it-is-broken).
-- Planar's `native/main.zig` at `de50b62` is the example that breaks the
-  rules. It was written before them.
+- The tree holds each file's `cmd` as it is.
+- One function switches on the parse result's union type and calls
+  `handlers.<domain>.<verb>.run(ctx, args)` for each leaf, one line per
+  verb.
+- The switch is exhaustive: a verb added to the tree without a line does
+  not compile, and neither does a `run` given another verb's arguments.
+- Handler files don't import `main.zig`, and don't name their own path in
+  the tree.
+
+Why: the compiler then guarantees that every verb reaches its handler with
+its own arguments.
+
+Good:
+
+```zig
+fn runCommand(ctx: *Context, result: cli.ResultUnion(root)) !void {
+    switch (result) {
+        .items_list => |a| try handlers.items.list.run(ctx, a),
+        .items_add => |a| try handlers.items.add.run(ctx, a),
+        .items_remove => |a| try handlers.items.remove.run(ctx, a),
+        .tags_list => |a| try handlers.tags.list.run(ctx, a),
+    }
+}
+```
+
+Bad:
+
+```zig
+fn runCommand(ctx: *Context, name: []const u8, args: anytype) !void {
+    if (std.mem.eql(u8, name, "add")) return handlers.items.add.run(ctx, args);
+    if (std.mem.eql(u8, name, "list")) return handlers.items.list.run(ctx, args);
+    // "remove" was forgotten, and still compiles
+}
+```
+
+*Status:* decided
+*Check:* review (`zig:cli-dispatch`).
+
+### zig:cli-thin-handler — A handler is thin
+
+A handler reads its arguments, calls domain code and writes the result.
+Rules, storage and anything a second verb could use live in domain modules,
+never in another handler file (entry points are thin, as the
+[shape rules](../../shapes/README.md) say).
+
+Why: domain code in a handler can't be shared or tested without the
+command line.
+
+Good:
+
+```zig
+pub fn run(ctx: *Context, args: anytype) !void {
+    const low = try items.belowMinimum(ctx.db, args.min);
+    for (low) |item| try ctx.out.print("{s}\t{d}\n", .{ item.name, item.qty });
+}
+```
+
+Bad:
+
+```zig
+pub fn run(ctx: *Context, args: anytype) !void {
+    const rows = try ctx.db.query("SELECT name, qty FROM items", .{});
+    for (rows) |r| if (r.qty < args.min) try ctx.out.print("{s}\n", .{r.name});
+    try handlers.tags.list.retag(ctx, rows); // reaches into another handler
+}
+```
+
+*Status:* decided
+*Check:* review (`zig:cli-thin-handler`).
+
+### zig:cli-context — Process resources come through the context
+
+`main` builds the context and passes it to `run`. There's no global the
+handler reads, and no file-scope variable in `main.zig`.
+
+Why: a handler that takes everything from its context can run in a test
+with a test context.
+
+Good:
+
+```zig
+pub const Context = struct {
+    allocator: std.mem.Allocator,
+    out: *std.Io.Writer,
+    db: *store.Db,
+};
+```
+
+Bad:
+
+```zig
+// main.zig
+pub var db: store.Db = undefined;
+
+// handlers/items/add.zig
+const main = @import("../../main.zig");
+pub fn run(args: anytype) !void { try main.db.insert(args.item); }
+```
+
+*Status:* decided
+*Check:* review (`zig:cli-context`).
+
+### zig:cli-handler-test — Test a handler on a real parse result and a test context
+
+Test a handler by parsing a real command line with the library's parse
+function and calling its `run` with a test context.
+
+Why: the test then covers the verb's declared arguments as well as its
+code.
+
+Good:
+
+```zig
+test "items add stores the item" {
+    var ctx = try Context.initTest(std.testing.allocator);
+    defer ctx.deinit();
+    const result = try cli.parseForTest(root, &.{ "items", "add", "bolt" });
+    try handlers.items.add.run(&ctx, result.items_add);
+    try std.testing.expect(try items.has(ctx.db, "bolt"));
+}
+```
+
+Bad:
+
+```zig
+test "items add stores the item" {
+    var ctx = try Context.initTest(std.testing.allocator);
+    defer ctx.deinit();
+    try handlers.items.add.run(&ctx, .{ .item = "bolt" }); // args built by hand
+}
+```
+
+*Status:* decided
+*Check:* review (`zig:cli-handler-test`).

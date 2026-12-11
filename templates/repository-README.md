@@ -2,7 +2,7 @@
 
 <One paragraph, plain and direct: what this is, what it is for and who uses
 it. No selling: say what it does and what it does not do
-([tone](https://github.com/locusipse/project-standards/blob/main/general/documentation.md#tone)).>
+([tone](https://github.com/<organization>/project-standards/blob/main/general/documentation.md)).>
 
 ## Status
 
