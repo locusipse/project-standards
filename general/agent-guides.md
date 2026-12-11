@@ -30,7 +30,7 @@ docs/agents.md
 ```
 
 *Status:* decided
-*Check:* the organization's `check-guides`.
+*Check:* a docs check (`agents:agents-md`).
 
 ### agents:contents — what the guide holds
 
@@ -49,9 +49,7 @@ The guide holds:
    needs the owner's go-ahead in the session (live agent runs, installs,
    changes to user configuration), and what must never be read (credentials).
 5. **Workflow**: link to [git.md](git.md) and add only the repository's own
-   requirements (sign-off, red tests). A component repository also names its
-   owning product and that product's inbox, as the organization's tooling
-   guide says.
+   requirements (sign-off, red tests).
 6. **Verify before done**: the exact commands that must pass before an agent
    reports work done, such as `make test-all` and `make test PRESET=asan`.
 
@@ -77,40 +75,9 @@ See the README. Be careful with the database.
 ```
 
 *Status:* decided
-*Check:* the organization's `check-guides` checks the routing table, the
+*Check:* a docs check (`agents:contents`) checks the routing table, the
 link to project-standards and the "before reporting work done" line; review
 checks the rest.
-
-### agents:component-guide — a component repository's guide routes to its product
-
-In a component repository, the guide also gives the owning product's name,
-whose spec folder the organization's tooling guide routes to
-([public and private repositories](documentation.md)); how to run the
-tests; and a note that the repository's developer documentation is
-generated from the specs and the code ([documentation](documentation.md)).
-Every component repository builds this from the one
-[template](../templates/AGENTS.md).
-
-Why: the spec, not the component, is the source of truth, and a public
-repository never links to a private one, so the route to the spec goes
-through the organization's tooling guide.
-
-Good:
-
-```markdown
-This repository belongs to the Query product. Its spec is routed to from
-the organization's tooling guide. The developer documentation is generated
-from the spec and this code; change the spec, not the generated pages.
-```
-
-Bad:
-
-```markdown
-The spec is in docs/spec.md; edit it and the generated pages as needed.
-```
-
-*Status:* decided
-*Check:* review.
 
 ### agents:keep-current — the guide changes with what it describes
 
@@ -120,8 +87,7 @@ The guide changes in the same change as what it describes:
 - a new or changed rule, command, layout or boundary updates the rules or
   the verify line;
 - a standards change here is applied to each repository it affects, and
-  each one's guide is updated in its own pull request; the organization's
-  tooling records which repositories still differ.
+  each one's guide is updated in its own pull request.
 
 A guide that is out of date is a bug: fix it in the change that noticed it.
 
@@ -197,7 +163,7 @@ nothing of their own guides.
 
 ## Checked
 
-The organization's `check-guides` checks every repository it lists: a
-regular `AGENTS.md` file, `CLAUDE.md` a symlink to it, a context routing
-table, a link to project-standards, and a "before reporting work done" line.
+A docs check can verify in every repository: a regular `AGENTS.md` file,
+`CLAUDE.md` a symlink to it, a context routing table, a link to
+project-standards, and a "before reporting work done" line.
 A new repository passes it before its first pull request is merged.

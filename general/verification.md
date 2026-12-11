@@ -49,9 +49,8 @@ Tested locally, looks good.
 
 ### verify:acceptance-checks — The proposal's acceptance checks pass and no mismatch is left open
 
-The proposal's acceptance checks pass, and its evaluation against the
-proposal found no mismatch left open (the change process, in the tooling
-guide).
+The proposal's acceptance checks pass, and the change's evaluation against
+the proposal found no mismatch left open.
 
 Why: a change can pass every test and still not be the change that was
 proposed.
@@ -84,8 +83,8 @@ verification strategy says which of these levels each of its surfaces gets:
 |---|---|---|
 | Unit | One module or function, without its collaborators | The component repository, per its language guide |
 | Integration | Components of one repository together, with real storage, processes or protocols | The component repository |
-| End to end | A scenario across repositories or products, as a user runs it | The scenario repository ([documentation](documentation.md#public-and-private-repositories)) |
-| Eval | The behaviour of an agent or a model-driven step, graded over saved runs | The component repository, or the scenario repository across products |
+| End to end | A scenario across repositories or products, as a user runs it | A repository of its own for scenarios, outside any one component |
+| Eval | The behaviour of an agent or a model-driven step, graded over saved runs | The component repository, or with the end-to-end scenarios across products |
 | Acceptance | The acceptance checks a proposal states | Wherever the proposal places them; run when the change is evaluated against its proposal |
 
 Why: a test kept with its code changes with it; a named level per surface

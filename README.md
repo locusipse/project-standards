@@ -52,10 +52,7 @@ through proposals: see [AGENTS.md](AGENTS.md#writing-a-language-guide).
 
 ## Using these standards in a repository
 
-- Link to the guides on `main` from the repository's `AGENTS.md`. The
-  organization's tooling records which repositories follow which guides,
-  and which still differ after a standard changes, so linking `main` never
-  hides a difference.
+- Link to the guides on `main` from the repository's `AGENTS.md`.
 - Copy configuration files (such as `.clang-format`, `.clang-tidy` and
   `Doxyfile.lint` for C++) into the repository root. They are copies: update them by copying again.
 - A repository that needs a different rule records the exception and its

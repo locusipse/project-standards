@@ -8,9 +8,8 @@ these guides takes.
 flowchart LR
     need[A session needs a rule<br/>the standards lack] --> propose[Propose it here,<br/>in a draft pull request]
     propose --> merged[Merged here]
-    merged --> adoption[The organization's tooling<br/>records the repositories that differ]
-    adoption --> apply[Applied: one draft pull<br/>request per repository]
-    merged --> check[The organization's checks<br/>detect and report]
+    merged --> apply[Applied: one draft pull<br/>request per repository]
+    merged --> check[Checks detect<br/>and report]
     check --> owner{The owner chooses}
     owner --> repo[Change the repository]
     owner --> standard[Change the standard]
@@ -41,7 +40,7 @@ Bad:
 ```
 
 *Status:* decided | proposed
-*Check:* review | <check name> (`<area>:<name>`)
+*Check:* review | <kind of check> (`<area>:<name>`)
 *Detect:* lint | search | judgement: …
 ````
 
@@ -55,13 +54,12 @@ Bad:
   no snippet fits, each is one or two sentences.
 - ***Status:*** is `decided` or `proposed`. A proposed rule is reported by
   the checks, never failed.
-- ***Check:*** says what enforces the rule: `review`, or the check that
-  does, with the key it prints.
+- ***Check:*** says what enforces the rule: `review`, or the kind of check
+  that does, such as `lint`, `a docs check` or `a git history check`, with
+  the rule's ID as the key the check prints.
 - ***Detect:*** is optional; see [`std:detect-line`](#stddetect-line--a-detect-line-says-where-the-rule-may-be-broken).
 
-Real examples of code that follows or breaks a rule are not kept here. The
-organization's tooling keeps them, by rule ID, beside the candidates its
-searches find.
+Real examples of code that follows or breaks a rule are not kept here.
 
 ### std:rule-entry — every rule is a catalog entry
 
@@ -97,8 +95,8 @@ Try to avoid catching everything; it is usually better to be specific.
 An entry, and every other file in this repository, names no repository, no
 GitHub organization or user, no commit and no path inside a particular
 repository. Snippets are invented for the rule. Which repositories follow
-a guide, and where a rule is followed or broken in real code, are facts the
-organization's tooling records.
+a guide, and where a rule is followed or broken in real code, are kept
+outside the standards.
 
 Why: the standards are a style guide anyone can read and apply. A rule that
 cites particular code ties it to code that changes and reads as a report on
@@ -119,14 +117,13 @@ Good: see `<repository>:src/cli/main.zig:1` at commit `<hash>`.
 ```
 
 *Status:* decided
-*Check:* check-docs (`docs:standards-no-project`).
+*Check:* a docs check (`docs:standards-no-project`).
 
 ### std:detect-line — a *Detect* line says where the rule may be broken
 
 A rule that code can break may carry a *Detect:* line beside its *Check:*
 line. *Check:* says what enforces the rule; *Detect:* says how to find the
-places that may break it, so the organization's tooling can list candidates
-to refactor. It gives one of:
+places that may break it, so a search can list candidates to refactor. It gives one of:
 
 - **lint**: the tool and the rule's name, such as
   `lint: clang-tidy readability-identifier-naming`;
@@ -164,32 +161,10 @@ Bad:
 
 ## Setting and applying a rule
 
-### std:tooling-in-org — cross-repository tooling lives in the organization's tooling
-
-Tooling for how we work across the repositories, such as the inbox listing
-and the checks against these standards, lives only in the organization's
-tooling, a private repository
-([public and private repositories](documentation.md)). A member repository
-carries its `AGENTS.md` for this purpose, and nothing more
-([agent guides](agent-guides.md)). A repository's own build, test and verify
-scripts are its code, not this tooling.
-
-Why: one copy of the cross-repository tooling stays consistent; copies in
-each repository drift apart.
-
-Good: a repository holds `AGENTS.md` and its own `make test`; the inbox
-listing and `check-standards` run from the organization's tooling.
-
-Bad: a repository adds `scripts/check-all-repos.sh`, which clones its
-sibling repositories and checks them.
-
-*Status:* decided
-*Check:* review.
-
 ### std:guides-self-sufficient — every rule is followable from the guides alone
 
-A session without the organization's tooling can follow every rule by
-reading the guides. The tooling checks the rules and holds none of them.
+A session that runs no check can follow every rule by reading the guides.
+The checks enforce the rules and hold none of them.
 
 Why: a rule that lives only in a check script is invisible to anyone who
 does not run it.
@@ -206,8 +181,7 @@ Bad: a check fails on a rule that no guide states.
 
 - A new or changed rule for more than one repository is merged here before
   any repository is changed to follow it.
-- Applying it is separate work: one draft pull request per repository. The
-  organization's tooling records which repositories still differ.
+- Applying it is separate work: one draft pull request per repository.
 - A session that wants a rule the standards lack proposes it here, in a
   draft pull request, and does not apply it in its own repository first.
 
@@ -222,14 +196,12 @@ Bad: a session adds a new lint to its own repository and copies it into
 two others before proposing it here.
 
 *Status:* decided
-*Check:* review. The organization's `check-standards` fails on any
-difference that the organization's tooling does not record as known.
+*Check:* review.
 
 ### std:exceptions-recorded — an exception is recorded in the repository's guide
 
 A repository that needs a different rule records the exception and its
-reason in its own guide, and the organization's tooling records it as a
-known difference. If the exception should apply everywhere, the standard
+reason in its own guide. If the exception should apply everywhere, the standard
 changes here instead.
 
 Why: an exception written down with its reason can be reviewed and
@@ -258,33 +230,15 @@ anywhere.
   reads.
 - The owner chooses what to do about a difference: change the repository,
   change the standard, or record an exception.
-- A difference the organization's tooling records as known is reported as
-  known, not failed. A rule still marked proposed is reported, never failed.
+- A difference recorded as an exception is reported as known, not failed. A rule still marked proposed is reported, never failed.
 
 Why: a check that changes repositories would make choices that belong to
 the owner.
 
-Good: `check-docs` prints `FAIL repo-a docs:links README.md: broken link`
+Good: a docs check prints `FAIL repo-a docs:links README.md: broken link`
 and exits non-zero.
 
-Bad: `check-docs` rewrites the broken link in `repo-a` and commits the fix.
+Bad: a docs check rewrites the broken link in `repo-a` and commits the fix.
 
 *Status:* decided
 *Check:* review of the checks themselves.
-
-## The organization's checks
-
-Each rule names the check that enforces it, or says that review does. The
-checks are commands of the organization's tooling:
-
-| Check | Checks |
-|---|---|
-| `check-guides` | Every repository's agent guide ([agent guides](agent-guides.md#checked)) |
-| `check-inbox` | Inbox items' file names, status lines and destinations (the inbox pattern, in the organization's tooling guide) |
-| `check-docs` | Required documents, ADR indexes, routing rows, links, Mermaid blocks, and that this repository names no project ([documentation](documentation.md), [`std:names-no-project`](#stdnames-no-project--an-entry-names-no-project)) |
-| `check-shared` | Files that must stay identical across the C++ repositories ([cpp](../cpp/README.md)) |
-| `check-standards` | All of the above, plus the pull request template and the [git](git.md) rules that history can show |
-
-Each check prints one line per repository and rule, with the rule's key
-(for example `docs:spec`). The key is the one named in the rule's *Check*
-line.

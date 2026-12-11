@@ -19,13 +19,11 @@ This repository has no build.
 | SQL migration naming, embedding and lint | [SQL migrations](general/sql-migrations.md) |
 | Git, docs, agent guides | [general/](general/) |
 | Which files a repository has, what goes in the README and in `docs/`, tone | [Documentation](general/documentation.md) |
-| How a standard is set, applied and checked; which of the organization's checks enforces what | [general/standards.md](general/standards.md) |
+| How a standard is set, applied and checked | [general/standards.md](general/standards.md) |
 | The form of a rule: ID, rule, Why, Good, Bad, *Status*, *Check*, *Detect* | [The rule entry](general/standards.md#the-rule-entry) |
 | Where specs, architecture, verification strategies, ADRs and proposals live | [Documentation](general/documentation.md) |
-| What a public repository may name or link; the private repositories' roles | [Documentation](general/documentation.md) |
-| How a change moves: proposal first, the change ID, merge order; the inbox | Not here: the organization's tooling guide holds the change process and the inbox pattern, since both name private repositories |
+| What a public repository may name or link | [Documentation](general/documentation.md) |
 | What counts as verified, levels of testing | [general/verification.md](general/verification.md) |
-| Which repository follows which guide, and known differences | Not here: the organization's tooling records them |
 
 ## Rules
 
@@ -45,17 +43,16 @@ This repository has no build.
   commit or path inside a particular repository appears here, in a rule, a
   snippet or the prose around it. Snippets are invented for the rule.
   Per-repository facts, such as which guides a repository follows, its known
-  differences and real examples of a rule, belong to the organization's
-  tooling (`std:names-no-project`).
+  differences and real examples of a rule, are kept outside this repository
+  (`std:names-no-project`).
 - **Each fact lives in one place.** A language guide owns its language. A
   shape owns what is the same across languages and links to the language
   layouts. `general/` owns what holds in every repository. Link; don't copy.
 - **Rules are checkable.** Prefer a rule a tool or a reviewer can check: a
   config, a lint, a command that must pass. Say which tool enforces it, or
   that review does.
-- **Changes reach the repositories through the organization's tooling.** It
-  records which repositories differ after a rule changes. Don't edit the
-  other repositories from here (`std:set-here-first`).
+- **Changes reach other repositories through their own pull requests.**
+  Don't edit the other repositories from here (`std:set-here-first`).
 - `cpp/` was imported by `git subtree`, with its history. It is now the
   canonical copy; change it here.
 

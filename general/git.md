@@ -15,7 +15,7 @@ and is one of:
 | `feat/` | new behaviour |
 | `fix/` | a bug fix |
 | `ref/` | a refactor that changes no behaviour |
-| `docs/` | documentation only: ADRs, specs, guides, inbox items, licenses |
+| `docs/` | documentation only: ADRs, specs, guides, licenses |
 | `test/` | tests only |
 | `build/` | toolchains, CI, dependencies, dependency pin bumps, packaging |
 | `spike/` | an experiment that may never merge |
@@ -41,8 +41,8 @@ git switch -c feature/new-stuff
 ```
 
 *Status:* decided
-*Check:* the organization's `check-standards` reports, as `git:branch-prefix`,
-each remote branch made after the rule took effect whose prefix is not in the
+*Check:* a git history check reports, as `git:branch-prefix`, each remote
+branch made after the rule took effect whose prefix is not in the
 table. It never fails: older branches keep their names.
 
 ### git:branch-description — the description is short kebab-case and leads with its ADR or issue
@@ -68,44 +68,6 @@ docs/shared-commands-adr-0025-draft-v2
 ```
 
 *Status:* decided
-*Check:* review.
-
-### git:branch-change-id — a change's branches carry its change ID
-
-A branch of a change carries its change ID. The proposal's own branch is
-named before its number exists and carries none.
-
-Why: the change ID ties every branch of one change across repositories to
-its proposal.
-
-Good: the branches of change P-12 are `feat/p-12-run-leases` in one
-repository and `docs/p-12-run-leases` in another.
-
-Bad: the branches of change P-12 are `feat/leases` and `docs/lease-docs`.
-
-*Status:* decided
-*Check:* review.
-
-### git:branch-change-id-form — the description starts `p-<number>-`
-
-The change ID is carried as the start of the description: `p-<number>-`.
-
-Why: one fixed place for the ID lets a tool find a change's branches by
-prefix.
-
-Good:
-
-```text
-docs/p-53-centralize-specs
-```
-
-Bad:
-
-```text
-docs/centralize-specs-P53
-```
-
-*Status:* proposed
 *Check:* review.
 
 ### git:no-default-branch-commits — never commit to the default branch
@@ -141,11 +103,10 @@ git commit -s -m "fix(config): accept an empty file"
   clone another session may be using, and never in a second clone of the
   repository.
 - Put the worktree where the repository's guide says. Where it says nothing,
-  put it in the `.worktrees/` directory of the organization's tooling
-  checkout, which git ignores, as
-  `.worktrees/<repo>-<branch with / replaced by ->`.
-- Never put a worktree inside a directory a tool owns, such as the work
-  ledger's `.ledger/`, or inside another repository.
+  put it in one `.worktrees/` directory beside the clones, outside any
+  repository, as `.worktrees/<repo>-<branch with / replaced by ->`.
+- Never put a worktree inside a directory a tool owns, such as a tool's
+  state directory, or inside another repository.
 - One branch, one worktree. The session that makes a worktree owns it
   until the branch merges or is dropped.
 
@@ -157,7 +118,7 @@ Good:
 
 ```sh
 git -C ../parser worktree add \
-  ../tooling/.worktrees/parser-ref-split-lexer -b ref/split-lexer
+  ../.worktrees/parser-ref-split-lexer -b ref/split-lexer
 ```
 
 Bad:
@@ -168,16 +129,14 @@ git clone git@example.com:org/parser.git parser-2
 ```
 
 *Status:* decided
-*Check:* review. The organization's `prune` command lists the worktrees of
-merged branches.
+*Check:* review.
 
 ### git:scratch-files — scratch stays out of repositories and worktrees
 
 Scratch files, such as logs, screenshots, recordings, drafts of pull request
 bodies and throwaway scripts, go in the session's own scratch directory, or
-in the `reports/` directory of the organization's tooling checkout (ignored
-by git) when they must outlast the session. They never go in a repository, a
-worktree or `.ledger/`. Evidence a reviewer needs goes in the pull request.
+in a reports directory outside every repository when they must outlast the
+session. They never go in a repository or a worktree. Evidence a reviewer needs goes in the pull request.
 
 Why: scratch left in repositories and worktrees grows without bound and
 ends up committed by accident.
@@ -224,7 +183,7 @@ Added leases to the store.
 ```
 
 *Status:* decided
-*Check:* the organization's `check-standards` (`git:conventional-subject`).
+*Check:* a git history check (`git:conventional-subject`).
 
 ### git:no-ai-trailer — commits are authored under the owner's identity
 
@@ -250,7 +209,7 @@ Co-authored-by: Some Assistant <assistant@example.com>
 ```
 
 *Status:* decided
-*Check:* the organization's `check-standards` (`git:no-ai-trailer`).
+*Check:* a git history check (`git:no-ai-trailer`).
 
 ### git:stage-explicit — stage explicit paths
 
@@ -296,7 +255,7 @@ git commit -m "fix(config): accept an empty file"
 ```
 
 *Status:* decided
-*Check:* the organization's `check-standards` (`git:sign-off`).
+*Check:* a git history check (`git:sign-off`).
 
 ### git:red-test-first — a bug fix starts with a red test
 
@@ -346,29 +305,19 @@ gh pr create --title "fix(config): accept an empty file" && gh pr merge
 *Status:* decided
 *Check:* review.
 
-### git:pr-change-id — every change starts with a proposal and its pull requests carry its ID
+### git:proposal-first — a change starts from a written proposal, which merges last
 
-Every change starts with a proposal, and the title of each of its pull
-requests starts with its change ID. The organization's tooling guide holds
-the change process. The code pull requests merge first and the proposal's
-last.
+Every change starts from a written proposal that says what will be
+different. Each of its pull requests links to the proposal. The code pull
+requests merge first and the proposal's last.
 
-Why: the ID links every pull request of a change to the proposal it
-carries out, and merging the proposal last records it as done only when the
-code is in.
+Why: the proposal records what the change sets out to do, and merging it
+last records it as done only when the code is in.
 
-Good:
+Good: the proposal's pull request is opened first; `lib#18` and `app#40`
+link to it and merge before it.
 
-```text
-P-12 feat(store): add run leases
-P-12 docs(store): document run leases
-```
-
-Bad:
-
-```text
-feat(store): add run leases
-```
+Bad: a pull request adds a feature that no proposal describes.
 
 *Status:* decided
 *Check:* review.
@@ -377,8 +326,8 @@ feat(store): add run leases
 
 A session merges a pull request only when the owner tells it to merge that
 pull request, in that session. The instruction covers the pull requests it
-names and no others. No kind of change merges automatically: not docs, and
-not inbox items.
+names and no others. No kind of change merges automatically, not even
+docs.
 
 Why: merging is the owner's decision; an instruction for one pull request
 is not consent for others.
@@ -410,7 +359,7 @@ cp ../project-standards/pr-templates/pull_request_template.md \
 Bad: a pull request body that is only "fixes stuff".
 
 *Status:* decided
-*Check:* the organization's `check-standards` (`pr-template`).
+*Check:* a docs check (`pr-template`).
 
 ### git:one-pr-per-repo — one pull request per repository
 
@@ -494,8 +443,7 @@ git branch -D fix/empty-config
 ```
 
 *Status:* decided
-*Check:* review. The organization's `check-standards` reports merged remote
-branches (`git:merged-remote-branch`). GitHub's "Automatically delete head
+*Check:* review. A git history check reports merged remote branches (`git:merged-remote-branch`). GitHub's "Automatically delete head
 branches" setting would enforce the remote half in each repository; turning
 it on is **proposed**.
 
@@ -555,9 +503,8 @@ Bad: the session ends with the merged branch's worktree still in
 
 - A worktree whose pull request was closed without merging, and its branch,
   go only on the owner's go-ahead: `-d` refuses them, which is the point.
-- A sweep of other sessions' worktrees and branches (the organization's
-  `prune` command with `APPLY=1`) runs only on the owner's go-ahead, and only
-  on what is merged: a worktree may belong to a session still working.
+- A sweep of other sessions' worktrees and branches runs only on the
+  owner's go-ahead, and only on what is merged: a worktree may belong to a session still working.
 - Never delete a branch that is not merged, or one another session is using.
 
 Why: unmerged work and other sessions' worktrees may still be needed, and

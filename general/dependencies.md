@@ -52,10 +52,9 @@ vendor/
 *Status:* decided
 *Check:* review (`deps:vendor`).
 *Detect:* search: first-party code under a vendor directory, that is, a
-`vendor/` or `*/vendor/` entry named like a repository in the list of
-repositories the organization's tooling keeps, or holding a file with the
-organization's SPDX header or a URL under the organization's GitHub
-account.
+`vendor/` or `*/vendor/` entry named like one of the organization's own
+repositories, or holding a file with the organization's SPDX header or a
+URL under its own account.
 
 ## extern/: first-party dependencies, as submodules
 
@@ -119,6 +118,5 @@ dependency in place. Copying our own code into `vendor/` gives a second
 copy to keep in sync and loses that history. An ignored cache leaves the
 pin out of the repository.
 
-This applies to consumers of a repository, not to the organization's
-tooling, which lists the repositories it works across instead of pinning
-them.
+This applies to a repository that builds another, not to a workspace that
+only lists the repositories it works across.
