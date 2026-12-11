@@ -1,9 +1,10 @@
 # project-standards
 
-The standards every repository of the organization follows, written as a
-catalog of rules: one directory per language, project shapes in `shapes/`,
-rules for every repository in `general/`, and files to copy into new
-repositories in `templates/`. See [README.md](README.md) for the index.
+A reference of good practice that agents and people consult while they
+work, written as a catalog of rules: one directory per language, project
+shapes in `shapes/`, rules for every repository in `general/`, and files to
+copy into new repositories in `templates/`. It stands alone: it describes
+practice, not any repository. See [README.md](README.md) for the index.
 This repository has no build.
 
 ## Context routing
@@ -28,6 +29,14 @@ This repository has no build.
 
 ## Rules
 
+- **The standards stand alone.** This repository is only a reference of
+  good practice. It does not track, record or report on any other
+  repository: not which repositories follow a guide, not their differences
+  or progress, not where a rule came from or where it is broken. It does
+  not link to or depend on another repository of the organization; links
+  go only to files here and to outside references such as a language's
+  official documentation. Whatever tracks repositories against these rules
+  lives elsewhere, and nothing here points to it by name.
 - **Every rule is a catalog entry.** Write it in the form
   [the rule entry](general/standards.md#the-rule-entry) defines: an ID, the
   rule, Why, Good and Bad snippets, *Status* and *Check*. A rule nobody has

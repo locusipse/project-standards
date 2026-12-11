@@ -1,8 +1,10 @@
 # project-standards
 
-How we build software. Every project in a given language and of a given
-shape follows the same layout, style and verification, so opening any
-repository shows you where things are and how they were made.
+Good practice for building software: a catalog of rules that agents and
+people consult while they work. Every project in a given language and of a
+given shape follows the same layout, style and verification, so opening any
+repository shows you where things are and how they were made. The catalog
+stands alone: it describes practice and tracks no repository.
 
 ## How it is organized
 
