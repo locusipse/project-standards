@@ -1,9 +1,9 @@
 # Testing plugin behaviour
 
 A plugin has no build, so its tests check behaviour: does an installed copy,
-given a small project, follow its contracts? Planar answers that with an
-evaluation harness in `evals/`, outside the installed plugin, in four layers
-of increasing cost. Only the first runs without a model.
+given a small project, follow its contracts? An evaluation harness in
+`evals/`, outside the installed plugin, answers that in four layers of
+increasing cost. Only the first runs without a model.
 
 ## Layers
 
@@ -16,21 +16,113 @@ of increasing cost. Only the first runs without a model.
 
 ## The gate before done
 
-- `make evals-test` must pass before a change to the plugin or the harness is
-  reported done. It is the only standing gate; it needs no model and no
-  credentials.
-- It proves its work ran: `eval_test_suite.py` discovers `test_*.py`, fails
-  when the retained-evidence inventory count of a group differs from its
-  expected number, fails the portable suite on any skip, and fails the
-  evidence suite when required evidence is missing.
-- It runs in a temporary `PLANAR_HOME` with a disposable project. Never point
-  a test at the user's home or installation.
-- Add each new case that has `test_*.py` files to the `evals-test` recipe;
-  the Makefile lists test directories one by one, so an unlisted one never
-  runs. At `3beb9a9`, `cases/clean-retained-a-continuation/` has 11 test
-  files and is not listed (**observed**).
-- The gate does not read plugin Markdown for structure, so a broken front
-  matter or manifest passes it. See [proposed plugin lint](#proposed-plugin-lint).
+### plugins:model-free-gate — the model-free tests pass before a change is reported done
+
+`make evals-test` must pass before a change to the plugin or the harness is
+reported done. It is the only standing gate; it needs no model and no
+credentials.
+
+Why: it is the one check every change can run, at no cost and with no
+access.
+
+Good:
+
+```text
+$ make evals-test
+...
+OK (412 tests)
+```
+
+Bad: A change to a skill is reported done after reading it through, with no
+`make evals-test` run.
+
+*Status:* decided
+*Check:* review
+
+### plugins:gate-proves-it-ran — the gate fails when its tests did not run
+
+The gate proves its work ran: it discovers `test_*.py`, fails when the
+retained-evidence inventory count of a group differs from its expected
+number, fails the portable suite on any skip, and fails the evidence suite
+when required evidence is missing.
+
+Why: a suite that silently skips or finds fewer tests passes without
+testing anything.
+
+Good:
+
+```python
+if counts["retained"] != EXPECTED_RETAINED:
+    raise SystemExit(f"retained inventory: {counts['retained']} != {EXPECTED_RETAINED}")
+if result.skipped:
+    raise SystemExit("portable suite must not skip")
+```
+
+Bad:
+
+```python
+@unittest.skipUnless(os.environ.get("EVALS_PROJECT_DIR"), "no project")
+def test_retained_evidence(self): ...
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:tests-in-temp-home — tests run in a temporary home with a disposable project
+
+The tests run in a temporary home directory for the plugin's data, with a
+disposable project. Never point a test at the user's home or installation.
+
+Why: a test that touches the user's real data can damage it, and passes or
+fails depending on what is there.
+
+Good:
+
+```python
+with tempfile.TemporaryDirectory() as home:
+    env = {**os.environ, "NOTES_HOME": home}
+    run_case(env, project=make_project(home))
+```
+
+Bad:
+
+```python
+run_case(os.environ, project=Path.home() / ".notes" / "projects" / "main")
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:register-every-test — every case with tests is in the gate
+
+Add each new case that has `test_*.py` files to the `evals-test` recipe.
+Where the Makefile lists test directories one by one, an unlisted one never
+runs. Whether to discover them instead is open: see
+[DECISIONS](../DECISIONS.md).
+
+Why: an unregistered test never runs, so it guards nothing.
+
+Good:
+
+```make
+evals-test:
+	$(PY) -m unittest discover -s evals/notes/cases/smoke
+	$(PY) -m unittest discover -s evals/notes/cases/handoff   # new case added
+```
+
+Bad:
+
+```make
+evals-test:
+	$(PY) -m unittest discover -s evals/notes/cases/smoke
+# evals/notes/cases/handoff/test_handoff.py exists and is not listed
+```
+
+*Status:* decided
+*Check:* review
+
+The gate does not read plugin Markdown for structure, so a broken front
+matter or manifest passes it. See `plugins:lint` below.
 
 ## Cases
 
@@ -42,58 +134,201 @@ evals/<plugin>/cases/<case>/
 ├── task.toml            # Harbor task definition
 ├── instruction.md       # the prompt given to the host session
 ├── candidate.json       # sha256 inventory of every file under plugins/<plugin>/
-├── fixture/             # PLANAR_HOME, project and repository the session starts from
+├── fixture/             # plugin home, project and repository the session starts from
 ├── tests/               # Dockerfile, test.sh, verify.py: the verifier image
 ├── <module>.py          # case logic
 └── test_<module>.py     # model-free tests of that logic
 ```
 
-- `candidate.json` (algorithm `sha256-json-inventory-v1`, from
-  `adapters/candidate.py`) freezes the exact plugin bytes; a symlink or a
-  non-regular file in the plugin is an error. Preflight refuses a case whose
-  candidate no longer matches; it does not refreeze it.
-- A case's frozen inputs and historical results are never edited. A new
-  scenario or a new package is a new case or a new candidate.
-- The verifier runs in its own container with networking disabled and writes
-  `status.json` and `reward.txt`. Read the structured outcome, not only the
-  reward: pass, behavioural failure, incomplete or error.
-- Prefer exact observable evidence: file bytes, git status and HEAD, task
-  records, native dispatch events. A session's own claim of success is not
-  evidence.
-- A source-level check that the candidate still contains the strings a case
-  relies on (`installed-role-smoke-v2/compatibility.py`) is setup, not proof of
-  behaviour (**observed**).
+### plugins:candidate-freezes-bytes — `candidate.json` freezes the exact plugin bytes, and preflight refuses a mismatch
+
+`candidate.json` (algorithm `sha256-json-inventory-v1`) freezes the exact
+plugin bytes; a symlink or a non-regular file in the plugin is an error.
+Preflight refuses a case whose candidate no longer matches; it does not
+refreeze it.
+
+Why: a result is evidence only for the bytes that produced it.
+
+Good:
+
+```json
+{
+  "algorithm": "sha256-json-inventory-v1",
+  "files": { "skills/capture/SKILL.md": "3f1c…", "references/note-format.md": "9ab0…" }
+}
+```
+
+Bad: Preflight finds the candidate does not match and rewrites
+`candidate.json` from the current plugin before launching.
+
+*Status:* decided
+*Check:* review
+
+### plugins:frozen-cases-immutable — a case's frozen inputs and historical results are never edited
+
+A case's frozen inputs and historical results are never edited. A new
+scenario or a new package is a new case or a new candidate.
+
+Why: editing a case after the fact changes what its old results claim.
+
+Good: The capture skill changes; a new candidate `candidate-2.json` is
+frozen and the old results stay with the old candidate.
+
+Bad: The fixture is edited so that last month's failing run would now pass.
+
+*Status:* decided
+*Check:* review
+
+### plugins:verifier-isolated — the verifier runs isolated and reports a structured outcome
+
+The verifier runs in its own container with networking disabled and writes
+`status.json` and `reward.txt`. Read the structured outcome, not only the
+reward: pass, behavioural failure, incomplete or error.
+
+Why: an isolated verifier cannot be influenced by the session, and a reward
+of 0 does not say whether the plugin failed or the run broke.
+
+Good:
+
+```json
+{ "outcome": "incomplete", "reason": "session ended before tasks.md was written" }
+```
+
+Bad:
+
+```sh
+[ "$(cat reward.txt)" = 1 ] && echo pass || echo "plugin failed"
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:observable-evidence — prefer exact observable evidence; a session's own claim is not evidence
+
+Prefer exact observable evidence: file bytes, git status and HEAD, task
+records, native dispatch events. A session's own claim of success is not
+evidence. A source-level check that the candidate still contains the
+strings a case relies on is setup, not proof of behaviour.
+
+Why: the session can be wrong about what it did; the files and events
+cannot.
+
+Good:
+
+```python
+assert (project / "notes.md").read_text().endswith("- 2025-03-01T10:00:00Z buy seeds\n")
+assert git(project, "status", "--porcelain") == ""
+```
+
+Bad:
+
+```python
+assert "Note recorded" in transcript
+```
+
+*Status:* decided
+*Check:* review
 
 ## Live runs
 
-- A live run needs explicit owner authorization for that scope and an
-  independent review gate that matches the case. The `gate-reviewer` role
-  (or an independent reviewer in a fresh context, never the author) writes
-  `reviews/gate-<subject>-<n>.md`; the run starts only after it ends
-  `status: complete` and approves.
-- A script, driver or kit reaches its gate with model-free stub tests already
-  run, named with their command and result.
-- Evidence goes to the selected project's `scratch/scratch-evals` or an
-  explicit `EVALS_OUTPUT_ROOT`; ignored outputs and secrets stay out of
-  commits.
-- Report each result under its own host, host version, profile and scenario.
-  A pass on one host is not a pass on the other.
+### plugins:live-run-authorization — a live run needs owner authorization and an independent gate review
 
-## Coverage at the source
+A live run needs explicit owner authorization for that scope and an
+independent review gate that matches the case. A gate reviewer role (or an
+independent reviewer in a fresh context, never the author) writes
+`reviews/gate-<subject>-<n>.md`; the run starts only after it ends
+`status: complete` and approves.
 
-The spec plugin and the conductor have left planar; this is their coverage at
-their last versions (tags `planar-plugin-v0.1.0` and `conductor-v0.1.1`).
+Why: a live run costs money and model time and produces evidence that is
+hard to redo; a second reader catches a wrong case before it runs.
 
-- Planar's spec plugin: smoke, installed-role, interrupted-review, revision,
-  retained and cross-host handoff cases; see planar's `docs/evals/README.md`
-  at that tag.
-- Conductor: no cases and no tests (**observed**).
-- The TLA+ models in `docs/formal/` were design checks, not a standing gate.
+Good: The owner authorizes the `smoke` case on Claude Code; a fresh reviewer
+writes `reviews/gate-smoke-1.md`, approves and ends `status: complete`; then
+`make evals-run` starts.
 
-## Proposed plugin lint
+Bad: The author of the case reviews it, then starts `make evals-run`.
 
-**Proposed:** a model-free `make lint` (or a check inside `make evals-test`)
-that fails when:
+*Status:* decided
+*Check:* review
+
+### plugins:stub-tests-before-gate — a script, driver or kit reaches its gate with stub tests already run
+
+A script, driver or kit reaches its gate with model-free stub tests already
+run, named with their command and result.
+
+Why: the gate reviewer judges tested code, and a broken driver is caught
+before it spends a live run.
+
+Good:
+
+```markdown
+Stub tests: `python3 -m unittest evals/notes/driver/test_driver.py`, 18 passed.
+```
+
+Bad:
+
+```markdown
+The driver is new; it should work.
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:evidence-out-of-commits — evidence goes to scratch or an explicit output root, never into commits
+
+Evidence goes to the selected project's `scratch/scratch-evals` or an
+explicit `EVALS_OUTPUT_ROOT`; ignored outputs and secrets stay out of
+commits.
+
+Why: runs produce large outputs and may contain credentials; neither belongs
+in history.
+
+Good:
+
+```sh
+EVALS_OUTPUT_ROOT="$HOME/evals-out" make evals-run
+```
+
+Bad:
+
+```sh
+make evals-run && git add evals/notes/runs/ && git commit -m "add run output"
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:report-per-host — report each result under its own host, version, profile and scenario
+
+Report each result under its own host, host version, profile and scenario.
+A pass on one host is not a pass on the other.
+
+Why: the hosts differ in dispatch, waiting and paths; a result on one says
+nothing about the other.
+
+Good:
+
+```markdown
+| Case | Host | Version | Profile | Result |
+|---|---|---|---|---|
+| smoke | Claude Code | 2.1.0 | default | pass |
+| smoke | Codex CLI | 0.169.0 | default | incomplete |
+```
+
+Bad:
+
+```markdown
+smoke: pass (both hosts)
+```
+
+*Status:* decided
+*Check:* review
+
+## Plugin lint
+
+### plugins:lint — a model-free lint checks plugin structure
+
+A model-free `make lint` (or a check inside `make evals-test`) fails when:
 
 - a `SKILL.md` or agent `name` differs from its directory or file name;
 - a description does not start `<Plugin> plugin:` or is not one quoted string;
@@ -104,4 +339,26 @@ that fails when:
 - a `${CLAUDE_PLUGIN_ROOT}/...` path does not resolve, or plugin content
   contains an absolute path under a user's home.
 
-Planar has none of these checks today; each rule is currently held by review.
+Until it exists, each rule is held by review.
+
+Why: the model-free gate does not read plugin Markdown, so a broken front
+matter or manifest passes it today.
+
+Good:
+
+```text
+$ make lint
+plugins/notes/skills/capture/SKILL.md: name "capture-note" != directory "capture"
+plugins/notes/plugin.json: version 0.1.0 != .claude-plugin/plugin.json 0.2.0
+make: *** [lint] Error 1
+```
+
+Bad:
+
+```text
+$ make evals-test
+OK          # the mismatched manifests pass unnoticed
+```
+
+*Status:* proposed
+*Check:* review

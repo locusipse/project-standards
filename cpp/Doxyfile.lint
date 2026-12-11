@@ -1,5 +1,5 @@
 # Documentation lint for first-party C++ modules. Run from the project root.
-# Integration and provenance: docs/tooling.md and docs/sources.md.
+# Integration: docs/tooling.md and docs/comments.md.
 PROJECT_NAME           = "C++ project (doc-lint)"
 OUTPUT_DIRECTORY       = doxygen-lint-output
 QUIET                  = YES

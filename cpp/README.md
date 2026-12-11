@@ -1,27 +1,28 @@
 # C++ conventions
 
-> Moved here from [rdrsss/conventions-cpp](https://github.com/rdrsss/conventions-cpp)
-> at `a5e4c1d`, with its history. This is now the canonical copy.
-
-The doctrine for how I organize C++ projects, write C++, and build and verify
-the result. This repository is the reusable reference for those choices across
-projects.
+How a C++ project is organized, how its C++ is written, and how the result is
+built and verified. Each rule is an entry with an ID (`cpp:<name>`); the
+documents below hold them by subject.
 
 ## Doctrine
 
-- Use modern C++ with named modules and `import std;`. The baseline is C++26.
+The entries in the documents below follow from these principles:
+
+- Use modern C++ with named modules and `import std;`. The baseline is C++26
+  ([C++ style](docs/cpp-style.md), `cpp:named-modules`).
 - Make architecture visible in directories, module names, and build targets.
-  Dependencies point downward; shared vocabulary belongs in a lower layer.
-- Keep executable entry points thin. Put product behavior in
-  domain modules and reusable infrastructure in library modules.
+  Dependencies point downward; shared vocabulary belongs in a lower layer
+  ([organization](docs/organization.md)).
+- Keep executable entry points thin. Put product behavior in domain modules
+  and reusable infrastructure in library modules.
 - Own resources explicitly. Represent expected failures in return values,
   and preserve invariant checks in release builds.
 - Use one consistent style, mechanically formatted with the same LLVM
   toolchain that builds the project.
 - Treat public contracts, documentation, and realistic tests as part of
   delivering behavior. A green command must prove the intended work ran.
-- Keep dependencies reproducible and build policy explicit. Avoid ambient
-  machine configuration deciding what the project means.
+- Keep dependencies reproducible and build policy explicit. Ambient machine
+  configuration must not decide what the project means.
 
 ## Source hierarchy
 
@@ -34,9 +35,9 @@ src/
 └── tools/<tool>/         # optional development tools
 ```
 
-Keep unit and focused component tests beside their modules as `*.t.cpp`. Place
-system integration scenarios in root-level `integration_tests/<domain>/`, with
-external test stacks where needed. See [integration
+Unit and focused component tests sit beside their modules as `*.t.cpp`.
+System integration scenarios sit in root-level `integration_tests/<domain>/`,
+with external test stacks where needed. See [integration
 testing](docs/testing.md#integration-testing). The [full directory
 map](docs/organization.md#directory-hierarchy) covers module files, build
 configuration, documentation, and dependency caches.
@@ -51,27 +52,51 @@ configuration, documentation, and dependency caches.
 | [Build and tooling](docs/tooling.md) | LLVM, CMake, dependency acquisition, lint configurations |
 | [CMake conventions](docs/cmake.md) | Build-file hierarchy, presets, modules, CPM package management, dependency scope, tests, installation |
 | [Testing](docs/testing.md) | Colocated tests, BDD integration scenarios, external test stacks, isolation, meaningful gates |
-| [Sources and scope](docs/sources.md) | Source revision, evidence, exceptions, observed patterns |
 
 ## Reusable configurations
 
+### cpp:shared-configs — copy the shared format, tidy and Doxygen configs into the project root
+
 Copy [.clang-format](.clang-format), [.clang-tidy](.clang-tidy), and
-[Doxyfile.lint](Doxyfile.lint) into a project's root. The Clang configs apply to
-first-party C++, including integration tests. The Doxygen profile scans API
-documentation under `src/`.
+[Doxyfile.lint](Doxyfile.lint) into a project's root. The Clang configs apply
+to first-party C++, including integration tests. The Doxygen profile scans API
+documentation under `src/`. These files configure tools; they do not install
+tools or create build and CI targets. Follow [the integration
+requirements](docs/tooling.md#integration) when adopting them.
 
-These files configure tools; they do not install tools or create build and CI
-targets. Follow [the integration requirements](docs/tooling.md#integration) when
-adopting them. This conventions repository has no application build.
+Why: one copy of the mechanical settings keeps every C++ project formatted,
+named and documented the same way.
 
-Explicit rules are stated as rules. Code patterns that are not established
-policy are marked **observed**. Historical source details and project-specific
-exceptions live in [Sources and scope](docs/sources.md).
+Good:
 
-Each guide owns its subject: organization defines placement and dependency
+```text
+.
+├── .clang-format      # identical to the shared copy
+├── .clang-tidy        # identical to the shared copy
+├── Doxyfile.lint      # identical to the shared copy
+└── src/
+```
+
+Bad:
+
+```text
+.
+├── .clang-format      # local edits: ColumnLimit 100, Allman braces
+└── src/
+```
+
+*Status:* decided
+*Check:* review.
+
+## How these documents are written
+
+Explicit rules are entries. Code patterns that are not established policy are
+marked **observed** and are not checks. This directory supplies documentation
+and lint configs, not an application build.
+
+Each document owns its subject: organization defines placement and dependency
 boundaries; C++ style defines language and naming rules; comments defines
-documentation contracts; CMake defines build and package policy; testing defines
-scenario and gate requirements. Tooling explains how to run the checks.
-Configurations govern the mechanical checks they actually implement; rules such
-as member placement and comment accuracy also require review. Historical
-examples in the source notes do not override these conventions.
+documentation contracts; CMake defines build and package policy; testing
+defines scenario and gate requirements. Tooling explains how to run the
+checks. The configurations govern the mechanical checks they implement; rules
+such as member placement and comment accuracy also require review.

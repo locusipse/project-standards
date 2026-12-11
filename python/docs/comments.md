@@ -1,79 +1,359 @@
 # Docstrings, type hints and comments
 
-Document what a caller relies on and why the code is the way it is. Python has
-no Doxygen here: the contract lives in docstrings, and no tool checks them in
-planar. Review enforces this page.
+Document what a caller relies on and why the code is the way it is. In
+Python the contract lives in docstrings. No tool checks them yet, so review
+enforces this page.
 
 ## Module docstrings
 
-- Begin every non-test module with a docstring. [306 of 413 files have one;
-  most of the 107 without are tests.] One line is enough for an internal
-  module; say what it does and what it refuses or never does:
-  ```python
-  """Canonical package inventory for the T-044 smoke; performs no model calls."""
-  ```
-- Name the spec section or task the module implements, by its identifier:
-  `"""Explicit Planar evaluation project and evidence selection (TS-19.10)."""`
-  [spec identifiers in 58 files, task identifiers `T-0nn` in 120.]
-- A script run by people or agents carries its whole manual in the module
-  docstring, as planar's spec plugin's
-  [`plugins/planar/scripts/watchdog.py`](https://github.com/locusipse/planar/blob/planar-plugin-v0.1.0/plugins/planar/scripts/watchdog.py)
-  does (tag `planar-plugin-v0.1.0`):
-  1. one-line summary;
-  2. the spec sections it implements;
-  3. its constraints (standard library only, what it reads and writes);
-  4. a usage synopsis for each command;
-  5. what each command does, its defaults and limits;
-  6. every exit code.
-  Pass `description=__doc__` to `argparse` so `--help` shows the summary.
-- A test module's docstring, when present, states what the tests prove and
-  how they stay isolated (`test_watchdog.py`: runs the script only in a
-  subprocess with `-B`, never imports it, no test skips). **Proposed:**
-  require one in every test module ([DECISIONS.md](../DECISIONS.md) item 7).
+### python:module-docstring — Every non-test module begins with a docstring
+
+Begin every non-test module with a docstring. One line is enough for an
+internal module: say what it does, and what it refuses or never does.
+
+Why: the docstring is the first thing a reader opens a module to find.
+
+Good:
+
+```python
+"""Shelf inventory for the nightly count; never writes outside the output root."""
+```
+
+Bad:
+
+```python
+import json
+# (no docstring)
+```
+
+*Status:* decided
+*Check:* review (`python:module-docstring`).
+
+### python:docstring-cites-spec — A module names the spec section or task it implements
+
+Name the spec section or task the module implements, by its identifier.
+
+Why: the identifier links the code to the requirement it serves, so either
+can be found from the other.
+
+Good:
+
+```python
+"""Selection of the input project and its evidence (TS-4.2)."""
+```
+
+Bad:
+
+```python
+"""Selection logic, see the spec."""
+```
+
+*Status:* decided
+*Check:* review (`python:docstring-cites-spec`).
+
+### python:script-manual — A script run by people or agents carries its manual in its docstring
+
+A script run by people or agents carries its whole manual in its module
+docstring, in this order:
+
+1. a one-line summary;
+2. the spec sections it implements;
+3. its constraints (standard library only, what it reads and writes);
+4. a usage synopsis for each command;
+5. what each command does, its defaults and limits;
+6. every exit code.
+
+Pass `description=__doc__` to `argparse` so `--help` shows the summary.
+
+Why: the script is often copied or run alone; its manual must travel with
+it.
+
+Good:
+
+```python
+"""Remove log files older than a limit (TS-7.1).
+
+Standard library only. Reads and deletes files under DIR only.
+
+usage: tidy-logs.py prune DIR [--days N]
+
+prune  delete *.log under DIR older than N days (default 14, max 365).
+
+Exit codes: 0 done, 2 bad command line, 3 DIR missing.
+"""
+```
+
+Bad:
+
+```python
+"""Log tool."""
+```
+
+*Status:* decided
+*Check:* review (`python:script-manual`).
+
+### python:test-module-docstring — A test module's docstring says what it proves and how it is isolated
+
+A test module's docstring, when present, states what the tests prove and
+how they stay isolated.
+
+Why: a reader must know what a passing run guarantees and what it cannot
+touch.
+
+Good:
+
+```python
+"""Prove tidy-logs deletes only old files; runs it in a subprocess with -B,
+never imports it, and skips no test."""
+```
+
+Bad:
+
+```python
+"""Tests."""
+```
+
+*Status:* decided
+*Check:* review (`python:test-module-docstring`).
+
+### python:test-module-docstring-required — Every test module has a docstring
+
+Every test module has a docstring (see `python:test-module-docstring` for
+what it says; [DECISIONS.md](../DECISIONS.md) item 7).
+
+Why: the same reason as for any module: a reader opens it to learn what it
+covers.
+
+Good:
+
+```python
+"""Prove the tally refuses negative counts."""
+import unittest
+```
+
+Bad:
+
+```python
+import unittest
+```
+
+*Status:* proposed
+*Check:* review (`python:test-module-docstring-required`).
 
 ## Function and class docstrings
 
-- Write a docstring when the contract is not obvious from the name: what the
-  function accepts, what it returns, what it refuses and with which
-  exception. [524 of 3 425 functions, 33 of 364 classes have one.]
-- Write it as one sentence stating the result, e.g. from
-  `guarded_docker.py`:
-  `"""The row of the per-row verifier directory: the launcher record's row, which must equal PLANAR_T046_ROW."""`
-- **Proposed:** every public function (no leading underscore) of a library
-  module gets a docstring. Planar does not meet this today.
+### python:function-docstring — Document a contract that the name does not make obvious
+
+Write a docstring for a function or class whose contract is not obvious from
+its name: what it accepts, what it returns, what it refuses and with which
+exception.
+
+Why: the caller needs the refusals as much as the result.
+
+Good:
+
+```python
+def row_for(sku, ledger):
+    """The ledger row for sku; raises MissingInput when there is none."""
+```
+
+Bad:
+
+```python
+def row_for(sku, ledger):
+    # may return None or raise, depending
+```
+
+*Status:* decided
+*Check:* review (`python:function-docstring`).
+
+### python:docstring-one-sentence — A docstring is one sentence stating the result
+
+Write the docstring as one sentence that states the result.
+
+Why: a result sentence says what the caller gets, not how the body works.
+
+Good:
+
+```python
+"""The row of the verifier directory, which must equal the launcher's row."""
+```
+
+Bad:
+
+```python
+"""This function loops over the rows and then checks them and returns one."""
+```
+
+*Status:* decided
+*Check:* review (`python:docstring-one-sentence`).
+
+### python:public-docstrings — Every public function of a library module has a docstring
+
+Every public function (no leading underscore) of a library module gets a
+docstring.
+
+Why: a library's public functions are its interface; each needs a stated
+contract.
+
+Good:
+
+```python
+def tally(rows):
+    """The total count of rows, refusing a negative count."""
+```
+
+Bad:
+
+```python
+def tally(rows):
+    return sum(r['count'] for r in rows)
+```
+
+*Status:* proposed
+*Check:* review (`python:public-docstrings`).
 
 ## Type hints
 
-- **Observed:** planar barely annotates: 100 of 4 155 parameters and 53 of
-  3 425 return values. The 28 files that do annotate start with
-  `from __future__ import annotations` and annotate entry functions:
-  `def inventory(root: Path) -> dict:` in `candidate.py`.
-- No type checker is configured, so hints are documentation, not a contract.
-- **Proposed:** annotate the parameters and return type of every public
-  function of a library module, and dataclass fields always. Whether to add a
-  checker, and which, is [DECISIONS.md](../DECISIONS.md) item 3. Until one
-  runs in the gate, do not claim hints are verified.
-- On Python 3.12+ use built-in generics and `X | None`; the
-  `__future__` import is unnecessary for new code unless a forward reference
-  needs it.
+### python:public-annotations — Annotate public functions of library modules and every dataclass field
+
+Annotate the parameters and return type of every public function of a
+library module, and always annotate dataclass fields. Until a type checker
+runs in the gate ([DECISIONS.md](../DECISIONS.md) item 3), hints are
+documentation: do not claim they are verified.
+
+Why: hints state the interface; claiming checks that do not run misleads.
+
+Good:
+
+```python
+def inventory(root: Path) -> dict[str, int]:
+    ...
+```
+
+Bad:
+
+```python
+def inventory(root):
+    ...
+```
+
+*Status:* proposed
+*Check:* review (`python:public-annotations`).
+
+### python:modern-annotations — Use built-in generics and X | None
+
+On Python 3.12+ use built-in generics and `X | None`. New code needs
+`from __future__ import annotations` only for a forward reference.
+
+Why: the modern forms need no imports and read the same as the runtime
+types.
+
+Good:
+
+```python
+def find(rows: list[dict], sku: str) -> dict | None:
+    ...
+```
+
+Bad:
+
+```python
+from typing import Dict, List, Optional
+
+def find(rows: List[Dict], sku: str) -> Optional[Dict]:
+    ...
+```
+
+*Status:* decided
+*Check:* review (`python:modern-annotations`).
 
 ## Comments
 
-- Explain why, in one line above the statement:
-  ```python
-  # Keep nested test fixtures canonical even when TMPDIR names a symlink.
-  tempfile.tempdir = str(Path(tempfile.gettempdir()).resolve())
-  ```
-- Use `# noqa: <code>` only with the code and only where the line is
-  intentional (`import` after a `sys.path` change: `# noqa: E402`). Planar
-  has four such files; no linter currently reads them.
-- No commented-out code, no banners, no comments that restate the code.
+### python:why-comments — A comment explains why, in one line above the statement
+
+Explain why, in one line above the statement it is about.
+
+Why: the code already says what it does; the reason is what a reader lacks.
+
+Good:
+
+```python
+# Keep fixture paths canonical even when TMPDIR names a symlink.
+tempfile.tempdir = str(Path(tempfile.gettempdir()).resolve())
+```
+
+Bad:
+
+```python
+tempfile.tempdir = str(Path(tempfile.gettempdir()).resolve())  # set tempdir
+```
+
+*Status:* decided
+*Check:* review (`python:why-comments`).
+
+### python:noqa-with-code — noqa names its code and marks an intentional line
+
+Use `# noqa: <code>` only with the code, and only where the line is
+intentional.
+
+Why: a bare `noqa` silences every finding on the line, including new ones.
+
+Good:
+
+```python
+sys.path.insert(0, str(HERE))
+import tally  # noqa: E402
+```
+
+Bad:
+
+```python
+import tally  # noqa
+```
+
+*Status:* decided
+*Check:* review (`python:noqa-with-code`).
+
+### python:no-dead-comments — No commented-out code, banners or restating comments
+
+No commented-out code, no banner comments, and no comments that restate the
+code.
+
+Why: they add lines to read and carry no information git does not already
+hold.
+
+Good:
+
+```python
+total = sum(counts)
+```
+
+Bad:
+
+```python
+#################### TOTALS ####################
+# total = sum(c for c in counts if c)
+total = sum(counts)  # sum the counts
+```
+
+*Status:* decided
+*Check:* review (`python:no-dead-comments`).
 
 ## Documents beside the code
 
-- Keep the workspace's commands, inputs and outputs in its `README.md`
-  (`evals/README.md`), and the design in `docs/` (`docs/evals/harness.md`;
-  both planar at tag `planar-plugin-v0.1.0`).
-- Update them in the same change as a command, flag, output or exit code
-  (planar `AGENTS.md`, "Documentation"). See
-  [general/documentation.md](../../general/documentation.md).
+### python:docs-beside-code — Commands in the README, design in docs/, both updated with the code
+
+Keep a project's commands, inputs and outputs in its `README.md` and its
+design in `docs/`. Update them in the same change as a command, flag, output
+or exit code. See [general/documentation.md](../../general/documentation.md).
+
+Why: a document that lags one change behind teaches the wrong command.
+
+Good: a change that adds `--days` to `tidy-logs.py prune` also adds it to
+the usage line in the README.
+
+Bad: the flag ships, and the README is updated in a later pull request.
+
+*Status:* decided
+*Check:* review (`python:docs-beside-code`).

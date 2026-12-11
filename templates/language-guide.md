@@ -20,7 +20,35 @@ the rules below.>
 | [Comments](docs/comments.md) | API contracts and how they are checked |
 | [Build and tooling](docs/tooling.md) | Toolchain, build system, dependencies, formatter and linter configs |
 | [Testing](docs/testing.md) | Where tests live, what makes a gate meaningful |
-| [Sources](docs/sources.md) | Which repositories each rule came from, exceptions, observed patterns |
+
+## Rule entries
+
+Every rule in the guide and its documents is an entry in the form
+[the rule entry](../general/standards.md#the-rule-entry) defines, with
+snippets written for the rule and no project named:
+
+````markdown
+### <area>:<name> — <the rule in one line>
+
+<The rule: what must hold.>
+
+Why: <the reason, one or two sentences.>
+
+Good:
+
+```<lang>
+<a short snippet written for this rule>
+```
+
+Bad:
+
+```<lang>
+<the same, breaking it>
+```
+
+*Status:* decided | proposed
+*Check:* review | <check name> (`<area>:<name>`)
+````
 
 ## Configurations
 

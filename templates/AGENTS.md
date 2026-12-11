@@ -3,7 +3,7 @@
 <One paragraph: what this repository is, its role in the organization, its
 language and build, and what it must never become.>
 
-Follow [project-standards](https://github.com/locusipse/project-standards)
+Follow [project-standards](https://github.com/<organization>/project-standards)
 for <language> and the <shape> shape. This guide adds only what is specific to
 this repository.
 
@@ -13,15 +13,9 @@ Find the area you're touching and read that source of truth first.
 
 | If the work is about… | Read first |
 |---|---|
-| Style, naming, comments, build, tests | [project-standards/<language>](https://github.com/locusipse/project-standards/tree/main/<language>) |
+| Style, naming, comments, build, tests | [project-standards/<language>](https://github.com/<organization>/project-standards/tree/main/<language>) |
 
 Register every new README or guide in this table or from a linked document.
-This repository belongs to <product>. Its spec, architecture, ADRs and
-verification strategy are routed to from the organization's private tooling
-guide, not from here
-([public and private repositories](https://github.com/locusipse/project-standards/blob/main/general/documentation.md#public-and-private-repositories)).
-The developer documentation is generated from the product's specs and this
-code; change the spec, not the generated pages.
 
 ## Rules
 
@@ -38,9 +32,7 @@ go-ahead in the session, and what must never be read or changed.>
 
 ## Workflow
 
-Follow [git.md](https://github.com/locusipse/project-standards/blob/main/general/git.md).
-Every change starts with a proposal in the product repository and carries
-its change ID, as the organization's tooling guide says.
+Follow [git.md](https://github.com/<organization>/project-standards/blob/main/general/git.md).
 Run the tests with `<command>`.
 <Add this repository's own requirements, such as `git commit -s`.>
 

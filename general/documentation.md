@@ -1,59 +1,211 @@
 # Documentation
 
-How we keep documents current, how we write them, which documents each
-repository has and where they go. The rules under [Layers](#layers) to
-[Diagrams](#diagrams) were **decided** by the owner on 2026-12-06,
-[Tone](#tone) and [Repository files](#repository-files) on 2026-12-09,
-[Public and private repositories](#public-and-private-repositories) on
-2026-12-10, and on 2026-12-09 the owner moved specs, architecture documents,
-verification strategies and ADRs into the product repository ([Layers](#layers),
-[Required documents](#required-documents)). The rules under
-[Proposed](#proposed) are **proposed** until the owner confirms them.
-Where each repository stands against them is in
-[adoption.md](adoption.md#documentation-layers-and-developer-documentation).
-
-Each rule says what checks it. The organization's checks are listed in
-[standards](standards.md#the-organizations-checks); a rule key such as
-`docs:spec` is what the check prints.
+How documents are kept current and written, which documents each repository
+has, and where they go. Each entry names the check that enforces it; a key
+such as `docs:spec` is what the check prints ([standards](standards.md)).
+The entries under [Proposed](#proposed) are reported by the checks and never
+failed.
 
 ## Keeping docs current
 
-- **Same change as the code.** A change that alters behaviour, an interface,
-  a command, a configuration, a status or a limit updates the docs that
-  describe it in the same commit.
-- **One source of truth per fact.** Link to it; don't copy it. Keep one
-  detailed explanation in `docs/` and link to it from the entry points.
-- **Register every doc.** A new README, guide or spec gets a row in the
-  repository's context routing table (in its `AGENTS.md`) or a link from a
-  document that has one.
-- **State what is built, not what is planned, as fact.** Mark proposals as
-  proposed and date status lines (`Status (2026-12-05): …`). Keep current
-  behaviour, planned work and historical results apart.
-- **Links across repositories use GitHub URLs**
-  (`https://github.com/locusipse/<repo>/blob/<branch>/<path>`). Relative links
-  between clones break on GitHub.
-- **Check before finishing.** Check every changed link, command, diagram and
-  claim against the files it describes.
+### docs:same-change — Docs change in the same commit as the code they describe
 
-*Check:* the organization's `check-docs`
-fails on a top-level document missing from the routing table (`docs:routing`)
-and on a relative link or anchor that does not resolve (`docs:links`). The
-rest is checked by review.
+A change that alters behaviour, an interface, a command, a configuration, a
+status or a limit updates the documents that describe it in the same commit.
+
+Why: a document updated later is wrong in between, and often never updated.
+
+Good:
+
+```text
+feat(cli): add --dry-run to sync
+  src/sync.zig
+  docs/cli.md          # documents --dry-run
+```
+
+Bad:
+
+```text
+feat(cli): add --dry-run to sync
+  src/sync.zig
+# docs/cli.md still lists the old flags
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:one-source — Each fact has one source; link to it, do not copy it
+
+Keep one detailed explanation of a topic in `docs/` and link to it from the
+entry points.
+
+Why: copies drift apart, and a reader cannot tell which one is right.
+
+Good:
+
+```markdown
+Build and test commands: see [docs/build.md](docs/build.md).
+```
+
+Bad:
+
+```markdown
+Build: `cmake --preset debug && cmake --build build/debug`
+<!-- the same commands, with a different preset, in docs/build.md -->
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:routing — Every document is registered in the routing table
+
+A new README, guide or spec gets a row in the repository's context routing
+table (in its `AGENTS.md`), or a link from a document that has one.
+
+Why: a document nobody can find from the entry points is not read, and goes
+stale unnoticed.
+
+Good:
+
+```markdown
+| If the work is about… | Read first |
+|---|---|
+| Release steps | [docs/release.md](docs/release.md) |
+```
+
+Bad:
+
+```text
+docs/release.md added; no row in AGENTS.md and no link to it anywhere
+```
+
+*Status:* decided
+*Check:* a docs check fails on a top-level document missing from the routing table (`docs:routing`).
+
+### docs:status-as-fact — State only what is built as fact
+
+Mark proposals as proposed and date status lines, such as
+`Status (2026-12-05): …`. Keep current behaviour, planned work and historical
+results apart.
+
+Why: a reader acts on what a document says is true; a plan written as fact
+misleads them.
+
+Good:
+
+```markdown
+Status (2026-12-05): export to CSV works. Export to Parquet is proposed.
+```
+
+Bad:
+
+```markdown
+The tool exports to CSV and Parquet.   <!-- Parquet is not built -->
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:cross-repo-links — Links across repositories use full GitHub URLs
+
+A link from one repository to a file in another uses
+`https://github.com/<organization>/<repo>/blob/<branch>/<path>`, never a
+relative path between clones.
+
+Why: relative links between clones work on one machine and break on GitHub.
+
+Good:
+
+```markdown
+[spec](https://github.com/example-org/docs/blob/main/tool/specs/spec.md)
+```
+
+Bad:
+
+```markdown
+[spec](../../docs/tool/specs/spec.md)
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:links — Check every changed link, command, diagram and claim before finishing
+
+Before a change is finished, check every link, command, diagram and claim it
+touches against the files it describes.
+
+Why: a broken link or a stale command is found by the next reader, at a
+worse time.
+
+Good:
+
+```markdown
+See [the protocol](spec/protocol.md#framing).   <!-- file and anchor exist -->
+```
+
+Bad:
+
+```markdown
+See [the protocol](spec/protocol.md#frames).    <!-- anchor was renamed -->
+```
+
+*Status:* decided
+*Check:* a docs check fails on a relative link or anchor that does not resolve (`docs:links`). The rest is review.
 
 ## Writing
 
-- Write for someone new to the area. Lead with the purpose, define unfamiliar
-  terms, and use concrete examples.
-- Use Mermaid diagrams to explain structure and flow wherever they help: a
-  workflow, a state machine, an ownership boundary. See [Diagrams](#diagrams).
-- For claims about results (evals, benchmarks), name the evidence and the
-  scope it supports.
+Diagrams are covered by [docs:mermaid](#diagrams).
 
+### docs:for-newcomers — Write for someone new to the area
+
+Lead with the purpose, define unfamiliar terms and use concrete examples.
+
+Why: the reader who needs a document most is the one who does not know the
+area yet.
+
+Good:
+
+```markdown
+The scheduler decides which job runs next. A *lease* is the time a worker
+holds a job before another may take it, for example 30 seconds.
+```
+
+Bad:
+
+```markdown
+Leases are renewed via the heartbeat path unless the TTL lapses.
+```
+
+*Status:* decided
 *Check:* review.
 
-### Tone
+### docs:evidence-for-claims — A claim about results names its evidence and scope
 
-**Decided** by the owner on 2026-12-09.
+A claim about results, such as an eval or a benchmark, names the evidence
+and the scope it supports.
+
+Why: a result without its evidence and scope cannot be checked, and is read
+as broader than it is.
+
+Good:
+
+```markdown
+Median parse time fell from 41 ms to 29 ms on the 200-file corpus in
+`bench/corpus/`, on one machine, release build.
+```
+
+Bad:
+
+```markdown
+Parsing is now much faster.
+```
+
+*Status:* decided
+*Check:* review.
+
+## Tone
+
+### docs:tone — Write plainly and precisely; never sell
 
 The reader is in the repository because they want what is in it. Tell them
 what it is, what state it is in and how to use it, and stop.
@@ -67,142 +219,307 @@ what it is, what state it is in and how to use it, and stop.
   to rank.
 - Say what something does not do as plainly as what it does.
 
-*Check:* review. The organization's `check-docs`
-reports, never fails, the marketing words and exclamation marks it finds in
-`README.md` and `docs/` (`docs:tone`).
+Why: a reader looking for facts has to dig them out of a pitch, and stops
+trusting the document.
+
+Good:
+
+```markdown
+A key-value store for one process. It keeps data in one file and does not
+support concurrent writers.
+```
+
+Bad:
+
+```markdown
+A blazing-fast, seamless storage engine you'll love! Get started today!
+```
+
+*Status:* decided
+*Check:* review. A docs check reports, never fails, the marketing words and exclamation marks it finds in `README.md` and `docs/` (`docs:tone`).
 
 ## Layers
-
-**Decided** by the owner on 2026-12-09 (change P-53),
-replacing the layout decided on 2026-12-06. Every
-product's authoritative documents live in the organization's private
-product repository ([Public and private
-repositories](#public-and-private-repositories)), under the owning product.
-A repository is an implementation unit, not a product boundary: it can split
-or merge as a project grows, and one product can be built from several
-repositories. Documents kept in the product repository do not move when a
-repository's boundary does, and one change updates them in one place.
-
-A **utility** is a component with no product vision of its own: no one
-would want it except to build or use one of the products, as with a shared
-command-line library or an installer. It owns itself, and wherever these
-standards say *product*, a utility is one too: it has a folder in the product
-repository at `utilities/<utility>/` with the same documents, including a PRD, and
-where a path reads `<product>/` a utility's reads `utilities/<utility>/`. Its consumers' needs set
-its requirements, and its PRD names those consumers and states the
-requirements and non-goals a rewrite from the spec alone would lose. It has
-no positioning or roadmap of its own; its order follows its consumers'. The
-product repository's product map marks each owner's kind.
 
 Each document type answers one question, so the same content is not written
 in two of them:
 
-| Document | Captures | Changes when | Where |
-|---|---|---|---|
-| PRD | Why the product exists, for whom, and which features it offers. No technical implementation | The product's goals or features change | The product repository, `<product>/prd.md` |
-| Spec | How the product behaves and is built now: the living, authoritative description ([The spec](#the-spec)) | A proposal merges | The product repository, `<product>/specs/` |
-| Architecture document | The structure of the system in depth: its components, their boundaries and how they interact, as built | An architectural proposal merges | The product repository, `<product>/architecture/` |
-| Verification strategy | How this product is tested and verified: which surfaces get which checks, and its acceptance checks. One per product, with a section for any component that needs its own approach | A proposal changes how the product is verified | The product repository, `<product>/verification/` |
-| ADR | One decision: the choice, the alternatives rejected and the reason | Never; a later ADR supersedes it | The product repository, `<product>/adrs/`, in the folder of the product it decides for |
-| Proposal spec | One intended change: what will be different. It lists the products it affects, and covers architectural changes too (the organization's tooling guide holds the change process) | While it is in flight; once merged it is a closed record | The product repository, `proposals/` |
-| Developer documentation | How to use what was built | It is regenerated | The component repository ([Developer documentation](#developer-documentation)) |
+| Document | Captures | Changes when |
+|---|---|---|
+| PRD | Why the product exists, for whom, and which features it offers. No technical implementation | The product's goals or features change |
+| Spec | What the product does and how it behaves now: the living, authoritative description ([The spec](#the-spec)) | A proposal merges |
+| Architecture document | How the system is built: its components, their boundaries and how they interact, as built | An architectural proposal merges |
+| Verification strategy | How this product is tested and verified: which surfaces get which checks, and its acceptance checks. One per product, with a section for any component that needs its own approach | A proposal changes how the product is verified |
+| ADR | One decision: the choice, the alternatives rejected and the reason | Never; a later ADR supersedes it |
+| Proposal | One intended change: what will be different. It lists the products it affects, and covers architectural changes too | While it is in flight; once merged it is a closed record |
+| Developer documentation | How to use what was built | It is regenerated |
 
-The owner chose the folder names `specs/`, `architecture/`, `verification/`
-and `adrs/` on 2026-12-09, with `<product>/prd.md` staying a file, and every
-product in the product repository gets them.
+```mermaid
+flowchart TD
+    proposal["Proposal<br/>one intended change"] -->|merges into| spec
+    prd["PRD<br/>why, for whom, which features"] --> spec["Spec<br/>what it does now"]
+    spec --> arch["Architecture<br/>how it is built"]
+    spec --> verif["Verification strategy<br/>how it is checked"]
+    adr["ADRs<br/>why a choice was made"] -.-> spec
+    adr -.-> arch
+    spec -->|generated from, with the code| dev["Developer documentation"]
+```
 
-Three rules keep the types apart:
+### docs:layers — Each product has a PRD, a spec, an architecture document, ADRs and a verification strategy, each holding only its own layer
 
-- **The spec states what is true now.** It carries no history and no
-  rationale, and links to ADRs for the why.
-- **The ADR holds the decision and its reasoning.** It does not restate the
-  design; it links to the spec and to the proposal that prompted it.
-- **The proposal describes the change, not the end state.** Once merged it
-  is a closed record and is not maintained.
+Each product has a PRD for why, a spec for what, an architecture document
+for how, ADRs for why a choice was made, and a verification strategy for how
+it is checked. Each holds only the question the table above gives it, and
+links to the others for the rest.
+
+Why: one question per document keeps each fact in one place; a document
+that answers every question is out of date in some part of it.
+
+Good:
+
+```text
+scheduler/prd.md
+scheduler/specs/spec.md
+scheduler/architecture/overview.md
+scheduler/verification/strategy.md
+scheduler/adrs/0004-lease-renewal.md
+```
+
+Bad:
+
+```text
+scheduler/design.md   # goals, behaviour, structure and decisions in one file
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:spec-is-now — The spec states what is true now
+
+The spec carries no history and no rationale. It links to ADRs for the why.
+
+Why: a spec mixed with history cannot be read as the current truth.
+
+Good:
+
+```markdown
+A lease lasts 30 seconds ([ADR 0004](../adrs/0004-lease-renewal.md)).
+```
+
+Bad:
+
+```markdown
+Leases used to last 10 seconds, but we raised them to 30 after load tests
+showed too many expirations.
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:adr-holds-decision — An ADR holds the decision and its reasoning, not the design
+
+An ADR does not restate the design. It links to the spec and to the proposal
+that prompted it.
+
+Why: a design written in an ADR becomes a second, frozen copy of the spec.
+
+Good:
+
+```markdown
+## Decision
+Leases last 30 seconds. See the [spec](../specs/spec.md#leases) and
+[proposal 0017](../../proposals/0017-longer-leases.md).
+```
+
+Bad:
+
+```markdown
+## Decision
+The scheduler has three queues, a lease table with columns id, owner,
+expires_at, and the renewal loop works as follows: …
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:proposal-is-change — A proposal describes the change, not the end state
+
+A proposal spec describes one intended change. Once merged it is a closed
+record and is not maintained.
+
+Why: the spec holds the end state; a maintained proposal would be a second
+spec.
+
+Good:
+
+```markdown
+## What changes
+Leases grow from 10 to 30 seconds; the renewal interval stays 5 seconds.
+```
+
+Bad:
+
+```markdown
+<!-- a merged proposal edited a month later to match the current design -->
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:adr-when-lasting — Write an ADR only for a lasting decision
 
 Not every proposal produces an ADR. An ADR is written only when a change
 makes a lasting decision; a small fix usually makes none.
 
-Methodology splits by scope. What would hold for any product is a standard
-here, such as [verification](verification.md). What names one product's
-components is that product's verification strategy, in the product
-repository. How the work itself moves (the change pipeline, the inbox, the
-work ledger) is the organization's methodology, kept with its tooling,
-linking the standards it follows.
+Why: ADRs for every fix bury the decisions that matter.
 
-```mermaid
-flowchart TD
-    proposal["Proposal spec, proposals/<br/>one intended change"] -->|merges into| spec
-    prd["PRD, &lt;product&gt;/prd.md<br/>why, for whom, which features"] --> spec["Spec<br/>how it behaves and is built now"]
-    spec --> arch["Architecture<br/>structure in depth"]
-    spec --> verif["Verification strategy<br/>how it is checked"]
-    adr["ADRs<br/>why a choice was made"] -.-> spec
-    adr -.-> arch
-    spec -->|generated from, with the code| dev["Developer documentation<br/>in the component repository"]
-```
+Good: a proposal to change the storage format from JSON to SQLite comes with
+an ADR.
 
-*Check:* review, until the organization's `check-docs` reads the product
-repository. Today it checks the earlier layout (`docs:spec`,
-`docs:architecture`, `docs:adr`, `docs:adr-index`) in each component
-repository whose product has not moved, and reads the product repository for
-one that has; [adoption.md](adoption.md#specs-in-the-product-repository) says what holds until each
-product has moved.
+Bad: a proposal that fixes an off-by-one in pagination comes with an ADR.
 
-### Moving to the product repository
+*Status:* decided
+*Check:* review.
 
-- Work already in flight when a product moves finishes under the earlier
-  layout. Its documents move with the rest afterward.
-- Until a product's documents have moved, its component repositories'
-  `docs/spec.md`, architecture document and `docs/adr/` stay authoritative
-  under the rules of 2026-12-06 and 2026-12-07.
-- Moved files are copied fresh: the first commit in the product repository names the
-  source repository and commit, where the earlier history stays.
-- ADRs keep their numbers and gain a prefix naming their source repository,
-  so existing references stay valid. The form of the prefix is
-  **proposed**: `<repository>-NNNN-<title>.md`.
+### docs:methodology-by-scope — Methodology goes where its scope is
 
+What would hold for any product is a standard here, such as
+[verification](verification.md). What names one product's components is that
+product's verification strategy.
+
+Why: a method kept at the wrong scope is either too specific to reuse or too
+general to apply.
+
+Good: "Every bug fix starts with a red test" is in the standards; "the
+scheduler's lease logic gets a property test" is in the scheduler's
+verification strategy.
+
+Bad: the standards name the scheduler's lease table as a surface to test.
+
+*Status:* decided
 *Check:* review.
 
 ## Required documents
 
-A component repository, one that holds a product's code, keeps:
+A component repository is one that holds a product's code.
 
-| Document | Where |
-|---|---|
-| `README.md` | Repository root ([The README](#the-readme)) |
-| `AGENTS.md`, with `CLAUDE.md` linking to it, built from the [component template](../templates/AGENTS.md) | Repository root ([agent guides](agent-guides.md)). It names the owning product; the organization's tooling guide routes to that product's spec folder ([Public and private repositories](#public-and-private-repositories)) |
-| Developer documentation, generated from the product's specs and the code | Served as the repository's GitHub Pages site once the repository is public ([Developer documentation](#developer-documentation), [Publishing](#publishing)) |
-| Tests and evals | Beside the code they exercise. A page on how the repository is tested is generated from the product's verification strategy |
+### docs:readme — A component repository has a README
 
-It keeps no spec, architecture document or ADR of its own. Each product
-folder in the product repository holds the rest:
+A component repository has `README.md` at its root
+([The README](#the-readme)).
 
-| Document | Where |
-|---|---|
-| The PRD | `<product>/prd.md` |
-| The spec, its anchor and the documents it links | `<product>/specs/` ([The spec](#the-spec)) |
-| The architecture document | `<product>/architecture/` |
-| The verification strategy | `<product>/verification/` |
-| ADRs and their index | `<product>/adrs/NNNN-<title>.md`, indexed in `<product>/adrs/README.md` |
+Why: the README is the front page every reader opens first.
 
-The repositories of the organization's tooling, its infrastructure and its
-site, and project-standards, are not product components. Their changes still start with a proposal, but
-change no spec: their standards and methodology documents describe them.
+Good:
+
+```text
+scheduler-core/README.md
+```
+
+Bad:
+
+```text
+scheduler-core/docs/overview.md   # no README.md at the root
+```
+
+*Status:* decided
+*Check:* a docs check (`docs:readme`).
+
+### docs:agents — A component repository has an agent guide that names its product
+
+A component repository has `AGENTS.md` at its root, built from the
+[component template](../templates/AGENTS.md), and `CLAUDE.md` linking to it
+([agent guides](agent-guides.md)). It names the owning product.
+
+Why: agents and people need the repository's rules and routing in one known
+place.
+
+Good:
+
+```markdown
+# scheduler-core
+
+Part of the scheduler product. …
+```
+
+Bad:
+
+```text
+CLAUDE.md with its own rules; no AGENTS.md
+```
+
+*Status:* decided
+*Check:* a docs check (`docs:agents`).
+
+### docs:tests-beside-code — Tests and evals live beside the code they exercise
+
+Tests and evals live beside the code they exercise. A page on how the
+repository is tested is generated from the product's verification strategy.
+
+Why: tests kept apart from their code fall out of step with it.
+
+Good:
+
+```text
+src/lease.py
+tests/test_lease.py
+```
+
+Bad:
+
+```text
+src/lease.py          # its tests live in another repository
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:non-product-repos — A repository that is not a product component changes no spec
+
+A repository that holds no product's code, such as infrastructure, a
+website or a set of standards, is not a product component. Its changes
+still start with a proposal, but change no spec: its own documents describe
+it.
+
+Why: there is no product spec for them to change, but changes still need a
+recorded intent.
+
+Good: a change to the website's build starts with a proposal that lists no
+affected product.
+
+Bad: a change to the website's build adds a product spec for the website.
+
+*Status:* decided
+*Check:* review.
+
+### docs:one-manifest — One manifest says which repositories hold code, are public and are consumed
 
 Which repositories hold code, which are public and which are consumed is
-kept in one manifest of the organization's tooling.
+kept in one manifest.
 
-### The spec
+Why: one list, read by every check, cannot disagree with itself.
 
-**Decided** by the owner on 2026-12-07; its place moved to the product
-repository on 2026-12-09.
+Good:
 
-- Each product's specs have one anchor document, `<product>/specs/spec.md`:
+```text
+scheduler-core  code  private  consumed
+website         code  public
+```
+
+Bad: one check reads public repositories from a script, another from a
+README table.
+
+*Status:* decided
+*Check:* review.
+
+## The spec
+
+### docs:spec — Each product's spec has one anchor document
+
+- Each product's specs have one anchor document, `specs/spec.md`:
   the main spec, which states what the product does in its own words.
 - The anchor references the specialized spec documents that hold the detail
-  of one area, such as the engine's protocol or data model. A specialized
-  document keeps its name and stays in use; the anchor links it and does not
-  copy it.
+  of one area, such as a protocol or a data model. A specialized document
+  keeps its name and stays in use; the anchor links it and does not copy it.
 - A product built from several repositories has one anchor, with a section,
   or a linked document, for each component that needs one.
 - A document that is the spec under another name, and not a specialized
@@ -212,42 +529,224 @@ repository on 2026-12-09.
   features it offers belong to the PRD; the structure in depth belongs to
   the architecture document.
 
-*Check:* review. The organization's `docs:spec` checks the earlier
-`docs/spec.md` until it is changed to read the product repository.
+Why: a reader starts from one known document and reaches every detail from
+it.
 
-*Check:* the organization's `check-docs`
-(`docs:readme`, `docs:agents`). The organization's `check-guides`
-checks the agent guide itself.
+Good:
+
+```text
+scheduler/specs/spec.md        # links protocol.md and data-model.md
+scheduler/specs/protocol.md
+scheduler/specs/data-model.md
+```
+
+Bad:
+
+```text
+scheduler/specs/spec.md
+scheduler/specs/design.md      # a second spec under another name
+```
+
+*Status:* decided
+*Check:* a docs check (`docs:spec`).
+
+### docs:architecture — Each product has an architecture document
+
+Each product has an architecture document in `architecture/`.
+
+Why: the structure in depth needs a home apart from the spec's behaviour.
+
+Good:
+
+```text
+scheduler/architecture/overview.md
+```
+
+Bad: the component diagram and boundaries are spread across the README and
+the spec.
+
+*Status:* decided
+*Check:* a docs check (`docs:architecture`).
+
+### docs:adr — Each decision is an ADR in the product's `adrs/`
+
+ADRs are `adrs/NNNN-<title>.md`, one decision each. An ADR is never
+changed; a later ADR supersedes it.
+
+Why: a decision with its alternatives and reason stays findable after the
+people who made it move on.
+
+Good:
+
+```text
+scheduler/adrs/0004-lease-renewal.md
+scheduler/adrs/0009-supersede-0004-push-leases.md
+```
+
+Bad:
+
+```text
+scheduler/adrs/0004-lease-renewal.md   # rewritten in place to the new choice
+```
+
+*Status:* decided
+*Check:* a docs check (`docs:adr`).
+
+### docs:adr-index — ADRs are indexed
+
+ADRs are indexed in `adrs/README.md`.
+
+Why: the index shows every decision and its state at a glance.
+
+Good:
+
+```markdown
+| ADR | Title | Status |
+|---|---|---|
+| [0004](0004-lease-renewal.md) | Lease renewal | Superseded by 0009 |
+```
+
+Bad:
+
+```text
+adrs/ has twelve ADRs and no README.md
+```
+
+*Status:* decided
+*Check:* a docs check (`docs:adr-index`).
 
 ## Developer documentation
 
-**Decided** by the owner on 2026-12-09: a component repository's developer
-documentation is generated from its product's specs in the product
-repository and from the code, not maintained by hand, and served as the repository's GitHub Pages
-site. GitHub Pages is generated only for a public repository, so a private
-one publishes nothing until it is public ([Publishing](#publishing)). The specs stay the single source of truth, so nothing is written
-twice. How it is generated and published, and what it may publish from the
-product repository, is a separate proposal, still open
-([generator and hosting](#generator-and-hosting)). Until that is decided, a
-repository that others consume exposes the documents below as they are
-written today:
+A repository that others consume exposes the documents below. How the
+developer documentation is generated and published is still open
+([Generator and hosting](#generator-and-hosting)).
 
-| Document | Written how | Where |
-|---|---|---|
-| A quickstart | By hand | `docs/quickstart.md` (**proposed** location) |
-| Guides | By hand | `docs/guides/` (**proposed** location) |
-| An API reference | Generated from comments in the source, in the form the language guide requires | Where the generator writes it; the generator is not chosen yet ([generator and hosting](#generator-and-hosting)) |
-| Examples | Real code ([Examples](#examples)) | `examples/` (**proposed** location) |
+### docs:generated-dev-docs — Developer documentation is generated and served on GitHub Pages
+
+A component repository's developer documentation is generated from its
+product's specs and from the code, not
+maintained by hand, and served as the repository's GitHub Pages site. GitHub
+Pages is generated only for a public repository, so a private one publishes
+nothing until it is public ([Publishing](#publishing)).
+
+Why: the specs stay the single source of truth, so nothing is written twice.
+
+Good: the site's "Leases" page is generated from `specs/spec.md#leases` and
+the doc comments of `lease.py`.
+
+Bad: `docs/leases.md` restates the spec by hand and drifts from it.
+
+*Status:* decided
+*Check:* review.
+
+### docs:public-is-consumed — Treat every public repository as consumed
 
 Treat every public repository, and every one about to become public, as
 consumed.
 
-*Check:* the organization's `check-docs`
-(`docs:quickstart`, `docs:guides`, `docs:examples`). Until a generator is
-chosen, a missing API reference is reported, never failed
-(`docs:api-reference`).
+Why: anyone can depend on a public repository, so it needs the documents a
+consumer needs.
+
+Good: a repository about to become public gets a quickstart before it does.
+
+Bad: a public repository with no quickstart because "nobody uses it yet".
+
+*Status:* decided
+*Check:* review.
+
+### docs:quickstart — A consumed repository has a quickstart
+
+A consumed repository has a quickstart, written by hand.
+
+Why: a new user needs one short path to a first result.
+
+Good:
+
+```text
+docs/quickstart.md   # install, one command, its output
+```
+
+Bad: the only way to start is to read the full reference.
+
+*Status:* decided
+*Check:* a docs check (`docs:quickstart`).
+
+### docs:guides — A consumed repository has guides
+
+A consumed repository has guides, written by hand, one task each.
+
+Why: a reference says what exists; a guide says how to do a task with it.
+
+Good:
+
+```text
+docs/guides/retry-failed-jobs.md
+docs/guides/custom-storage.md
+```
+
+Bad: task instructions scattered through the API reference.
+
+*Status:* decided
+*Check:* a docs check (`docs:guides`).
+
+### docs:api-reference — A consumed repository has an API reference generated from source comments
+
+A consumed repository has an API reference generated from comments in the
+source, in the form the language guide requires. It goes where the
+generator writes it; the generator is not chosen yet
+([Generator and hosting](#generator-and-hosting)).
+
+Why: a reference generated from the code it describes cannot drift from it.
+
+Good:
+
+```cpp
+/// Renews the lease for `job`. Returns false if it has already expired.
+bool renew(JobId job);
+```
+
+Bad:
+
+```markdown
+<!-- docs/api.md, written by hand -->
+renew(job) – renews a job
+```
+
+*Status:* decided
+*Check:* a docs check reports a missing API reference, never fails, until a generator is chosen (`docs:api-reference`).
+
+### docs:dev-docs-locations — Hand-written developer documents have fixed locations
+
+| Document | Where |
+|---|---|
+| A quickstart | `docs/quickstart.md` |
+| Guides | `docs/guides/` |
+| Examples | `examples/` |
+
+Why: fixed places let a reader and a check find them in every repository.
+
+Good:
+
+```text
+docs/quickstart.md
+docs/guides/
+examples/
+```
+
+Bad:
+
+```text
+GETTING_STARTED.md
+doc/howto/
+samples/
+```
+
+*Status:* proposed
+*Check:* review.
 
 ## Examples
+
+### docs:examples — Examples are real code that builds and runs
 
 - Examples are real code in an examples directory, not snippets kept only
   in prose.
@@ -256,69 +755,150 @@ chosen, a missing API reference is reported, never failed
 - The documentation takes its snippets from them, so a snippet that stops
   working fails the build.
 
-*Check:* the organization's `check-docs`
-checks that the directory exists (`docs:examples`). That the verify command
-builds and runs them, and that snippets come from them, is checked by review.
+Why: a snippet kept only in prose stops working without anyone noticing.
+
+Good:
+
+```text
+examples/retry/main.py           # run by `make verify`
+docs/guides/retry.md             # includes examples/retry/main.py
+```
+
+Bad:
+
+```markdown
+<!-- docs/guides/retry.md -->
+    client.retry(job, times=3)   # an API that was renamed last year
+```
+
+*Status:* decided
+*Check:* a docs check checks that the directory exists (`docs:examples`). That the verify command builds and runs them, and that snippets come from them, is review.
 
 ## Publishing
 
-- Developer documentation is published to a hosted site.
-- Only a public repository publishes.
+### docs:publishing — Only a public repository publishes developer documentation
 
-*Check:* review. Nothing publishes developer documentation yet
-([generator and hosting](#generator-and-hosting)).
+Developer documentation is published to a hosted site. Only a public
+repository publishes.
+
+Why: a private repository's documentation must not appear on a public site.
+
+Good: a public library's reference is served from its GitHub Pages site.
+
+Bad: a private service's API reference is uploaded to a public site.
+
+*Status:* decided
+*Check:* review. Nothing publishes developer documentation yet ([Generator and hosting](#generator-and-hosting)).
 
 ## Public and private repositories
 
-Some of the organization's repositories are public and some are private.
-These standards describe the private ones they depend on by role, never by
-name:
+Some repositories are public and some are private. What a public
+repository carries, and what it may name or link, follows from that.
 
-- **The product repository**: the organization's private product
-  repository. It holds each product's PRD, specs, architecture documents,
-  verification strategy, ADRs and inbox, and the proposals
-  ([Layers](#layers)). A path such as `<product>/specs/`, `<product>/inbox/`
-  or `proposals/NNNN-<slug>.md` in these standards is a path in it.
-- **The organization's tooling**: the private repository that holds the
-  checks against these standards (the organization's checks,
-  [standards](standards.md#the-organizations-checks)), the scripts for work
-  across repositories, and the guide for that work, the *tooling guide*.
-- **The end-to-end scenario repository**: the private repository that holds
-  scenarios and evals across products
-  ([verification](verification.md#levels-of-testing)).
+### docs:public-content — A public repository carries nothing about the business
 
-The rules:
+A public repository carries nothing about strategy, revenue, funding,
+competitors or anyone's employer.
 
-- A public repository carries nothing about strategy, revenue, funding,
-  competitors or the owner's employer.
-- **A public repository never links to or names a private repository**, in
-  any file: routing tables, examples, sources and history included.
-  **Decided** by the owner on 2026-12-10.
-- Routing into private documents, such as an owning product's specs,
-  architecture or inbox, is kept in the organization's tooling guide, not in
-  the repositories it routes from.
+Why: a public repository is read by anyone, for as long as it exists.
 
-*Check:* a check of the organization's tooling fails on a link to a private
-repository in a public repository. That a public repository names no private
-one, and carries none of the content above, is review.
+Good:
+
+```markdown
+## Status
+Parsing and validation work. Streaming input is not supported.
+```
+
+Bad:
+
+```markdown
+## Status
+Parsing works. Next quarter we target the enterprise segment ahead of
+our main competitor.
+```
+
+*Status:* decided
+*Check:* review.
+
+### docs:private-links — A public repository never links to or names a private one
+
+A public repository never links to or names a private repository, in any
+file: routing tables, examples, sources and history included.
+
+Why: a private repository's name and links leak what the organization keeps
+private, and the links are dead for every outside reader.
+
+Good:
+
+```markdown
+| Product specs | Kept by the organization; not public |
+```
+
+Bad:
+
+```markdown
+| Product specs | [docs-repo](https://github.com/example-org/docs-repo/tree/main/tool) |
+```
+
+*Status:* decided
+*Check:* a docs check fails on a link to a private repository in a public repository (`docs:private-links`). That a public repository names no private one is review.
+
+### docs:private-routing — Routing into private documents lives in a private guide
+
+Routing into private documents, such as an owning product's specs or
+architecture, is kept in a guide in a private repository, not in the public
+repositories it routes from.
+
+Why: the routing has to name private repositories, so it can live only in a
+private one.
+
+Good: a public repository's `AGENTS.md` says "the product's specs are not
+in this repository"; a private guide maps the product to its spec folder.
+
+Bad: a public repository's `AGENTS.md` lists the path of its product's spec
+in a private repository.
+
+*Status:* decided
+*Check:* review.
 
 ## Diagrams
 
-- Use Mermaid diagrams to explain structure and flow wherever they help.
+### docs:mermaid — Explain structure and flow with Mermaid diagrams kept in step with the code
+
+- Use Mermaid diagrams to explain structure and flow wherever they help: a
+  workflow, a state machine, an ownership boundary.
 - Keep diagrams in step with the code they describe.
 
-*Check:* the organization's `check-docs`
-parses every Mermaid block where a Mermaid parser is installed, and says so
-where none is (`docs:mermaid`). Where a diagram would help is review.
+Why: a diagram shows structure faster than prose, and Mermaid is text that
+is reviewed and diffed with the code.
+
+Good:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Queued
+    Queued --> Leased
+    Leased --> Done
+    Leased --> Queued: lease expired
+```
+
+Bad:
+
+```text
+docs/states.png   # a screenshot; the "Retrying" state was removed last year
+```
+
+*Status:* decided
+*Check:* a docs check parses every Mermaid block where a Mermaid parser is installed, and says so where none is (`docs:mermaid`). Where a diagram would help is review.
 
 ## Repository files
 
-**Decided** by the owner on 2026-12-09. Every repository uses the same files
-in the same places, so a reader who knows one knows them all.
+Every repository uses the same files in the same places, so a reader who
+knows one knows them all.
 
-### The root
+## The root
 
-The root holds these documents and no others:
+The root holds these documents:
 
 | File | Holds | Required in |
 |---|---|---|
@@ -326,49 +906,165 @@ The root holds these documents and no others:
 | `AGENTS.md`, with `CLAUDE.md` linking to it | Rules and routing for agents and people working in it ([agent guides](agent-guides.md)) | Every repository |
 | `LICENSE` | The licence; GitHub detects it only at the root | Every public repository |
 | `CHANGELOG.md` | What changed in each release, newest first, with an `## Unreleased` section | Every repository that tags releases |
-| `CONTRIBUTING.md` | How someone outside contributes ([CONTRIBUTING](#contributing)) | Every public repository that holds code |
+| `CONTRIBUTING.md` | How someone outside contributes ([docs:contributing](#contributing)) | Every public repository that holds code |
 
+### docs:root-files — The root holds only the listed documents
+
+The root holds the documents in the table above and no others.
 `CODE_OF_CONDUCT.md` and `SECURITY.md` are kept once for the organization
 ([Community files](#community-files)). Every other document goes in `docs/`.
 
-*Check:* the organization's `check-docs`
-fails on a missing required file (`docs:license`, `docs:changelog`,
-`docs:contributing`) and on any other Markdown file at the root
-(`docs:root-files`).
+Why: a root full of documents hides the few every reader needs.
 
-### The README
+Good:
+
+```text
+README.md  AGENTS.md  CLAUDE.md  LICENSE  CHANGELOG.md  CONTRIBUTING.md
+docs/design-notes.md
+```
+
+Bad:
+
+```text
+README.md  AGENTS.md  CLAUDE.md  DESIGN_NOTES.md  TODO.md
+```
+
+*Status:* decided
+*Check:* a docs check fails on any other Markdown file at the root (`docs:root-files`).
+
+### docs:license — Every public repository has a LICENSE at its root
+
+Every public repository has a `LICENSE` file at its root.
+
+Why: GitHub detects the licence only at the root, and without one nobody may
+use the code.
+
+Good:
+
+```text
+LICENSE
+```
+
+Bad:
+
+```text
+docs/LICENSE.txt
+```
+
+*Status:* decided
+*Check:* a docs check fails on a missing `LICENSE` (`docs:license`).
+
+### docs:changelog — A repository that tags releases keeps a CHANGELOG
+
+Every repository that tags releases has `CHANGELOG.md` at its root. It records what changed in each release, newest first, with an
+`## Unreleased` section.
+
+Why: a user upgrading needs to know what changed without reading the
+history.
+
+Good:
+
+```markdown
+## Unreleased
+- Add `--dry-run` to `sync`.
+
+## 1.2.0
+- Retry failed jobs.
+```
+
+Bad:
+
+```markdown
+## 1.0.0
+- First release.
+## 1.2.0
+- Retry failed jobs.
+```
+
+*Status:* decided
+*Check:* a docs check fails on a missing `CHANGELOG.md` (`docs:changelog`).
+
+## The README
+
+### docs:readme-sections — The README has its required sections, in order
 
 The README is the front page, not the manual. It says what the repository
 is, what state it is in, how to start, and where everything else is. It has
 these parts, in this order:
 
 1. `# <name>`, then one paragraph: what it is and what it is for, in plain
-   terms ([Tone](#tone)).
+   terms ([docs:tone](#tone)).
 2. `## Status`: what works today, what does not, and the date. Not in a
    repository without code.
 3. `## Getting started`: how to install or build it and one first use,
    taken from `examples/` where there is one. Not in a repository without
    code.
 4. `## Documentation`: a table linking the documents in `docs/` a reader
-   needs, a link to the owning product's specs first. This table is the index of `docs/`; there is no
-   `docs/README.md`.
+   needs, a link to the owning product's specs first. This table is the
+   index of `docs/`; there is no `docs/README.md`.
 5. `## License`: one line naming the licence and linking `LICENSE`. Only
    where there is a `LICENSE`.
 
 Other sections may come between 3 and 4 when a reader needs them before the
-documentation (requirements, a short layout table). The README stays under
-300 lines. Feature tours, full command or API references, architecture,
-roadmaps and history go in `docs/` and are linked.
+documentation (requirements, a short layout table). A template is in
+[templates/repository-README.md](../templates/repository-README.md).
 
-A template is in [templates/repository-README.md](../templates/repository-README.md).
+Why: a reader who knows one README finds the same thing in the same place in
+every other.
 
-*Check:* the organization's `check-docs`
-fails when a required section is missing or out of order
-(`docs:readme-sections`) and when the README is over 300 lines
-(`docs:readme-length`). Whether each part holds only its own content is
-review.
+Good:
 
-### CONTRIBUTING
+```markdown
+# jobq
+A job queue for one host, backed by SQLite.
+## Status
+## Getting started
+## Documentation
+## License
+```
+
+Bad:
+
+```markdown
+# jobq
+## Documentation
+## Features
+## Getting started
+```
+
+*Status:* decided
+*Check:* a docs check fails when a required section is missing or out of order (`docs:readme-sections`). Whether each part holds only its own content is review.
+
+### docs:readme-length — The README stays under 300 lines
+
+The README stays under 300 lines. Feature tours, full command or API
+references, architecture, roadmaps and history go in `docs/` and are linked.
+
+Why: a front page that is also the manual is too long to be either.
+
+Good:
+
+```markdown
+## Documentation
+| Topic | Document |
+|---|---|
+| Commands | [docs/cli.md](docs/cli.md) |
+```
+
+Bad:
+
+```markdown
+## Commands
+### sync
+… 400 lines of command reference …
+```
+
+*Status:* decided
+*Check:* a docs check fails when the README is over 300 lines (`docs:readme-length`).
+
+## CONTRIBUTING
+
+### docs:contributing — A public repository that holds code has a short CONTRIBUTING
 
 `CONTRIBUTING.md` is short and specific to the repository:
 
@@ -383,69 +1079,137 @@ review.
 
 A template is in [templates/CONTRIBUTING.md](../templates/CONTRIBUTING.md).
 
-*Check:* review.
+Why: an outside contributor needs the few rules that differ here, not a
+copy of the agent guide.
 
-### Community files
+Good:
+
+```markdown
+## Build and test
+Run the commands under "Verify before reporting done" in
+[AGENTS.md](AGENTS.md).
+```
+
+Bad:
+
+```markdown
+## Build and test
+cmake --preset debug && ctest   <!-- a second copy that drifts -->
+```
+
+*Status:* decided
+*Check:* a docs check fails on a missing `CONTRIBUTING.md` (`docs:contributing`). Its content is review.
+
+## Community files
+
+### docs:community — The code of conduct and security policy live once, in `.github`
 
 `CODE_OF_CONDUCT.md` and `SECURITY.md` live once, in the organization's
-public [`.github`](https://github.com/locusipse/.github) repository. GitHub
-shows them in every repository that has no file of its own, so they are the
-same everywhere by construction.
-
-A repository keeps its own `SECURITY.md` only to add what is specific to it,
+public `.github` repository. GitHub shows them in every repository that has
+no file of its own, so they are the same everywhere by construction. A
+repository keeps its own `SECURITY.md` only to add what is specific to it,
 such as the scope of its attack surface, and its own `CODE_OF_CONDUCT.md`
 never.
 
-*Check:* the organization's `check-docs`
-fails when `.github` lacks either file (`docs:community`) and reports a
-repository's own copy (`docs:community`); whether a copy adds anything is
-review.
+Why: one copy cannot differ between repositories.
 
-### docs/
+Good:
+
+```text
+.github/CODE_OF_CONDUCT.md
+.github/SECURITY.md
+service/SECURITY.md    # adds: the admin API is out of scope
+```
+
+Bad:
+
+```text
+service/CODE_OF_CONDUCT.md   # a copy, edited
+```
+
+*Status:* decided
+*Check:* a docs check fails when `.github` lacks either file and reports a repository's own copy (`docs:community`). Whether a copy adds anything is review.
+
+## docs/
 
 Everything a reader needs beyond the README is in `docs/`:
 
 | Kind | Location |
 |---|---|
-| What the product does, how it is built, why a choice was made | Not here: in the owning product's folder in the product repository ([Layers](#layers)). Until the product has moved, `docs/spec.md`, `docs/architecture.md` and `docs/adr/` stay here ([Moving to the product repository](#moving-to-the-product-repository)) |
+| What the product does, how it is built, why a choice was made | The product's spec, architecture document and ADRs ([Layers](#layers)), kept in one place for the product |
 | Developer documentation, in a consumed repository | `docs/quickstart.md`, `docs/guides/`, the generated API reference ([Developer documentation](#developer-documentation)) |
-| One topic in depth for a developer: CLI usage, dependencies, toolchain, release | `docs/<topic>.md`. A topic that states behaviour, such as a data model or a protocol, is part of the spec and moves to the product repository |
+| One topic in depth for a developer: CLI usage, dependencies, toolchain, release | `docs/<topic>.md`. A topic that states behaviour, such as a data model or a protocol, is part of the spec |
 | API contracts | In the code, in the form the language guide requires (Doxygen `///` for C++) |
 
-*Check:* the layer and developer documentation checks above;
-`docs:routing` for registration.
+### docs:docs-dir — Everything beyond the README goes in `docs/`, by the table above
 
-### Dated working material
+Every document a reader needs beyond the README is in `docs/`, at the
+location the table above gives for its kind.
+
+Why: one place for every document, sorted by kind, is where a reader looks.
+
+Good:
+
+```text
+docs/cli.md
+docs/release.md
+```
+
+Bad:
+
+```text
+notes/cli.md
+RELEASE_PROCESS.md
+docs/protocol.md     # states behaviour: belongs in the spec
+```
+
+*Status:* decided
+*Check:* the layer and developer documentation checks above; `docs:routing` for registration.
+
+## Dated working material
+
+### docs:dated — Dated working material stays out of component repositories
 
 Assessments, reviews of a pull request, handoffs, session notes, plans and
 eval results describe a moment, not the component. They do not go in a
 component repository:
 
-- Eval and test-run results, and assessments of a run, go in the
-  end-to-end scenario repository
-  ([Public and private repositories](#public-and-private-repositories)).
+- Eval and test-run results, and assessments of a run, go where the runs
+  are kept, outside the component repository.
 - A dated document that ADRs or a spec still cite as evidence (an
-  assessment, an old build brief) goes in the end-to-end scenario
-  repository's `records/<repository>/`, keeping its name and anchors, and
-  the citations link there.
-- Handoffs, plans and open items go in the owning product's inbox in the
-  product repository (the inbox pattern, in the organization's tooling guide), or in the work ledger.
+  assessment, an old build brief) moves to the same place as the run
+  records, keeping its name and anchors, and the citations link there.
+- Handoffs, plans and open items go in the tracker or ledger the team keeps
+  for work in flight.
 - What stays true after the moment passes becomes an ADR, a spec section or
   a guide.
 
-*Check:* the organization's `check-docs`
-fails on a tracked directory or file under `docs/` named for dated material
-(`assessments`, `reviews`, `handoff`, `notes`, `plans`, `sessions`)
-(`docs:dated`).
+Why: dated material reads as current long after it stops being true.
+
+Good:
+
+```text
+docs/cli.md
+```
+
+Bad:
+
+```text
+docs/reviews/pr-118.md
+docs/plans/2026-q4.md
+```
+
+*Status:* decided
+*Check:* a docs check fails on a tracked directory or file under `docs/` named for dated material (`assessments`, `reviews`, `handoff`, `notes`, `plans`, `sessions`) (`docs:dated`).
 
 ## Proposed
 
 Nothing in this section is decided. A check reports these rules and never
 fails on them.
 
-### Order of authority
+### docs:order-of-authority — When documents disagree, the higher one is right
 
-**Proposed.** When documents disagree, the one higher in this list is right,
+When one product's documents disagree, the one higher in this list is right,
 and the lower one is fixed:
 
 1. An accepted ADR.
@@ -453,41 +1217,81 @@ and the lower one is fixed:
 3. The architecture document.
 4. The README and the developer documentation.
 
-This order ranks one product's documents. Each type answers its own
-questions ([Layers](#layers)): the PRD is right about why, for whom and
-which features; the ADRs, spec and architecture are right about what the
-product does and how it is built. Between the spec and the code, the
-evaluation step of the change process decides (the organization's tooling guide). Until
-2026-12-07 one component repository's direction document held both and was
-ranked above the product documents; the owner split it by layer on that
-date, and it is now a pointer.
-A disagreement found between any two documents is reported to the owner.
+Each type answers its own questions ([Layers](#layers)): the PRD is right
+about why, for whom and which features; the ADRs, spec and architecture are
+right about what the product does and how it is built. Between the spec and
+the code, the change's evaluation against its proposal decides. A
+disagreement found between any two documents is reported.
 
+Why: without an order, a disagreement is fixed in whichever document the
+reader happened to open.
+
+Good: the README says leases last 10 seconds, the spec says 30; the README
+is fixed and the disagreement reported.
+
+Bad: the spec is changed to 10 seconds to match the README.
+
+*Status:* proposed
 *Check:* review.
 
-### Diagram minimums
+### docs:diagrams — An architecture document has a parts diagram and one per main flow
 
-**Proposed.** An architecture document has at least one diagram of the
-system's parts, and one sequence or state diagram for each main flow.
+An architecture document has at least one diagram of the system's parts, and
+one sequence or state diagram for each main flow.
 
-*Check:* the organization's `check-docs`
-reports, never fails (`docs:diagrams`). Which flows are main is review.
+Why: the parts and main flows are what a reader of an architecture document
+most needs to see.
 
-### Acceptance scenarios in a PRD
+Good:
 
-**Proposed.** Each feature in a PRD has acceptance scenarios in
-Given/When/Then form, tied to the requirement's ID, only where a test or an
-acceptance check can be mapped to it.
+```markdown
+## Parts
+(flowchart of api, scheduler, store)
+## Submitting a job
+(sequence diagram)
+```
 
+Bad:
+
+```markdown
+## Parts
+The system has an API, a scheduler and a store, which talk to each other.
+```
+
+*Status:* proposed
+*Check:* a docs check reports, never fails (`docs:diagrams`). Which flows are main is review.
+
+### docs:prd-acceptance-scenarios — PRD features have Given/When/Then scenarios where testable
+
+Each feature in a PRD has acceptance scenarios in Given/When/Then form, tied
+to the requirement's ID, only where a test or an acceptance check can be
+mapped to it.
+
+Why: a scenario tied to a requirement makes the requirement checkable.
+
+Good:
+
+```markdown
+R-4: Given a job whose lease expired, when a worker polls, then it receives
+that job.
+```
+
+Bad:
+
+```markdown
+R-4: Expired jobs are handled gracefully.
+```
+
+*Status:* proposed
 *Check:* review.
 
-### Documents by shape
+### docs:shape — The required documents scale with the project's shape
 
-**Proposed.** The required documents scale with the project's
-[shape](../shapes/README.md). Every cell below is proposed, including the
-cells that only restate a decided rule for that shape.
+The required documents scale with the project's [shape](../shapes/README.md).
+Every cell below is proposed, including the cells that only restate a
+decided rule for that shape.
 
-| Shape | `README.md`, `AGENTS.md` | Spec, architecture, ADRs (in the owning product's folder in the product repository) | Quickstart, guides, examples (if consumed) | API reference (if consumed) |
+| Shape | `README.md`, `AGENTS.md` | Spec, architecture, ADRs | Quickstart, guides, examples (if consumed) | API reference (if consumed) |
 |---|---|---|---|---|
 | Library | Required | Required | Required | Required, from source comments |
 | Command-line tool | Required | Required | Required | Ask: whether the command reference (commands, exit codes) is the API reference |
@@ -501,78 +1305,36 @@ cells that only restate a decided rule for that shape.
 
 A repository with more than one shape meets the requirements of each.
 
-*Check:* the organization's `check-docs`
-reports, never fails (`docs:shape`), reading each repository's shapes from
-the manifest of the organization's tooling.
+Why: a documents-only repository needs less than a consumed library.
 
-### Generator and hosting
+Good: a library that is also a command-line tool has an API reference and a
+command reference.
 
-**Open: the owner chooses**, in a separate proposal (0002). Which generator
-builds the developer documentation and the API reference for each language,
-the shared theme, when the sites regenerate and go live, and what they may
-publish from the product repository. The owner decided on
-2026-12-09 that each public component repository's developer documentation
-is served as its own GitHub Pages site, which settles hosting option (b) below;
-the rest is not chosen here. These are the options that fit the tools
-already in use:
+Bad: a documents-only repository is failed for lacking a quickstart.
 
-| For | Already in use | Options |
-|---|---|---|
-| C++ API reference | Doxygen: every C++ repository runs `doxygen Doxyfile.lint` as a gate, and the [profile](../cpp/Doxyfile.lint) already writes HTML to the ignored `doxygen-lint-output/` ([cpp comments](../cpp/docs/comments.md#documentation-lint)) | (a) Doxygen HTML from a second, publishing profile. (b) Doxygen's output placed inside the site below. |
-| Lua API reference | None. Lua files take plain `--` comments ([lua style](../lua/docs/style.md#comments)) | (a) A hand-written reference, as the workflow engine's host surfaces are written today. (b) A generator not yet in use: ask before adding one. |
-| Python API reference | None. The contract lives in docstrings, unchecked ([python comments](../python/docs/comments.md)) | (a) `pydoc`, which ships with the CPython the [Python guide](../python/README.md) already requires. (b) A generator not yet in use: ask before adding one. |
-| Zig API reference | None yet. Zig's autodoc (`-femit-docs`, `getEmittedDocs()` in `build.zig`) ships with the pinned compiler; the contract lives in `///` and `//!` comments, unchecked ([zig comments](../zig/docs/comments.md#api-reference)) | (a) A `zig build docs` step per library (proposed there). (b) A generator not yet in use: ask before adding one. |
-| Agent plugins | None. The Markdown is the product ([plugins](../plugins/README.md)) | The skills, agents and references rendered as pages by the site below. |
-| Swift | No guide yet | Ask when the Swift guide is written. |
-| The site | Hugo builds [locusipse.com](https://github.com/locusipse/locusipse.com), with no theme dependency | (a) A section of locusipse.com, built by its Hugo. (b) A Hugo site in each public repository. (c) Doxygen's HTML on its own, for a C++ repository. |
-| Hosting | GitHub Pages serves locusipse.com, deployed by a GitHub Actions workflow on every push to `main` | (a) locusipse.com, under its own domain. (b) Each public repository's own GitHub Pages site. |
+*Status:* proposed
+*Check:* a docs check reports, never fails (`docs:shape`), reading each repository's shapes from the manifest ([docs:one-manifest](#required-documents)).
 
-Only a public repository publishes ([Publishing](#publishing)): GitHub Pages
-is generated only for public repositories (owner, 2026-12-09), so a consumed
-private repository publishes nothing until it is public.
+## Generator and hosting
 
-*Check:* none until a choice is made. The organization's `check-docs`
-reports a missing API reference, never fails (`docs:api-reference`).
+Each public component repository's developer documentation is served as its
+own GitHub Pages site ([docs:generated-dev-docs](#developer-documentation)).
+Prefer the generator that ships with the language's toolchain, so the site
+needs nothing new installed:
 
-## Sources
+| For | Generators to consider |
+|---|---|
+| C++ API reference | Doxygen HTML from a publishing profile beside the [lint profile](../cpp/Doxyfile.lint) ([cpp comments](../cpp/docs/comments.md)) |
+| Lua API reference | A hand-written reference of the host surfaces; Lua files take plain `--` comments ([lua style](../lua/docs/style.md)) |
+| Python API reference | `pydoc`, which ships with CPython ([python comments](../python/docs/comments.md)) |
+| Zig API reference | Zig's autodoc (`-femit-docs`) from a `zig build docs` step ([zig comments](../zig/docs/comments.md)) |
+| Agent plugins | The skills, agents and references rendered as pages; the Markdown is the product ([plugins](../plugins/README.md)) |
+| The site | A static site generator that wraps the references above, or the reference's own HTML on its own |
 
-The sections [Keeping docs current](#keeping-docs-current),
-[Writing](#writing) and the [docs/](#docs) table come from the
-organization's tooling guide and the guides of planar and of a private
-component repository, as of December 2026. The rules in [Layers](#layers), [Required
-documents](#required-documents), [Developer
-documentation](#developer-documentation), [Examples](#examples),
-[Publishing](#publishing), the first rule under [Public and private
-repositories](#public-and-private-repositories) and [Diagrams](#diagrams)
-are the owner's decision of 2026-12-06; the default
-locations of the spec, the architecture document, the quickstart, the guides
-and the examples are **proposed**, because the owner named no path for them.
-[Tone](#tone) and [Repository files](#repository-files) are the owner's
-decision of 2026-12-09: the README is a front page under about 300 lines,
-the code of conduct and security policy live once in `.github`,
-`CONTRIBUTING.md` links the guide's commands, dated material leaves the
-component repositories, and the tone is direct and never a sales pitch.
-Everything under [Proposed](#proposed) is **proposed**, and the generator and
-hosting are open. The options for them were read from the tools in use on
-2026-12-06: `cpp/Doxyfile.lint`, locusipse.com's `hugo.toml` and
-`.github/workflows/pages.yml`, and the Lua and Python guides.
+Adding a generator that is not yet used anywhere is a decision for whoever
+owns the standards, made before the first site is built.
 
-On 2026-12-09 the owner decided, in change P-53 (the first proposal in the
-product repository's `proposals/`), that specs, architecture documents,
-verification strategies and ADRs move from the component repositories into
-the product repository under the owning product, that proposal specs live at
-its top level, that a
-component repository keeps its README, its `AGENTS.md` and developer
-documentation generated from the specs and the code and served on GitHub
-Pages, and the three rules that keep the document types apart. The folder
-names under each product, the anchor's file name and the form of a moved
-ADR's prefix were left to settle; the owner chose the folder names and the
-anchor's file name later the same day, and added the utility: a component
-that owns itself and keeps a PRD, without positioning or a roadmap. The form of a moved ADR's prefix is
-**proposed**.
-
-On 2026-12-10 the owner decided that a public repository never links to or
-names a private one, and that the organization's tooling guide carries all
-routing into private repositories ([Public and private
-repositories](#public-and-private-repositories)). The role names that
-section defines replace the private repositories' names in these standards.
+Only a public repository publishes ([docs:publishing](#publishing)), so a
+consumed private repository publishes nothing until it is public. Until a
+choice is made, nothing checks the generator; a docs check reports a missing
+API reference, never fails ([docs:api-reference](#developer-documentation)).

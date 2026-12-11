@@ -1,9 +1,11 @@
 # project-standards
 
-The standards every locusipse repository follows: one directory per language,
-project shapes in `shapes/`, rules for every repository in `general/`, and
-files to copy into new repositories in `templates/`. See
-[README.md](README.md) for the index. This repository has no build.
+A reference of good practice that agents and people consult while they
+work, written as a catalog of rules: one directory per language, project
+shapes in `shapes/`, rules for every repository in `general/`, and files to
+copy into new repositories in `templates/`. It stands alone: it describes
+practice, not any repository. See [README.md](README.md) for the index.
+This repository has no build.
 
 ## Context routing
 
@@ -16,49 +18,64 @@ files to copy into new repositories in `templates/`. See
 | Where dependencies live: `vendor/` and `extern/` submodules | [general/dependencies.md](general/dependencies.md) |
 | SQL migration naming, embedding and lint | [SQL migrations](general/sql-migrations.md) |
 | Git, docs, agent guides | [general/](general/) |
-| Which files a repository has, what goes in the README and in `docs/`, tone | [Repository files](general/documentation.md#repository-files), [Tone](general/documentation.md#tone) |
-| How a standard is set, applied and checked; which of the organization's checks enforces what | [general/standards.md](general/standards.md) |
-| Where specs, architecture, verification strategies, ADRs and proposals live | [Layers](general/documentation.md#layers) |
-| What a public repository may name or link; the private repositories' roles | [Public and private repositories](general/documentation.md#public-and-private-repositories) |
-| How a change moves: proposal first, the change ID, merge order; the inbox | Not here: the organization's tooling guide holds the change process and the inbox pattern, since both name private repositories |
+| Which files a repository has, what goes in the README and in `docs/`, tone | [Documentation](general/documentation.md) |
+| How a standard is set, applied and checked | [general/standards.md](general/standards.md) |
+| The form of a rule: ID, rule, Why, Good, Bad, *Status*, *Check*, *Detect* | [The rule entry](general/standards.md#the-rule-entry) |
+| Where specs, architecture, verification strategies, ADRs and proposals live | [Documentation](general/documentation.md) |
+| What a public repository may name or link | [Documentation](general/documentation.md) |
 | What counts as verified, levels of testing | [general/verification.md](general/verification.md) |
-| Which repository follows which commit, and known differences | [general/adoption.md](general/adoption.md) |
 
 ## Rules
 
-- **Every rule has a source.** A rule comes from code or a guide we already
-  have, or from a decision the owner made. Name the source in the guide's
-  sources section. A rule nobody has decided yet is marked **proposed**.
-  A pattern seen in the code but not decided is marked **observed**.
+- **The standards stand alone.** This repository is only a reference of
+  good practice. It does not track, record or report on any other
+  repository: not which repositories follow a guide, not their differences
+  or progress, not where a rule came from or where it is broken. It does
+  not link to or depend on another repository of the organization; links
+  go only to files here and to outside references such as a language's
+  official documentation. Whatever tracks repositories against these rules
+  lives elsewhere, and nothing here points to it by name.
+- **Every rule is a catalog entry.** Write it in the form
+  [the rule entry](general/standards.md#the-rule-entry) defines: an ID, the
+  rule, Why, Good and Bad snippets, *Status* and *Check*. A rule nobody has
+  decided yet is marked **proposed**. A rule's ID never changes.
+- **Never name a project.** No repository, GitHub organization or user,
+  commit or path inside a particular repository appears here, in a rule, a
+  snippet or the prose around it. Snippets are invented for the rule.
+  Per-repository facts, such as which guides a repository follows, its known
+  differences and real examples of a rule, are kept outside this repository
+  (`std:names-no-project`).
 - **Each fact lives in one place.** A language guide owns its language. A
   shape owns what is the same across languages and links to the language
   layouts. `general/` owns what holds in every repository. Link; don't copy.
 - **Rules are checkable.** Prefer a rule a tool or a reviewer can check: a
   config, a lint, a command that must pass. Say which tool enforces it, or
   that review does.
-- **Changes reach the repositories.** When a rule changes, update
-  [general/adoption.md](general/adoption.md): which repositories now differ,
-  and what they need to change. Don't edit the other repositories from here
-  ([standards](general/standards.md#set-here-first-applied-second)).
-- `cpp/` came from `rdrsss/conventions-cpp` by `git subtree`, with its
-  history. It is now the canonical copy; change it here.
+- **Changes reach other repositories through their own pull requests.**
+  Don't edit the other repositories from here (`std:set-here-first`).
+- `cpp/` was imported by `git subtree`, with its history. It is now the
+  canonical copy; change it here.
 
 ## Writing a language guide
 
-1. Read the code in that language across the repositories named in
-   [README.md](README.md#contents). Note the layout, naming, error handling,
-   tests, build and lint that are already used.
-2. Where repositories differ, list the differences and ask the owner to pick
-   one. Don't pick one yourself.
-3. Write the guide from [templates/language-guide.md](templates/language-guide.md):
-   doctrine, layout for each shape, style, errors, comments, build, tests,
-   tooling, sources.
-4. Add the configs for its formatter and linter, taken from the repository
-   that uses them.
+A guide is not written by reading our repositories. Its rules arrive
+through proposals.
+
+1. A new rule, or a new guide, starts as a proposal that the owner decides.
+   Until it is decided, a rule is marked **proposed**.
+2. Write the guide from
+   [templates/language-guide.md](templates/language-guide.md): doctrine,
+   layout for each shape, then style, errors, comments, build, tests and
+   tooling, each rule a catalog entry.
+3. Write each entry's Good and Bad snippets for the rule. Don't copy them
+   from a repository, and don't name one.
+4. Add the configs for its formatter and linter, with no project named in
+   their comments.
 5. Add its row to the shapes table, and update the status in the README.
 
 ## Workflow
 
 Follow [general/git.md](general/git.md): branch by intent, draft PR, the
 owner merges. Before reporting done, check that every link you changed
-resolves and that every new rule names its source or is marked proposed.
+resolves, that every new rule is a catalog entry with a unique ID, and that
+no file names a project.

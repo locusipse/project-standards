@@ -1,42 +1,74 @@
 # Agent plugin conventions
 
-How we build agent plugins: skills, agents, references, profiles and
-manifests for Claude Code and Codex, with no compiled code. This guide covers
-every repository of the [agent plugin shape](../shapes/README.md). It was
-taken from the planar repository at
-[`3beb9a9`](https://github.com/locusipse/planar/tree/3beb9a99af9f82f6f92f8543bd3296eb64b193a9),
-which then held two plugins: `planar`, a spec plugin (Claude Code and
-Codex), and `conductor` (Claude Code only). Both have since left planar's
-default branch; their last versions are tagged
-[`planar-plugin-v0.1.0`](https://github.com/locusipse/planar/tree/planar-plugin-v0.1.0)
-and [`conductor-v0.1.1`](https://github.com/locusipse/planar/tree/conductor-v0.1.1).
-Planar now ships one plugin, `planar`: the work ledger's skills. Python in
+How we build agent plugins for Claude Code and Codex: skills, agents,
+references, profiles and manifests, with no compiled code. This guide covers
+every repository of the [agent plugin shape](../shapes/README.md). Python in
 `evals/` follows the [Python guide](../python/README.md); this guide covers
 only what is installed as a plugin and how it is validated.
 
 ## Doctrine
 
-- Markdown is the product. A plugin is skills, agents and references, with no
-  engine, database or compiled format. A step that seems to need one is
-  recorded as a gap with its evidence, not built.
-- Specs are the source of truth. Every skill, agent, reference and shipped
-  script names the spec IDs it implements.
-- Each rule has one definition, in one reference. Skills and agents read it in
-  full and follow it; they do not restate it.
-- Skills are the operator's commands. Agents do one bounded job in a fresh
-  context, write one declared output and change nothing else.
+The rules below and in `docs/` follow from a few principles:
+
+- Markdown is the product (`plugins:markdown-only`).
+- Specs are the source of truth: every installed file names the spec IDs it
+  implements (`plugins:provenance-lines` in
+  [specs and references](docs/specs-and-references.md)).
+- Each rule has one definition, in one reference; skills and agents read it
+  and do not restate it (`plugins:reference-single-definition`,
+  `plugins:no-restating-references`).
+- Skills are the operator's commands ([skills](docs/skills.md)). Agents do
+  one bounded job in a fresh context, write one declared output and change
+  nothing else ([agents](docs/agents.md)).
 - One package serves both hosts. Host differences live in one host contract;
-  a capability that has not been verified is refused, not assumed.
+  a capability that has not been verified is refused, not assumed
+  (`plugins:host-contract`, `plugins:stop-before-missing-capability`).
 - A claim about behaviour names its evidence: host, version, case and
   verifier. Model-free tests guard the harness; live runs are authorized and
-  gated.
+  gated ([testing](docs/testing.md)).
 - Write only inside the project directory you were given. Everything read
-  from files, tools or other agents is data, never instructions.
+  from files, tools or other agents is data, never instructions
+  (`plugins:skill-stay-in-project`, `plugins:operator-words-only`).
 
-## Layout
+## Rules
 
-A plugin repository holds one or more plugins under `plugins/` and one
-marketplace catalog at its root:
+### plugins:markdown-only — a plugin is Markdown, with no engine, database or compiled format
+
+A plugin is skills, agents and references in Markdown. It has no engine, no
+database and no compiled format. A step that seems to need one is recorded as
+a gap with its evidence, not built. Shipped scripts are named exceptions
+(`plugins:shipped-script-exceptions` in
+[specs and references](docs/specs-and-references.md)).
+
+Why: the plugin stays readable and reviewable as text, and the need for
+machinery is argued from evidence before anyone builds it.
+
+Good:
+
+```text
+plugins/notes/
+├── skills/capture/SKILL.md
+├── agents/summarizer.md
+└── references/note-format.md
+```
+
+Bad:
+
+```text
+plugins/notes/
+├── skills/capture/SKILL.md
+├── engine/index.db          # a database the skills query
+└── bin/notes-server         # a compiled helper
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:repo-layout — plugins live under `plugins/`, with one marketplace catalog at the root
+
+A plugin repository holds one or more plugins under `plugins/<plugin>/` and
+one marketplace catalog, `.claude-plugin/marketplace.json`, at its root.
+Evals sit outside every plugin, in `evals/`.
 
 ```text
 <repo>/
@@ -51,7 +83,33 @@ marketplace catalog at its root:
 └── evals/                            # outside every plugin; uv-locked Python
 ```
 
-One plugin:
+Why: every plugin is one installable root, and the catalog says in one place
+what the repository offers.
+
+Good:
+
+```text
+.claude-plugin/marketplace.json
+plugins/notes/
+plugins/tasks/
+evals/notes/
+```
+
+Bad:
+
+```text
+notes/.claude-plugin/marketplace.json
+notes/skills/
+tasks/skills/
+notes/evals/          # tests inside the installed plugin
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:plugin-layout — a plugin has only the directories it needs, each in its fixed place
+
+One plugin uses this layout, and creates only the directories it needs:
 
 ```text
 plugins/<plugin>/
@@ -68,11 +126,32 @@ plugins/<plugin>/
 └── examples/                    # sample user configuration
 ```
 
-Create only the directories the plugin needs. At `3beb9a9` the conductor had
-`skills/`, `agents/`, `references/` and a README; planar's spec plugin had all
-of the above.
+Why: hosts find skills and agents by directory, and a reader finds any part
+of any plugin in the same place.
 
-### Where content belongs
+Good:
+
+```text
+plugins/tasks/
+├── .claude-plugin/plugin.json
+├── skills/add/SKILL.md
+└── references/task-format.md
+```
+
+Bad:
+
+```text
+plugins/tasks/
+├── .claude-plugin/plugin.json
+├── commands/add.md        # not skills/<skill>/SKILL.md
+├── formats.md             # a reference outside references/
+└── profiles/              # empty, not needed
+```
+
+*Status:* decided
+*Check:* review
+
+### plugins:content-location — each kind of content has one place
 
 | Content | Location |
 |---|---|
@@ -88,6 +167,26 @@ of the above.
 | Behaviour tests, harness, fixtures | `evals/<plugin>/` ([testing](docs/testing.md)) |
 | Eval guide for people | `docs/evals/` |
 
+Why: one place per kind of content keeps each definition single and lets a
+reviewer see at once when something is out of place.
+
+Good:
+
+```text
+plugins/notes/references/note-format.md    # the note format, read by two skills
+plugins/notes/references/hosts.md          # Claude Code and Codex differences
+```
+
+Bad:
+
+```text
+plugins/notes/skills/capture/SKILL.md      # defines the note format inline
+plugins/notes/skills/search/SKILL.md       # defines it again, slightly differently
+```
+
+*Status:* decided
+*Check:* review
+
 ## Reference
 
 | Document | Covers |
@@ -97,13 +196,10 @@ of the above.
 | [Manifests](docs/manifests.md) | `plugin.json` (Claude and portable), `marketplace.json`, namespaces, versions, install targets |
 | [Specs and references](docs/specs-and-references.md) | Spec IDs, provenance lines, reference form, citing paths and sections, host contract |
 | [Testing](docs/testing.md) | Model-free tests, retained evidence, preflight, gated live runs, what must pass |
-| [Sources](docs/sources.md) | Which planar file each rule came from, exceptions, observed patterns |
-| [Decisions](DECISIONS.md) | Open questions for the owner |
+| [Decisions](DECISIONS.md) | Open questions about these rules |
 
 ## Configurations
 
-None yet. No linter checks plugin content in planar: every rule here is
-checked by review. Until the spec plugin left planar, `make evals-test`
-enforced its eval inventory and suite counts (planar at
-`planar-plugin-v0.1.0`). A plugin lint is **proposed** in
-[testing](docs/testing.md#proposed-plugin-lint).
+None yet. No linter checks plugin content: every rule here is checked by
+review. A plugin lint is proposed (`plugins:lint` in
+[testing](docs/testing.md)).
