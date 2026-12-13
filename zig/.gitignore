@@ -1,0 +1,6 @@
+# The Zig entries for a repository's .gitignore (zig:gitignore). Add them to
+# the general entries, then your own build and output paths.
+
+# The build cache and the install prefix of `zig build`
+.zig-cache/
+zig-out/

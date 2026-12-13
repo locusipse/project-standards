@@ -98,6 +98,28 @@ lint:
 *Status:* decided
 *Check:* review.
 
+### zig:gitignore — the build cache and `zig-out/` stay out of git
+
+Copy the entries of [.gitignore](.gitignore) into the repository's
+`.gitignore`, with the general entries
+([`git:no-generated-files`](../general/git.md)) and your own output paths.
+
+Why: `.zig-cache/` and `zig-out/` are rewritten by every build.
+
+Good:
+
+```gitignore
+.zig-cache/
+zig-out/
+```
+
+Bad: `git status` lists `zig-out/` as untracked after `zig build`.
+
+*Status:* decided
+*Check:* a repository check: the repository fails when a probe path for each
+entry of [.gitignore](.gitignore) is not ignored there (`zig:gitignore`). A
+repository uses Zig when it tracks a `*.zig` file.
+
 ## Comments
 
 Doc comments (`//!`, `///`), doctests and the autodoc API reference:

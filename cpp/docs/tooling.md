@@ -98,6 +98,37 @@ cmake . && make
 *Status:* decided
 *Check:* review.
 
+### cpp:gitignore — build trees and per-machine files stay out of git
+
+Copy the entries of [.gitignore](../.gitignore) into the repository's
+`.gitignore`: object files, libraries and executables, the build tree, and
+the files CMake, CTest and clangd write for one machine. Add the general entries
+([`git:no-generated-files`](../../general/git.md)) and your own output
+paths.
+
+Why: a build tree and a `compile_commands.json` hold absolute paths of one
+machine and change on every configure.
+
+Good:
+
+```gitignore
+*.o
+*.a
+/build/
+CMakeUserPresets.json
+compile_commands.json
+Testing/
+```
+
+Bad: `git status` lists `compile_commands.json` and `Testing/` as untracked
+after a test run.
+
+*Status:* decided
+*Check:* a repository check: the repository fails when a probe path for each
+entry of [.gitignore](../.gitignore) is not ignored there (`cpp:gitignore`).
+A repository uses C++ when it tracks a `*.cpp`, `*.cppm`, `*.cc`, `*.c`,
+`*.h` or `*.hpp` file outside `vendor/` and `extern/`.
+
 ### cpp:compile-commands — export `compile_commands.json` and build modules before tidy
 
 Export `compile_commands.json`. Build module artifacts before clang-tidy: a

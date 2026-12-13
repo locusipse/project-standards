@@ -1,0 +1,9 @@
+# The Go entries for a repository's .gitignore (go:gitignore). Add them to the
+# general entries, then your own build and output paths.
+
+# Built programs (go:static-build) and test binaries
+/dist/
+*.test
+
+# Coverage profiles
+*.out

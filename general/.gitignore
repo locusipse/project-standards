@@ -1,0 +1,10 @@
+# The entries every repository's .gitignore holds, whatever its languages
+# (git:no-generated-files). Add the file of each language the repository uses,
+# then the repository's own build and output paths.
+
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
