@@ -124,6 +124,48 @@ evals-test:
 The gate does not read plugin Markdown for structure, so a broken front
 matter or manifest passes it. See `plugins:lint` below.
 
+### plugins:eval-per-skill — every skill has eval cases
+
+Every skill a plugin ships has model-free eval cases before it ships, and at
+least one live case before the plugin's next release. Agents are graded
+through the skill that dispatches them. An agent that no skill dispatches has
+cases of its own.
+
+A skill's model-free cases are Python tests under `evals/<plugin>/`, run by
+`make evals-test`. At least, they check:
+
+- **Its scripts.** Every script the skill runs, on fixtures.
+- **Its graders.** The grader of every agent report the skill reads, on
+  hand-written good and bad reports, so that a live failure is the agent's
+  and not the grader's.
+- **Its prompts.** Every fixed line of the prompts the skill gives its
+  agents is still in the skill or its workflow.
+
+Its live case is a case as [Cases](#cases) below describes. It runs only
+under `plugins:live-run-authorization`.
+
+Why: a skill without cases is checked only by reading it, and a change that
+breaks it passes every gate.
+
+Good:
+
+```text
+evals/notes/
+├── test_tidy_script.py      # the tidy skill's script, on fixture notebooks
+├── test_tidy_grader.py      # the tidy report grader, on good and bad reports
+├── test_tidy_prompts.py     # each fixed prompt line is still in skills/tidy/
+└── cases/tidy-live/         # one live case, run with authorization
+```
+
+Bad:
+
+```text
+plugins/notes/skills/tidy/SKILL.md   # shipped; nothing under evals/ exercises it
+```
+
+*Status:* decided
+*Check:* review; a skill directory with no matching cases under `evals/` is a finding
+
 ## Cases
 
 A case is a frozen scenario: task, fixture, package bytes and verifier.

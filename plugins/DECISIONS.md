@@ -14,7 +14,7 @@ choice the rules in this guide leave open.
 9. **Provenance line wording:** one form for every file (`Implements ...`), or keep `Provenance: this file implements ...` for agents? Is a `LAY-` entry required in every line?
 10. **Reference citation form:** always `${CLAUDE_PLUGIN_ROOT}/references/x.md`, or the full form once then `references/x.md`?
 11. **Plugin lint:** adopt the proposed model-free lint (`plugins:lint` in [testing](docs/testing.md))? As a separate `make lint` or inside `make evals-test`? Shell, or Python under `evals/`?
-12. **Minimum tests for a plugin:** may a plugin ship with no eval cases, or must each plugin have at least an install-and-invoke smoke case before release?
+12. *Settled: every skill has eval cases ([plugins:eval-per-skill](docs/testing.md#pluginseval-per-skill--every-skill-has-eval-cases)).*
 13. **Eval test registration:** keep listing test directories one by one in the Makefile, or discover every `cases/*/test_*.py` and fail on an unlisted directory?
 14. **Size limits:** set a line limit for skills and references, or leave it to review?
 15. **Skill names:** one word only, or allow hyphenated names?
