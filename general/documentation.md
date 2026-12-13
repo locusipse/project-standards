@@ -318,7 +318,9 @@ showed too many expirations.
 ### docs:adr-holds-decision — An ADR holds the decision and its reasoning, not the design
 
 An ADR does not restate the design. It links to the spec and to the proposal
-that prompted it.
+that prompted it. Its Decision section (see
+[templates/adr.md](../templates/adr.md)) is a few paragraphs: the choice and
+its reason.
 
 Why: a design written in an ADR becomes a second, frozen copy of the spec.
 
@@ -344,7 +346,10 @@ expires_at, and the renewal loop works as follows: …
 ### docs:proposal-is-change — A proposal describes the change, not the end state
 
 A proposal spec describes one intended change. Once merged it is a closed
-record and is not maintained.
+record and is not maintained. A proposal starts from
+[templates/proposal.md](../templates/proposal.md), which has a "Decisions for
+the owner" section: each decision with its options, a recommendation and its
+cost, and the owner's answer recorded in place.
 
 Why: the spec holds the end state; a maintained proposal would be a second
 spec.
@@ -571,7 +576,10 @@ the spec.
 ### docs:adr — Each decision is an ADR in the product's `adrs/`
 
 ADRs are `adrs/NNNN-<title>.md`, one decision each. An ADR is never
-changed; a later ADR supersedes it.
+changed; a later ADR supersedes it. A new ADR starts from
+[templates/adr.md](../templates/adr.md): its header block, then Context,
+Decision, Alternatives rejected, Consequences, Revisit when and References. An
+accepted ADR has no open points.
 
 Why: a decision with its alternatives and reason stays findable after the
 people who made it move on.

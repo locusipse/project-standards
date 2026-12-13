@@ -16,7 +16,9 @@ stands alone: it describes practice and tracks no repository.
   to the layout for that shape in each language guide.
 - **General** covers rules for every repository whatever its language: git,
   commits and PRs, documentation, and how to write a repository's agent guide.
-- **Templates** are files to copy into a new repository.
+- **Templates** are files to copy into a new repository, and the starting
+  points for a proposal ([templates/proposal.md](templates/proposal.md)) and
+  an ADR ([templates/adr.md](templates/adr.md)).
 
 To place a new project: pick its shape in [shapes/](shapes/README.md), open
 the language guide, copy its configs and the templates, and write the
@@ -29,6 +31,7 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Area | Guide | Status |
 |---|---|---|
 | Pull request template and how to adopt it | [pr-templates/](pr-templates/README.md) | Written |
+| Proposal and ADR templates | [templates/proposal.md](templates/proposal.md), [templates/adr.md](templates/adr.md) | Written |
 | Git, branches, commits, PRs | [general/git.md](general/git.md) | Written |
 | Documentation: layers, required documents, developer documentation, public and private repositories, repository files, the README, tone | [general/documentation.md](general/documentation.md) | Written; some rules proposed |
 | Verification: what counts as verified, levels of testing | [general/verification.md](general/verification.md) | Written; levels proposed |
