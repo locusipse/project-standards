@@ -23,8 +23,16 @@ From an adopting repository with a current sibling checkout of project-standards
 ```sh
 mkdir -p .github
 cp ../project-standards/pr-templates/pull_request_template.md .github/pull_request_template.md
-cmp ../project-standards/pr-templates/pull_request_template.md .github/pull_request_template.md
 ```
+
+Copies may differ below the marker line, so compare the part up to and including it:
+
+```sh
+diff <(sed -n '1,/^<!-- Repository checklist:/p' ../project-standards/pr-templates/pull_request_template.md) \
+     <(sed -n '1,/^<!-- Repository checklist:/p' .github/pull_request_template.md)
+```
+
+A fresh copy, before its Repository checklist is filled in, may still be compared whole with `cmp`.
 
 In **Verification**, describe what you ran and caption the behavior each attachment shows.
 Capture PR-only screenshots and recordings in a temporary directory outside the checkout.

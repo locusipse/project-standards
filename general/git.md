@@ -370,7 +370,8 @@ Bad: a pull request body that is only "fixes stuff", or a body file that
 leaves out the template's sections.
 
 *Status:* decided
-*Check:* a docs check (`pr-template`).
+*Check:* a docs check (`pr-template`) compares each copy with the source up
+to the marker line; only the Repository checklist may differ.
 
 ### git:one-pr-per-repo — one pull request per repository
 
