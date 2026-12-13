@@ -4,6 +4,18 @@ The [default template](pull_request_template.md) is the source for each reposito
 `.github/pull_request_template.md`. Edit the source here first. Once it merges,
 copy it into each adopting repository and open a pull request there.
 
+Everything above the line `<!-- Repository checklist: a repository may change only what follows this line. -->` is identical in every copy. A repository adds its own checks only in the **Repository checklist** part below that line, or leaves it empty. A copy must match the source above the marker, byte for byte:
+
+```sh
+marker='<!-- Repository checklist: a repository may change only what follows this line. -->'
+diff <(sed "/^${marker}\$/q" ../project-standards/pr-templates/pull_request_template.md) \
+     <(sed "/^${marker}\$/q" .github/pull_request_template.md)
+```
+
+A pull request opened with a body file (`gh pr create --body-file`) still fills each section of the template, since the file replaces the template. In a section that does not apply, write "None".
+
+The sibling [proposal](../templates/proposal.md) and [ADR](../templates/adr.md) templates cover the other documents a change brings.
+
 A copy in the organization's default community-health repository supplies this template when a repository has no local override.
 
 From an adopting repository with a current sibling checkout of project-standards:
@@ -11,8 +23,16 @@ From an adopting repository with a current sibling checkout of project-standards
 ```sh
 mkdir -p .github
 cp ../project-standards/pr-templates/pull_request_template.md .github/pull_request_template.md
-cmp ../project-standards/pr-templates/pull_request_template.md .github/pull_request_template.md
 ```
+
+Copies may differ below the marker line, so compare the part up to and including it:
+
+```sh
+diff <(sed -n '1,/^<!-- Repository checklist:/p' ../project-standards/pr-templates/pull_request_template.md) \
+     <(sed -n '1,/^<!-- Repository checklist:/p' .github/pull_request_template.md)
+```
+
+A fresh copy, before its Repository checklist is filled in, may still be compared whole with `cmp`.
 
 In **Verification**, describe what you ran and caption the behavior each attachment shows.
 Capture PR-only screenshots and recordings in a temporary directory outside the checkout.

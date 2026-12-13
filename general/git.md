@@ -347,7 +347,17 @@ Use the repository's pull request template. New repositories copy
 [pr-templates/pull_request_template.md](../pr-templates/pull_request_template.md)
 to `.github/pull_request_template.md`.
 
-Why: one template asks every pull request the same questions.
+The template asks for the change (its ID and the commit of the proposal the
+pull request was built against), what changed, why, how it worked before and
+how it works now, the acceptance checks met, the linked pull requests and
+merge order, compatibility, the documents updated, security and verification.
+Everything above the marker line that opens the Repository checklist is the
+same in every repository's copy. A repository changes only the Repository
+checklist part below the marker. A pull request opened with a body file (for example
+`gh pr create --body-file`) still fills each section of the template.
+
+Why: one template asks every pull request the same questions, and a body that
+replaces the template leaves a reviewer without its answers.
 
 Good:
 
@@ -356,10 +366,12 @@ cp ../project-standards/pr-templates/pull_request_template.md \
    .github/pull_request_template.md
 ```
 
-Bad: a pull request body that is only "fixes stuff".
+Bad: a pull request body that is only "fixes stuff", or a body file that
+leaves out the template's sections.
 
 *Status:* decided
-*Check:* a docs check (`pr-template`).
+*Check:* a docs check (`pr-template`) compares each copy with the source up
+to the marker line; only the Repository checklist may differ.
 
 ### git:one-pr-per-repo — one pull request per repository
 
