@@ -48,6 +48,7 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Versioned SQL schemas and binary embedding | [general/sql-migrations.md](general/sql-migrations.md) | Written |
 | Logging: the shape of a log record | [general/logging.md](general/logging.md) | Written; proposed |
 | Zig | [zig/README.md](zig/README.md) | Initial CLI and toolchain guide, a comment guide ([docs/comments.md](zig/docs/comments.md)) and a CLI layout ([docs/cli.md](zig/docs/cli.md)); proposed checks marked |
+| TypeScript and JavaScript | [typescript/README.md](typescript/README.md) | Initial: the `.gitignore` rule only |
 | Swift | — | To write |
 
 Every rule is a catalog entry with an ID, the rule, why, good and bad

@@ -327,7 +327,9 @@ __pycache__/
 Bad: `git status` lists `.venv/` and `__pycache__/` as untracked.
 
 *Status:* decided
-*Check:* review (`python:gitignore`).
+*Check:* a repository check: the repository fails when a probe path for each
+entry of [.gitignore](../.gitignore) is not ignored there
+(`python:gitignore`). A repository uses Python when it tracks a `*.py` file.
 
 ### python:run-output-outside-tree — Run output goes outside the working tree
 

@@ -459,6 +459,31 @@ check:
 *Status:* proposed
 *Check:* review.
 
+### go:gitignore — built programs, test binaries and coverage stay out of git
+
+Copy the entries of [.gitignore](.gitignore) into the repository's
+`.gitignore`, with the general entries
+([`git:no-generated-files`](../general/git.md)) and your own output paths.
+This rule is decided, unlike the rest of this guide.
+
+Why: `dist/`, test binaries and coverage profiles are rewritten by every
+build and test run.
+
+Good:
+
+```gitignore
+/dist/
+*.test
+*.out
+```
+
+Bad: `git status` lists `dist/fetcher` as untracked after a build.
+
+*Status:* decided
+*Check:* a repository check: the repository fails when a probe path for each
+entry of [.gitignore](.gitignore) is not ignored there (`go:gitignore`). A
+repository uses Go when it tracks a `*.go` file.
+
 ## Testing
 
 ### go:test-gate — Tests run with `-race -count=1`

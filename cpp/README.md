@@ -55,6 +55,9 @@ configuration, documentation, and dependency caches.
 
 ## Reusable configurations
 
+[.gitignore](.gitignore) holds the C++ entries for a repository's
+`.gitignore` ([`cpp:gitignore`](docs/tooling.md)).
+
 ### cpp:shared-configs — copy the shared format, tidy and Doxygen configs into the project root
 
 Copy [.clang-format](.clang-format), [.clang-tidy](.clang-tidy), and

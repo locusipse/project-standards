@@ -1,3 +1,6 @@
+# The C++ entries for a repository's .gitignore (cpp:gitignore). Add them to
+# the general entries, then your own build and output paths.
+
 # Prerequisites
 *.d
 
@@ -40,9 +43,9 @@
 *.app
 
 # Build directories
-build/
-Build/
-build-*/
+/build/
+/Build/
+/build-*/
 
 # CMake generated files
 CMakeFiles/

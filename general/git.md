@@ -233,6 +233,46 @@ git add -A
 *Status:* decided
 *Check:* review.
 
+### git:no-generated-files — never commit a file a tool writes
+
+Never commit a file that a build, an interpreter, a test run, an editor or
+the operating system writes: bytecode, object files, build trees, caches,
+installed packages, coverage output, `.DS_Store`. A repository's
+`.gitignore` holds the entries of [general/.gitignore](.gitignore), the
+entries of each language the repository uses (that language's
+`<language>:gitignore` rule names its file), and the repository's own build
+and output paths. Third-party code under `vendor/` and `extern/` is kept as
+it comes and is not checked.
+
+Why: a generated file is rewritten by the next run, so it shows as modified
+in every working tree and is committed again by the next `git add`; it is
+also machine-specific and can carry local paths.
+
+Good:
+
+```gitignore
+# general
+.DS_Store
+# python
+__pycache__/
+*.py[cod]
+# this repository
+/runs/
+```
+
+Bad:
+
+```sh
+$ git ls-files | grep pycache
+tools/__pycache__/report.cpython-313.pyc
+```
+
+*Status:* decided
+*Check:* a repository check: the repository fails when its default branch
+tracks a file that the general entries or the entries of a language it uses
+would ignore, and when a probe path for each general entry is not ignored
+there (`git:no-generated-files`).
+
 ### git:sign-off — every commit is signed off
 
 Sign off every commit with `git commit -s` (DCO), in every repository. The
