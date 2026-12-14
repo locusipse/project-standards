@@ -1,4 +1,4 @@
-# Proposal NNNN: <title>
+# Proposal P-<number>: <title>
 
 <Mon DD, YYYY> · Change P-<number> · Status: Draft
 
@@ -7,6 +7,13 @@ A proposal describes one intended change, not the end state: the spec holds
 the end state. Keep the sections below, in this order. Remove these comments
 before opening the pull request. List the decisions in the pull request body
 as well, instead of pointing at this file.
+
+The change ID, P-<number>, is the number of the proposal's own pull request.
+Name the file for it, proposals/P-<number>-<slug>.md: open the pull request
+with the file as proposals/<slug>.md, then rename it and fill the number into
+the heading and the line above once the pull request has one. A number the
+author picks can be claimed twice by authors working at once; this one
+cannot.
 -->
 
 ## What changes
