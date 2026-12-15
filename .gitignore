@@ -4,3 +4,7 @@
 .vscode/
 *.swp
 *.swo
+
+# Python bytecode from the index tool (python:gitignore)
+__pycache__/
+*.py[cod]
