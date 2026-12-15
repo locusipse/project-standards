@@ -1,0 +1,16 @@
+schema_version = 1
+version = "0.1.0"
+
+[[component]]
+path = "."
+areas = ["typescript", "sql"]
+shape = "service"
+scope = "production"
+capabilities = ["http-api", "multi-tenant", "persistence"]
+
+[[component]]
+path = "web"
+areas = ["typescript"]
+shape = "web-app"
+scope = "vertical-slice"
+capabilities = ["http-client"]

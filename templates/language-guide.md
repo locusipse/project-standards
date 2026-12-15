@@ -48,7 +48,16 @@ Bad:
 
 *Status:* decided | proposed
 *Check:* review | <check name> (`<area>:<name>`)
+*Detect:* lint | search | judgement: …
+*Subject:* component
+*Applies:* <shapes>; scope: <scopes>; capability: <alternatives>
+*Since:* <version>
+*Changed:* <version>
 ````
+
+Add the guide's area to the table in
+[`std:areas`](../general/standards.md#the-index-versions-and-profiles), and
+run `make index`.
 
 ## Configurations
 

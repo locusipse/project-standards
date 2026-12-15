@@ -38,6 +38,7 @@ Bad: A change to a skill is reported done after reading it through, with no
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:gate-proves-it-ran — the gate fails when its tests did not run
 
@@ -67,6 +68,7 @@ def test_retained_evidence(self): ...
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:tests-in-temp-home — tests run in a temporary home with a disposable project
 
@@ -92,6 +94,7 @@ run_case(os.environ, project=Path.home() / ".notes" / "projects" / "main")
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:register-every-test — every case with tests is in the gate
 
@@ -120,6 +123,7 @@ evals-test:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 The gate does not read plugin Markdown for structure, so a broken front
 matter or manifest passes it. See `plugins:lint` below.
@@ -165,6 +169,7 @@ plugins/notes/skills/tidy/SKILL.md   # shipped; nothing under evals/ exercises i
 
 *Status:* decided
 *Check:* review; a skill directory with no matching cases under `evals/` is a finding
+*Applies:* plugin
 
 ## Cases
 
@@ -205,6 +210,7 @@ Bad: Preflight finds the candidate does not match and rewrites
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:frozen-cases-immutable — a case's frozen inputs and historical results are never edited
 
@@ -220,6 +226,7 @@ Bad: The fixture is edited so that last month's failing run would now pass.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:verifier-isolated — the verifier runs isolated and reports a structured outcome
 
@@ -244,6 +251,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:observable-evidence — prefer exact observable evidence; a session's own claim is not evidence
 
@@ -270,6 +278,7 @@ assert "Note recorded" in transcript
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Live runs
 
@@ -292,6 +301,7 @@ Bad: The author of the case reviews it, then starts `make evals-run`.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:stub-tests-before-gate — a script, driver or kit reaches its gate with stub tests already run
 
@@ -315,6 +325,7 @@ The driver is new; it should work.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:evidence-out-of-commits — evidence goes to scratch or an explicit output root, never into commits
 
@@ -339,6 +350,7 @@ make evals-run && git add evals/notes/runs/ && git commit -m "add run output"
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:report-per-host — report each result under its own host, version, profile and scenario
 
@@ -365,6 +377,7 @@ smoke: pass (both hosts)
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Plugin lint
 
@@ -404,3 +417,4 @@ OK          # the mismatched manifests pass unnoticed
 
 *Status:* proposed
 *Check:* review
+*Applies:* plugin

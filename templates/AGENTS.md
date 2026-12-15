@@ -5,7 +5,8 @@ language and build, and what it must never become.>
 
 Follow [project-standards](https://github.com/<organization>/project-standards)
 for <language> and the <shape> shape. This guide adds only what is specific to
-this repository.
+this repository. The [standards profile](standards.toml) pins the catalog
+and defines component boundaries. Record exceptions below.
 
 ## Context routing table
 

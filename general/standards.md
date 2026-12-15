@@ -42,6 +42,10 @@ Bad:
 *Status:* decided | proposed
 *Check:* review | <kind of check> (`<area>:<name>`)
 *Detect:* lint | search | judgement: …
+*Subject:* catalog | organization | repository | component
+*Applies:* <shapes>; scope: <scopes>; capability: <alternatives>
+*Since:* <version>
+*Changed:* <version>
 ````
 
 - **The heading** carries the rule's ID, `<area>:<name>`, and the rule in
@@ -53,11 +57,19 @@ Bad:
   language the rule is about. Where the rule is about prose or process and
   no snippet fits, each is one or two sentences.
 - ***Status:*** is `decided` or `proposed`. A proposed rule is reported by
-  the checks, never failed.
+  consumer checks, never failed. Invalid catalog syntax always fails,
+  including inside a proposal. This tests the entry format independently
+  of whether a consumer follows its recommendation.
+- ***Subject:*** defaults to `repository` for general areas except `shapes`,
+  and `component` for shapes and opt-in areas. Use `catalog` for the guides
+  themselves and `organization` for shared administration. Consumer queries
+  exclude both of those subjects.
 - ***Check:*** says what enforces the rule: `review`, or the kind of check
   that does, such as `lint`, `a docs check` or `a git history check`, with
   the rule's ID as the key the check prints.
 - ***Detect:*** is optional; see [`std:detect-line`](#stddetect-line--a-detect-line-says-where-the-rule-may-be-broken).
+- ***Applies:*** is optional; see [`std:applies-line`](#stdapplies-line--an-applies-line-narrows-a-rule-to-shapes-and-scopes).
+- ***Since:*** and ***Changed:*** are optional; see [`std:since-line`](#stdsince-line--a-rule-added-or-changed-after-the-first-release-says-in-which-version).
 
 Real examples of code that follows or breaks a rule are not kept here.
 
@@ -87,6 +99,7 @@ Bad:
 Try to avoid catching everything; it is usually better to be specific.
 ```
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review.
 
@@ -116,6 +129,7 @@ Bad:
 Good: see `<repository>:src/cli/main.zig:1` at commit `<hash>`.
 ```
 
+*Subject:* catalog
 *Status:* decided
 *Check:* a docs check (`docs:standards-no-project`).
 
@@ -156,6 +170,7 @@ Bad:
 *Detect:* look around for files that seem to lack a module comment.
 ```
 
+*Subject:* catalog
 *Status:* proposed
 *Check:* review.
 
@@ -174,6 +189,7 @@ documentation guide says what it requires.
 
 Bad: a check fails on a rule that no guide states.
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review.
 
@@ -195,6 +211,7 @@ draft pull request per repository applies it.
 Bad: a session adds a new lint to its own repository and copies it into
 two others before proposing it here.
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review.
 
@@ -222,6 +239,221 @@ anywhere.
 *Status:* decided
 *Check:* review.
 
+## The index, versions and profiles
+
+How a rule is found by a program, how a repository says which rules it
+follows, and how it learns that they changed.
+
+### std:areas — every rule belongs to one area, general or opt-in
+
+The part of a rule's ID before the colon is its area. An area is one of two
+kinds:
+
+| Kind | Areas | A repository follows it |
+|---|---|---|
+| General | `agents`, `deps`, `docs`, `git`, `log`, `shapes`, `std`, `verify` | for matching subjects |
+| Opt-in | `cpp`, `go`, `lua`, `plugins`, `python`, `shell`, `sql`, `swift`, `typescript`, `zig` | when its profile names the area |
+
+A new area is added to this table in the pull request that adds its first
+rule.
+
+Why: a program that selects the rules for one repository needs to know which
+areas hold for every repository and which only for those that use them.
+
+Good:
+
+```markdown
+### sql:migration-pairs — Each schema change is one versioned up and down pair
+```
+
+Bad:
+
+```markdown
+### database:migration-pairs — Each schema change is one versioned up and down pair
+```
+
+*Subject:* catalog
+*Status:* decided
+*Check:* an index check (`std:rule-entry`) fails on an area this table lacks.
+*Detect:* lint: `make check`.
+
+### std:applies-line — an *Applies* line narrows a rule to shapes and scopes
+
+A rule holds for every shape and every scope unless it carries an *Applies:*
+line. The line lists the shapes the rule holds for, then, after a semicolon
+and `scope:`, the scopes. An optional `capability:` group lists alternatives. Omit any
+group to leave that dimension unrestricted. Match at least one name in
+each supplied group. Use each group at most once.
+
+- Capabilities are `http-api` and `rpc-api` for providers, `http-client` for
+  callers, `multi-tenant` for shared tenancy, and `persistence` for durable
+  data. Declare all that the component uses.
+
+- Shapes are the names in the [shapes table](../shapes/README.md): `cli`,
+  `library`, `service`, `workflow`, `app`, `web-app`, `plugin`,
+  `test-harness`.
+- Scopes are the names in [scopes](../shapes/README.md#scopes):
+  `vertical-slice`, `production`.
+
+Why: a rule about exit codes means nothing for a library, and a rule about
+zero-downtime migration costs a first vertical slice more than it returns;
+without the line a reader or a program must guess which rules to skip.
+
+Good:
+
+```markdown
+*Status:* decided
+*Check:* review.
+*Applies:* cli, test-harness
+```
+
+Bad:
+
+```markdown
+*Status:* decided
+*Check:* review. This one is only for command-line tools, really.
+```
+
+*Subject:* catalog
+*Status:* decided
+*Check:* an index check (`std:rule-entry`) fails on a shape or scope the
+tables lack.
+*Detect:* lint: `make check`.
+
+### std:rule-index — the catalog has a generated index, and it is current
+
+`index/rules.json` lists every rule: its ID, title, file and anchor, status,
+what checks it, how to detect a break, the shapes and scopes it applies to,
+the version it arrived or changed in, and a digest of its text.
+[index/README.md](../index/README.md) describes the fields. `make index`
+writes it from the entries and `make check` fails when it is stale or when
+an entry breaks [the form](#the-rule-entry). The guides remain the source: the
+index states nothing they do not.
+
+Why: 400 rules in Markdown can be read by a person a file at a time; a
+program choosing the rules for one repository, or the rules that changed
+since a version, needs them as data.
+
+Good:
+
+```sh
+$ make check
+ok: … at version 0.1.0
+```
+
+Bad:
+
+```sh
+$ git commit -m "docs(python): add python:no-mutable-defaults"   # index not rebuilt
+$ make check
+FAIL std:rule-index index/rules.json is stale; run `make index`
+```
+
+*Subject:* catalog
+*Status:* decided
+*Check:* an index check (`std:rule-index`).
+*Detect:* lint: `make check`.
+
+### std:versions — the catalog is released under a version
+
+`VERSION` at the root holds the catalog's version, `MAJOR.MINOR.PATCH`, and
+each release is tagged `v<version>` on the default branch with its entry in
+`CHANGELOG.md` ([`docs:changelog`](documentation.md)).
+
+- **Patch**: wording, snippets, links; no rule asks anything new.
+- **Minor**: a rule is added, a proposed rule is decided, or a rule's
+  detection or check instructions change, or applicability narrows.
+- **Major**: a decided rule is removed, reversed, strengthened or extended
+  to more consumers, including by a default change. A breaking index format
+  change also increments `schema_version` independently. When several
+  categories apply, use the largest bump.
+
+The changelog entry names every rule added, changed or removed by its ID.
+
+Why: a repository that records the version it follows can ask exactly what
+changed since, instead of reading the whole catalog again.
+
+Good:
+
+```markdown
+## 0.2.0
+- Added: `python:no-mutable-defaults`.
+- Decided: `lua:line-width`.
+```
+
+Bad:
+
+```markdown
+## 0.2.0
+- Various Python and Lua updates.
+```
+
+*Subject:* catalog
+*Status:* proposed
+*Check:* review; an index check (`std:rule-entry`) fails when `VERSION` is
+not a version.
+
+### std:since-line — a rule added or changed after the first release says in which version
+
+A rule added after version 0.1.0 carries `*Since:* <version>`. A rule whose
+requirement changes carries `*Changed:* <version>`, updated at each such
+change. A rule with neither line is as it was at 0.1.0. The index also
+carries a digest of each entry's text, so a change that forgot its line still
+shows between two versions of the index.
+
+Why: the lines let a reader see at the rule itself how new it is; the digest
+makes the same question answerable by a program.
+
+Good:
+
+```markdown
+*Status:* decided
+*Check:* lint (`python:no-mutable-defaults`).
+*Since:* 0.2.0
+```
+
+Bad:
+
+```markdown
+*Status:* decided (new this month)
+```
+
+*Subject:* catalog
+*Status:* proposed
+*Check:* an index check (`std:rule-entry`) fails on a *Since:* or *Changed:*
+value that is not a version.
+
+### std:profile-recorded — a repository records its profile and the version it follows
+
+A repository pins the catalog in a root `standards.toml`. Its guide links
+to the manifest and records exceptions with reasons. Each component names
+its path, areas, shape, scope and applicable capabilities. The
+[profile reference](../index/README.md#profiles) defines path selection.
+
+Why: a single pin and explicit component boundaries make the same query
+repeatable for an agent, an author and a reviewer.
+
+Good:
+
+```toml
+schema_version = 1
+version = "0.1.0"
+
+[[component]]
+path = "."
+areas = ["python", "sql"]
+shape = "cli"
+scope = "production"
+capabilities = ["persistence"]
+```
+
+Bad: the guide says “follow the current standards” with no version or
+component boundaries.
+
+*Status:* proposed
+*Check:* review the declared areas and capabilities against the code.
+*Detect:* judgement: compare the root manifest and guide with the build targets.
+
 ## Checking
 
 ### std:checks-report — checks detect and report
@@ -240,5 +472,6 @@ and exits non-zero.
 
 Bad: a docs check rewrites the broken link in `repo-a` and commits the fix.
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review of the checks themselves.

@@ -5,7 +5,8 @@ work, written as a catalog of rules: one directory per language, project
 shapes in `shapes/`, rules for every repository in `general/`, and files to
 copy into new repositories in `templates/`. It stands alone: it describes
 practice, not any repository. See [README.md](README.md) for the index.
-This repository has no build.
+The guides need no build; `make check` checks the rule entries and the
+generated index.
 
 ## Context routing
 
@@ -21,7 +22,11 @@ This repository has no build.
 | Git, docs, agent guides | [general/](general/) |
 | Which files a repository has, what goes in the README and in `docs/`, tone | [Documentation](general/documentation.md) |
 | How a standard is set, applied and checked | [general/standards.md](general/standards.md) |
-| The form of a rule: ID, rule, Why, Good, Bad, *Status*, *Check*, *Detect* | [The rule entry](general/standards.md#the-rule-entry) |
+| The form of a rule: ID, rule, Why, Good, Bad, *Status*, *Check*, *Detect*, *Applies*, *Since* | [The rule entry](general/standards.md#the-rule-entry) |
+| Catalog releases and retired rule IDs | [Changelog](CHANGELOG.md) |
+| Consumer profiles | [TOML template](templates/standards.toml), [queries](index/README.md#profiles) |
+| The generated index, the catalog's version, areas, and a repository's profile | [The index, versions and profiles](general/standards.md#the-index-versions-and-profiles), [index/README.md](index/README.md) |
+| Scopes: vertical slice and production | [shapes/README.md](shapes/README.md#scopes) |
 | Where specs, architecture, verification strategies, ADRs and proposals live | [Documentation](general/documentation.md) |
 | What a public repository may name or link | [Documentation](general/documentation.md) |
 | What counts as verified, levels of testing | [general/verification.md](general/verification.md) |
@@ -50,6 +55,10 @@ This repository has no build.
 - **Each fact lives in one place.** A language guide owns its language. A
   shape owns what is the same across languages and links to the language
   layouts. `general/` owns what holds in every repository. Link; don't copy.
+- **The index is generated.** Never edit `index/rules.json`: run
+  `make index` after changing any entry, and commit the result with the
+  change. A rule that holds only for certain shapes, scopes or capabilities says so in an
+  *Applies:* line.
 - **Rules are checkable.** Prefer a rule a tool or a reviewer can check: a
   config, a lint, a command that must pass. Say which tool enforces it, or
   that review does.
@@ -78,6 +87,7 @@ through proposals.
 ## Workflow
 
 Follow [general/git.md](general/git.md): branch by intent, draft PR, the
-owner merges. Before reporting done, check that every link you changed
-resolves, that every new rule is a catalog entry with a unique ID, and that
-no file names a project.
+owner merges. Before reporting done, use Python 3.11 or newer and run `make check` and `make test`
+(every rule is a well-formed entry with a unique ID, and the index is
+current), and check that every link you changed resolves and that no file
+names a project.

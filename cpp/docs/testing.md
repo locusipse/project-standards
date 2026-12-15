@@ -243,6 +243,7 @@ REQUIRE(is_valid_json(result.stdout_));
 
 *Status:* decided
 *Check:* review.
+*Applies:* cli, test-harness
 
 ### cpp:snapshot-between-steps — preservation is tested against values captured earlier, not recomputed
 

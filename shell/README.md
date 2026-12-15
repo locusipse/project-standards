@@ -87,6 +87,8 @@ if [[ -z "$1" ]]; then echo "usage" >&2; exit 2; fi
 
 *Status:* decided
 *Check:* review.
+*Detect:* lint: `shellcheck --shell=sh` (the SC3000 series) on files whose
+first line is `#!/bin/sh`.
 
 ## Layout
 
@@ -119,6 +121,9 @@ check_stuff.sh
 
 *Status:* decided
 *Check:* review.
+*Detect:* search: tracked `*.sh` files outside `scripts/` and outside a test
+or eval case's directory; names in `scripts/` not matching
+`^[a-z]+(-[a-z0-9]+)+\.sh$`.
 
 ### shell:make-targets — Make targets call the scripts
 
@@ -197,6 +202,8 @@ ctest --preset "$1" -N | grep -c 'Test #'
 
 *Status:* decided
 *Check:* review.
+*Detect:* search: `**/*.sh` files whose first line after the shebang is not a
+comment.
 
 ## Rules
 
@@ -223,6 +230,8 @@ Bad:
 
 *Status:* decided
 *Check:* review.
+*Detect:* search: `cd \.\.|\$\(pwd\)|\$PWD` in `scripts/*.sh`, then judgement:
+the path is taken from where the caller stands.
 
 ### shell:usage-on-missing-arg — Required arguments fail with usage
 
@@ -246,6 +255,8 @@ preset="$1"   # under set -u: "unbound variable", with no usage
 
 *Status:* decided
 *Check:* review.
+*Detect:* search: `**/*.sh` files that read `$1` and have no `usage` text,
+then judgement: the argument is required.
 
 ### shell:quote-expansions — Quote every expansion; Bash uses `${braces}`
 
@@ -268,6 +279,7 @@ rm -rf $build/$preset   # an empty $preset removes all of $build
 
 *Status:* decided
 *Check:* review.
+*Detect:* lint: ShellCheck SC2086 and SC2046.
 
 ### shell:lower-case-locals — Locals are `lower_case` in Bash
 
@@ -316,6 +328,8 @@ exit 0
 
 *Status:* decided
 *Check:* review.
+*Detect:* search: `echo .*(error|fail|cannot|missing)` lines without `>&2` in
+`**/*.sh`, ignoring case.
 
 ### shell:trap-cleanup — Clean up with a trap
 
@@ -341,6 +355,7 @@ rm -rf "${stage}"
 
 *Status:* decided
 *Check:* review.
+*Detect:* search: `**/*.sh` files that call `mktemp` and have no `trap ` line.
 
 ### shell:fail-closed — Fail closed, and prove the work ran
 
@@ -412,3 +427,5 @@ Bad: no lint target runs on shell scripts.
 
 *Status:* proposed
 *Check:* review.
+*Detect:* lint: `shellcheck` on every tracked `*.sh` and every file whose
+first line names `sh` or `bash`.

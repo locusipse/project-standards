@@ -155,6 +155,8 @@ Bad:
 
 *Status:* decided
 *Check:* review (`python:uv`).
+*Detect:* search: directories with a `pyproject.toml` and no `uv.lock`;
+`pip install` in `Makefile` and `scripts/`.
 
 ### python:pin-direct-deps — Pin direct dependencies exactly
 
@@ -177,6 +179,7 @@ dependencies = ["requests>=2"]
 
 *Status:* decided
 *Check:* review (`python:pin-direct-deps`).
+*Detect:* search: `>=|~=|\^|\*` in the dependency lists of `pyproject.toml`.
 
 ### python:locked — Install and run with --locked
 
@@ -200,6 +203,8 @@ uv run python stockcount/stockcount/cli.py count
 
 *Status:* decided
 *Check:* review (`python:locked`).
+*Detect:* search: `uv (run|sync)\b` lines without `--locked` in `Makefile`,
+`scripts/` and workflow files.
 
 ### python:runtime-version-check — Check a pinned version at run time when behaviour depends on it
 

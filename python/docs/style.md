@@ -96,6 +96,8 @@ def total(rows):
 
 *Status:* decided
 *Check:* review (`python:indent`).
+*Detect:* search: `\t|[ \t]+$` in `**/*.py`, and files that do not end in one
+newline.
 
 ### python:quotes — Single quotes for strings, triple double quotes for docstrings
 
@@ -143,6 +145,8 @@ message = '%s: expected %d rows, found %d' % (path, expected, found)
 
 *Status:* decided
 *Check:* review (`python:f-strings`).
+*Detect:* search: `\.format\(|['"] % ` in `**/*.py`, then judgement: the
+template is a literal at the call.
 
 ### python:match-surrounding-style — Match the surrounding file; write new modules in spaced style
 
@@ -341,6 +345,7 @@ report = os.path.join(output_root, 'report.json')
 
 *Status:* decided
 *Check:* review (`python:pathlib`).
+*Detect:* search: `os\.path\.` in `**/*.py`.
 
 ### python:utc-time — Time is timezone-aware UTC
 
@@ -362,6 +367,9 @@ started = datetime.utcnow().isoformat()
 
 *Status:* decided
 *Check:* review (`python:utc-time`).
+*Detect:* search:
+`datetime\.now\(\)|datetime\.utcnow\(|datetime\.today\(|time\.localtime\(` in
+`**/*.py`.
 
 ## Errors
 
@@ -462,6 +470,8 @@ except Exception as exc:
 
 *Status:* decided
 *Check:* review (`python:specific-except`).
+*Detect:* search: `^\s*except\s*:|except Exception\b` in `**/*.py`, then
+judgement: the handler is not a top-level entry point's.
 
 ### python:base-exception-reraise — Catch BaseException only to record or clean up, then re-raise
 
@@ -492,6 +502,8 @@ except BaseException:
 
 *Status:* decided
 *Check:* review (`python:base-exception-reraise`).
+*Detect:* search: `except BaseException` in `**/*.py`, then judgement: the
+block does not end in `raise`.
 
 ### python:no-blanket-false — Never turn any exception into a negative answer
 
@@ -670,6 +682,7 @@ subprocess.run(f'git log -1 --format=%H {ref}', shell=True)
 
 *Status:* decided
 *Check:* review (`python:subprocess-args`).
+*Detect:* search: `shell=True|os\.system\(|os\.popen\(` in `**/*.py`.
 
 ### python:subprocess-check — Check the exit status
 
@@ -694,6 +707,8 @@ subprocess.run(argv)
 
 *Status:* decided
 *Check:* review (`python:subprocess-check`).
+*Detect:* search: `subprocess\.run\(` calls with no `check=` argument in
+`**/*.py`, then judgement: the return code is not inspected either.
 
 ### python:subprocess-capture — Capture text output you parse
 
@@ -739,6 +754,8 @@ subprocess.run(argv, check=True)
 
 *Status:* proposed
 *Check:* review (`python:subprocess-timeout`).
+*Detect:* search: `subprocess\.(run|call|check_call|check_output)\(` calls
+with no `timeout=` argument in `**/*.py`.
 
 ## Command-line entry points
 
@@ -770,6 +787,7 @@ args = parser.parse_args()
 
 *Status:* decided
 *Check:* review (`python:argparse-main`).
+*Applies:* cli, test-harness
 
 ### python:cli-errors — Usage errors through parser.error, fatal errors through SystemExit
 
@@ -795,6 +813,7 @@ if args.limit < 1:
 
 *Status:* decided
 *Check:* review (`python:cli-errors`).
+*Applies:* cli, test-harness
 
 ### python:main-guard — End with sys.exit(main()), and main returns an int
 
@@ -823,6 +842,8 @@ main()
 
 *Status:* decided
 *Check:* review (`python:main-guard`).
+*Detect:* search: `__name__ == ['"]__main__['"]` in `**/*.py`, then
+judgement: the guarded statement is not `sys.exit(main())`.
 
 ### python:cli-output — Results to stdout, diagnostics to stderr, every exit code documented
 
@@ -850,6 +871,7 @@ print('skipped', n, 'rows')
 
 *Status:* decided
 *Check:* review (`python:cli-output`).
+*Applies:* cli, test-harness
 
 ### python:config-from-flags-env — Configuration comes from flags and named environment variables
 
@@ -902,3 +924,4 @@ logging.info('counted %d rows', n)
 
 *Status:* proposed
 *Check:* review (`python:no-logging`).
+*Detect:* search: `^(import logging|from logging )` in `**/*.py`.

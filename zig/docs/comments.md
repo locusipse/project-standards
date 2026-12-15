@@ -109,6 +109,7 @@ Bad:
 
 *Status:* decided
 *Check:* review.
+*Applies:* cli, test-harness
 
 ## Declarations
 
@@ -502,6 +503,7 @@ docs:
 
 *Status:* proposed
 *Check:* review.
+*Applies:* library
 
 ### zig:undocumented-pub-check — A check lists `pub` declarations without `///`
 

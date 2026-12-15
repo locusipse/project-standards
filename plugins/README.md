@@ -63,6 +63,7 @@ plugins/notes/
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:repo-layout — plugins live under `plugins/`, with one marketplace catalog at the root
 
@@ -106,6 +107,7 @@ notes/evals/          # tests inside the installed plugin
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:plugin-layout — a plugin has only the directories it needs, each in its fixed place
 
@@ -150,6 +152,7 @@ plugins/tasks/
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:content-location — each kind of content has one place
 
@@ -186,6 +189,7 @@ plugins/notes/skills/search/SKILL.md       # defines it again, slightly differen
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Reference
 
