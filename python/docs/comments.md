@@ -28,6 +28,8 @@ import json
 
 *Status:* decided
 *Check:* review (`python:module-docstring`).
+*Detect:* search: `**/*.py` files, other than tests, whose first statement is
+not a string literal.
 
 ### python:docstring-cites-spec — A module names the spec section or task it implements
 
@@ -267,6 +269,8 @@ def find(rows: List[Dict], sku: str) -> Optional[Dict]:
 
 *Status:* decided
 *Check:* review (`python:modern-annotations`).
+*Detect:* search: `\b(List|Dict|Tuple|Set|FrozenSet|Optional|Union)\[` in
+`**/*.py`.
 
 ## Comments
 
@@ -314,6 +318,7 @@ import tally  # noqa
 
 *Status:* decided
 *Check:* review (`python:noqa-with-code`).
+*Detect:* search: `# noqa(?!: ?[A-Z]+[0-9]+)` in `**/*.py`.
 
 ### python:no-dead-comments — No commented-out code, banners or restating comments
 

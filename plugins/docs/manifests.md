@@ -47,6 +47,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:marketplace-matches-dirs — every plugin directory has a catalog entry, and every entry a directory
 
@@ -72,6 +73,7 @@ marketplace.json: notes, tasks, archive
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:no-codex-marketplace — Codex uses the same catalog; add no Codex descriptor
 
@@ -96,6 +98,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Plugin manifests
 
@@ -137,6 +140,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:manifests-in-sync — both manifests carry the same name, version and description, changed together
 
@@ -166,6 +170,7 @@ Bad:
 *Status:* decided
 *Check:* review; lint proposed (compare the two files with `$schema` removed;
 `plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:name-is-namespace — the manifest `name` is the namespace and never changes
 
@@ -193,6 +198,7 @@ plugins/notes/.claude-plugin/plugin.json   "name": "notebook-notes"   -> /notebo
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:claude-only-plugin — a Claude-only plugin has only the Claude manifest and says so
 
@@ -218,6 +224,7 @@ plugins/drafts/plugin.json      # but no host contract, never run on Codex
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:packaging-is-not-dispatch — the root manifest packages; an eval proves Codex dispatch
 
@@ -235,6 +242,7 @@ Bad: The README says the plugin supports Codex because it has a root
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Versions
 
@@ -261,6 +269,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Installation targets
 
@@ -305,6 +314,7 @@ uninstall:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:no-install-to-test — never run install targets to test a change
 
@@ -322,6 +332,7 @@ works.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:plugin-dir-for-development — load the working copy with `--plugin-dir` during development
 
@@ -346,6 +357,7 @@ make install HOST=claude   # to try one edit
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Licence and README
 
@@ -374,6 +386,7 @@ plugins/notes/README.md     # nothing at the root
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:plugin-readme — a plugin not described in the repository docs has its own README
 
@@ -400,3 +413,4 @@ mention it.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin

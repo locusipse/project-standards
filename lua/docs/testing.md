@@ -30,6 +30,7 @@ tests/lua/refund_spec.lua    # runs the script in plain Lua with no host
 
 *Status:* decided
 *Check:* review (`lua:test-beside-host`).
+*Applies:* workflow
 
 ### lua:test-replay — At least one test per workflow replays it
 
@@ -48,6 +49,7 @@ Bad: the only test runs the workflow once and checks the final result.
 
 *Status:* proposed
 *Check:* review (`lua:test-replay`).
+*Applies:* workflow
 
 ### lua:test-outcomes — Each outcome has a test that reaches it
 
@@ -63,6 +65,7 @@ Bad: one happy-path test; the `rejected` branch has never run.
 
 *Status:* proposed
 *Check:* review (`lua:test-outcomes`).
+*Applies:* workflow
 
 ### lua:live-scenarios-not-unit — Scenarios with live side effects are not unit tests
 

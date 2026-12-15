@@ -39,6 +39,7 @@ name: code-reviewer
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:agent-name-noun — name a role with a lowercase noun, hyphenated when it needs two words
 
@@ -64,6 +65,7 @@ agents/run_checks.md
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:agent-architecture-row — each new role gets a row in the architecture's agents table
 
@@ -85,6 +87,7 @@ document does not mention it.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Front matter
 
@@ -122,6 +125,7 @@ description: Reviews code.
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:agent-tools-allow-list — `tools` is the smallest explicit allow-list for the job
 
@@ -162,6 +166,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Agent, WebFetch
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 Where an agent's model is bound, in front matter `model:` or in per-host
 profiles, is open: see [DECISIONS](../DECISIONS.md).
@@ -211,6 +216,7 @@ Review the code and fix anything that looks wrong. Read the conversation for con
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Rules for every agent
 
@@ -237,6 +243,7 @@ Here is the diff you should review: (two hundred pasted lines)
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:agent-one-output — an agent writes one output, named by path
 
@@ -254,6 +261,7 @@ Bad: The reviewer writes its review and also ticks the task off in
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:agent-status-line — a report ends with a status line
 
@@ -284,6 +292,7 @@ Looks mostly fine, a few things to fix.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:separation-of-duties — a role never does the job reserved to another
 
@@ -312,6 +321,7 @@ Review the change, fix any problems you find, then approve it.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:agent-stop-on-mismatch — on an input that does not match the dispatch, write no report
 
@@ -328,6 +338,7 @@ Bad: The agent reviews task 008 and saves the review as
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Hosts
 
@@ -349,6 +360,7 @@ Bad: The skill cannot dispatch `notes:summarizer`, so it reads
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:codex-role-delivery — on Codex the driver delivers the whole role file, or refuses
 
@@ -369,6 +381,7 @@ one-line summary of the role.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:no-role-substitution — never substitute a role or model binding for a missing one
 
@@ -385,3 +398,4 @@ reviewer on the worker's model.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin

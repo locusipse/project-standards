@@ -31,6 +31,7 @@ local listing = handle:read("a")
 
 *Status:* decided
 *Check:* review (`lua:effects-in-activities`).
+*Applies:* workflow
 
 ### lua:no-clock-random — No clock and no randomness in the script
 
@@ -57,6 +58,8 @@ local deadline = os.time() + 900
 
 *Status:* decided
 *Check:* review (`lua:no-clock-random`).
+*Detect:* search: `os\.(time|clock|date)|math\.random` in workflow `**/*.lua`.
+*Applies:* workflow
 
 ### lua:stable-keys — Keys are unique in the run and identical on every replay
 
@@ -87,6 +90,7 @@ local reply = call("reply-" .. tostring(reply_table), "review.reply", {})
 
 *Status:* decided
 *Check:* review (`lua:stable-keys`).
+*Applies:* workflow
 
 ### lua:one-stop — One stop per run, through one call with a fixed key
 
@@ -115,6 +119,7 @@ call("stop-" .. step, "scenario.stop", { outcome = "failed" })
 
 *Status:* decided
 *Check:* review (`lua:one-stop`).
+*Applies:* workflow
 
 ### lua:bounded-loops — Every loop that calls activities has a cap; long loops are one activity
 
@@ -143,6 +148,7 @@ for _, file in ipairs(all_files) do call("index-" .. file, "files.index", { file
 
 *Status:* decided
 *Check:* review (`lua:bounded-loops`).
+*Applies:* workflow
 
 ## Activities
 
@@ -169,6 +175,7 @@ workflow.activity("review-1", "review", json.encode(input))
 
 *Status:* decided
 *Check:* review (`lua:activity-names`).
+*Applies:* workflow
 
 ### lua:call-helper — Wrap activity calls in one local helper that encodes and decodes
 
@@ -195,6 +202,7 @@ local raw2 = workflow.activity("review-1", "scenario.review@1", json.encode({ dr
 
 *Status:* decided
 *Check:* review (`lua:call-helper`).
+*Applies:* workflow
 
 ### lua:check-outcome — Check an activity's outcome where it returns
 
@@ -220,6 +228,7 @@ local review = call("review-1", "review", { text = draft.text:upper() })  -- nil
 
 *Status:* decided
 *Check:* review (`lua:check-outcome`).
+*Applies:* workflow
 
 ## Input and result
 
@@ -248,6 +257,8 @@ local rounds = json.decode(workflow.input()).max_rounds
 
 *Status:* decided
 *Check:* review (`lua:decode-input-once`).
+*Detect:* search: `**/*.lua` files with more than one `workflow\.input\(\)`.
+*Applies:* workflow
 
 ### lua:json-null — Treat json.null as absent
 
@@ -274,6 +285,7 @@ if input.limit ~= nil then ... end
 
 *Status:* decided
 *Check:* review (`lua:json-null`).
+*Applies:* workflow
 
 ### lua:complete-object — The result is a JSON object with an outcome or status field
 
@@ -297,6 +309,7 @@ workflow.complete("approved")
 
 *Status:* decided
 *Check:* review (`lua:complete-object`).
+*Applies:* workflow
 
 ## Host surface versions
 
@@ -325,6 +338,9 @@ local format = require("format")
 
 *Status:* decided
 *Check:* review (`lua:pin-surface`).
+*Detect:* search: workflow `**/*.lua` files with no `lua-5\.5-v\d+` in their
+header comment.
+*Applies:* workflow
 
 ### lua:regex-not-patterns — On lua-5.5-v5 and later, search text with regex
 
@@ -347,6 +363,10 @@ local n, unit = text:match("^(%d+)(%a+)$")
 
 *Status:* decided
 *Check:* review (`lua:regex-not-patterns`).
+*Detect:* search:
+`string\.(find|match|gmatch|gsub)|:(find|match|gmatch|gsub)\(` in scripts that
+state `lua-5.5-v5` or later.
+*Applies:* workflow
 
 ### lua:frozen-modules — A required module returns a table and has no load-time side effects
 
@@ -373,3 +393,4 @@ money = function(cents) ... end
 
 *Status:* decided
 *Check:* review (`lua:frozen-modules`).
+*Applies:* workflow

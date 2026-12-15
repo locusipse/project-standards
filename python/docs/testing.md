@@ -32,6 +32,7 @@ def test_sums_counts():
 
 *Status:* decided
 *Check:* review (`python:unittest`).
+*Detect:* search: `^(import pytest|from pytest )` in `**/*.py`.
 
 ### python:test-beside-module — Unit tests sit beside the module as test_<module>.py
 
@@ -208,6 +209,7 @@ def setUp(self):
 
 *Status:* decided
 *Check:* review (`python:temp-dirs`).
+*Detect:* search: `tempfile\.mk(dtemp|stemp)\(|['"]/tmp/` in `**/test_*.py`.
 
 ### python:isolate-env — Tests clear and set the environment they run in
 
@@ -232,6 +234,7 @@ main(['count'])  # reads ~/.config/stockcount of whoever runs it
 
 *Status:* decided
 *Check:* review (`python:isolate-env`).
+*Detect:* search: `os\.environ\[[^]]+\]\s*=|os\.putenv\(` in `**/test_*.py`.
 
 ### python:assert-refusals — Assert a refusal with its message
 

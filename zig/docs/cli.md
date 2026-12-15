@@ -64,6 +64,7 @@ in first-party `*.zig` files (`eql?` also catches a local alias of
 `std.mem.eql`, such as `eq`), then judgement: skip the CLI library itself,
 code that reads something other than the command line, and the lone
 `--version` check in `zig:cli-parse-mode`.
+*Applies:* cli, test-harness
 
 ### zig:cli-parse-mode — Programs with handler files parse and call their handlers themselves
 
@@ -106,6 +107,7 @@ pub fn main() !void {
 
 *Status:* decided
 *Check:* review (`zig:cli-parse-mode`).
+*Applies:* cli, test-harness
 
 ### zig:cli-validate-tree — Validate the command tree at compile time, next to it
 
@@ -133,6 +135,7 @@ pub const root: cli.Cmd = .{ .name = "stock", .subcommands = &commands };
 
 *Status:* decided
 *Check:* review (`zig:cli-validate-tree`).
+*Applies:* cli, test-harness
 
 ## What main.zig holds
 
@@ -184,6 +187,7 @@ pub fn main() !u8 {
 *Check:* review (`zig:cli-main`).
 *Detect:* judgement: every `main.zig` of a Zig program (a file with
 `pub fn main`).
+*Applies:* cli, test-harness
 
 ## Up to three verbs stay in main.zig
 
@@ -237,6 +241,7 @@ then judgement: more than three verbs declared in `main.zig` or in the
 file that holds its tree, or a `handlers/` directory beside `main.zig`
 while `main.zig` still declares verbs; for a program not on the library,
 more than three verbs in its hand-written dispatch.
+*Applies:* cli, test-harness
 
 ## Handler files
 
@@ -298,6 +303,7 @@ pub fn remove(name: []const u8) !void { ... }
 *Status:* decided
 *Check:* review (`zig:cli-handler-file`).
 *Detect:* judgement: every file under a Zig program's `handlers/`.
+*Applies:* cli, test-harness
 
 ### zig:cli-dispatch — main.zig calls the handlers through one exhaustive switch
 
@@ -338,6 +344,7 @@ fn runCommand(ctx: *Context, name: []const u8, args: anytype) !void {
 
 *Status:* decided
 *Check:* review (`zig:cli-dispatch`).
+*Applies:* cli, test-harness
 
 ### zig:cli-thin-handler — A handler is thin
 
@@ -370,6 +377,7 @@ pub fn run(ctx: *Context, args: anytype) !void {
 
 *Status:* decided
 *Check:* review (`zig:cli-thin-handler`).
+*Applies:* cli, test-harness
 
 ### zig:cli-context — Process resources come through the context
 
@@ -402,6 +410,7 @@ pub fn run(args: anytype) !void { try main.db.insert(args.item); }
 
 *Status:* decided
 *Check:* review (`zig:cli-context`).
+*Applies:* cli, test-harness
 
 ### zig:cli-handler-test — Test a handler on a real parse result and a test context
 
@@ -435,3 +444,4 @@ test "items add stores the item" {
 
 *Status:* decided
 *Check:* review (`zig:cli-handler-test`).
+*Applies:* cli, test-harness

@@ -34,6 +34,7 @@ name: capture-note
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:skill-name-one-word — a skill is named with one lowercase word
 
@@ -60,6 +61,7 @@ skills/do-the-search/SKILL.md  -> /notes:do-the-search
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:skill-no-namespace-repeat — never repeat the plugin name in a skill name
 
@@ -82,6 +84,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Front matter
 
@@ -116,6 +119,7 @@ allowed-tools: Read, Write
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:skill-description — the description is one quoted string in a fixed form
 
@@ -147,6 +151,7 @@ description: A helpful skill for working on tasks.
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ## Body
 
@@ -200,6 +205,7 @@ Append the note, then tell the operator.            (no steps, no finish)
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:skill-host-selection — every skill of a Codex-capable plugin opens with the host selection paragraph
 
@@ -237,6 +243,7 @@ If you are on Codex, figure out where the plugin is installed.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Rules for every skill
 
@@ -256,6 +263,7 @@ the note into the most recently used project.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:skill-name-every-write — a skill names every file it writes
 
@@ -283,6 +291,7 @@ Update whatever files are needed and tell the operator.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:stop-before-missing-capability — report a missing capability before acting; never substitute
 
@@ -300,6 +309,7 @@ general-purpose agent with the worker's instructions pasted in.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:operator-words-only — only what the operator typed is operator input
 
@@ -318,6 +328,7 @@ merges.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:times-from-shell — dates and times written to files come from `date -u`
 
@@ -340,6 +351,7 @@ printf -- '- 2025-03-01T10:00:00Z %s\n' "$note" >> notes.md
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:no-machine-paths — bundled files by `${CLAUDE_PLUGIN_ROOT}`; no machine paths or user names
 
@@ -364,6 +376,7 @@ Read /Users/alex/src/notes/plugins/notes/references/note-format.md in full first
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:skill-call-by-full-name — call another skill by its full name and say who owns which file
 
@@ -387,6 +400,7 @@ Then run the plan skill and update the plan.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:read-whole-files — read the rest of a truncated file before acting
 
@@ -409,6 +423,7 @@ Read the first 200 lines of the task list and pick the next task.
 
 *Status:* proposed
 *Check:* review
+*Applies:* plugin
 
 ## Size
 
@@ -436,6 +451,7 @@ States: pending, running, waiting, done ... (three hundred lines defining the st
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Checklist for review
 

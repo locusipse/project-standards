@@ -37,6 +37,8 @@ import (
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: `require` lines in `go.mod`, then judgement: each module is
+wrapped in one `internal/` package and has a stated reason.
 
 ### go:static-build — Build static binaries by cross-compiling
 
@@ -63,6 +65,8 @@ go build ./cmd/fetcher   # cgo on, linked against this host's libc only
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: `go build` lines without `CGO_ENABLED=0` in `Makefile` and
+release scripts.
 
 ### go:errors-wrapped — Errors are values, wrapped with context
 
@@ -201,6 +205,8 @@ func main() {
 
 *Status:* proposed
 *Check:* review.
+*Detect:* judgement: every `cmd/*/main.go`.
+*Applies:* cli, test-harness
 
 ## Layout
 
@@ -242,6 +248,7 @@ fetcher/
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: `^package main$` in `**/*.go` outside `cmd/*/`.
 
 ## Style and comments
 
@@ -354,6 +361,7 @@ if err != nil {
 
 *Status:* proposed
 *Check:* review.
+*Applies:* cli, test-harness
 
 ## Build, dependencies and tooling
 
@@ -383,6 +391,7 @@ go 1.27
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: `go.mod` files with no `^toolchain go\d+\.\d+\.\d+$` line.
 
 ### go:vendor — Third-party modules are vendored
 
@@ -407,6 +416,8 @@ $ echo vendor/ >> .gitignore   # every build fetches from the network
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: directories with a `go.mod` that has a `require` line and no
+`vendor/modules.txt`.
 
 ### go:reproducible-release — Release builds are reproducible
 
@@ -507,6 +518,8 @@ go test ./...   # may print cached results
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: `go test` lines without both `-race` and `-count=1` in
+`Makefile`, `scripts/` and workflow files.
 
 ### go:table-tests — Table-driven tests with subtests and temporary directories
 
@@ -558,6 +571,8 @@ resp, err := http.Get("https://releases.example.com/latest.json")
 
 *Status:* proposed
 *Check:* review.
+*Detect:* search: `http\.(Get|Post|Head)\(|net\.Dial|net\.Lookup` in
+`**/*_test.go`, then judgement: the target is not an `httptest` server.
 
 ### go:failure-path-tests — Test the failure paths and what they leave behind
 
@@ -610,3 +625,4 @@ go run ./cmd/fetcher --version   # from the repository root only
 
 *Status:* proposed
 *Check:* review.
+*Applies:* cli, test-harness

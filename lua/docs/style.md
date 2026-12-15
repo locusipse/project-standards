@@ -30,6 +30,8 @@ end
 
 *Status:* decided
 *Check:* review (`lua:indent`).
+*Detect:* search: `\t` in `**/*.lua`, and lines indented by an odd number of
+spaces.
 
 ### lua:line-width — Lines up to 120 columns
 
@@ -55,6 +57,7 @@ local result = call("draft-" .. round, "review.draft", { topic = config().topic,
 
 *Status:* proposed
 *Check:* review (`lua:line-width`).
+*Detect:* search: `^.{121,}$` in `**/*.lua`.
 
 ### lua:quotes — Double quotes; single quotes only to avoid escaping
 
@@ -78,6 +81,8 @@ local name = 'review'
 
 *Status:* decided
 *Check:* review (`lua:quotes`).
+*Detect:* search: `'[^'\"]*'` in `**/*.lua`: a single-quoted string that holds
+no double quote.
 
 ### lua:table-braces — Spaces inside braces and after commas; long tables one field per line
 
@@ -200,6 +205,8 @@ function format(value) return tostring(value) end
 
 *Status:* decided
 *Check:* review (`lua:locals-only`).
+*Detect:* search: `^function [a-z_]|^[a-z_][a-z0-9_]* = ` in `**/*.lua`: a
+definition at column 0 with no `local`.
 
 ### lua:helpers-before-use — Define helpers before use with local function
 
@@ -332,6 +339,7 @@ local input = json.decode(workflow.input())
 
 *Status:* decided
 *Check:* review (`lua:file-header`).
+*Detect:* search: `**/*.lua` files whose first line is not a `--` comment.
 
 ### lua:function-comments — Each library function says what it returns or when it stops the run
 

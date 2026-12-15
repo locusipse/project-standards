@@ -34,6 +34,7 @@ plugins/notes/NOTES-DESIGN.md   # requirements, design and tasks in one file, no
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:spec-id-prefixes — spec IDs use fixed prefixes
 
@@ -62,6 +63,7 @@ Implements requirement 7, section 12 and file 2.1.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:stable-ids — a spec ID never changes and is never reused
 
@@ -85,6 +87,7 @@ Bad:
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:layout-entry-per-file — every plugin file has a layout entry, and its provenance line names it
 
@@ -108,6 +111,7 @@ Implements PRD-R7 (notes file) and TS-12 (capture).
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Provenance lines
 
@@ -151,6 +155,7 @@ This skill records notes.
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:provenance-follows-spec — when a spec changes, update the provenance lines it touches in the same change
 
@@ -169,6 +174,7 @@ sections.
 *Status:* decided
 *Check:* review (a spec checker can verify citations inside the spec set;
 nothing checks the plugin files' lines against it)
+*Applies:* plugin
 
 ## References
 
@@ -198,6 +204,7 @@ docs/note_format.md
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:reference-opening — a reference opens with title, "The single definition of", provenance and "Follow it whenever"
 
@@ -229,6 +236,7 @@ Some notes on how we do tasks.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:reference-single-definition — each rule is defined in one reference; others link to it
 
@@ -255,6 +263,7 @@ A task is pending, running or done ... (copied from references/state.md)
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:no-restating-references — a skill or agent never restates a reference
 
@@ -280,6 +289,7 @@ Notes use the format in references/note-format.md, which in short is
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 No size limit is set for a reference: see [DECISIONS](../DECISIONS.md).
 
@@ -310,6 +320,7 @@ Read ../../references/state.md in full first.
 
 *Status:* decided
 *Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Applies:* plugin
 
 ### plugins:cite-section-by-heading — cite a section by its heading in quotes after the path
 
@@ -331,6 +342,7 @@ See hosts.md, around line 240.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:cross-plugin-root — cite another plugin's file through a root resolved at run time
 
@@ -355,6 +367,7 @@ Read `~/.claude/plugins/notes/references/note-format.md`.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## The host contract
 
@@ -390,6 +403,7 @@ On Codex, just poll every few seconds; it should work.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Shipped scripts
 
@@ -416,6 +430,7 @@ document mentions.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:shipped-script-stdlib — a shipped script uses only the standard library and writes only to its scratch path
 
@@ -449,6 +464,7 @@ open("notes.md", "a").write(...)  # writes into the project
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:throwaway-scripts — an agent's one-step script is not added to the plugin; saved with the report when it is evidence
 
@@ -468,6 +484,7 @@ an inline script and reports only "142 IDs, all resolved".
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ## Repository documentation
 
@@ -488,6 +505,7 @@ Bad: The `search` skill ships; the architecture still lists only `capture`.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 ### plugins:status-claims-evidence — status claims name host, version and eval; current, pending and historical apart
 
@@ -516,5 +534,6 @@ Works on Claude Code and Codex.
 
 *Status:* decided
 *Check:* review
+*Applies:* plugin
 
 Everything else follows [general/documentation.md](../../general/documentation.md).
