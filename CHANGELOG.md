@@ -5,6 +5,9 @@ What changed in each release of the catalog, newest first, by rule ID
 
 ## Unreleased
 
+- Changed the proposed `std:profile-recorded` to allow centralized profiles.
+  The selector input format stays the same.
+
 ## 0.1.0
 
 The first versioned release: the catalog as it stood, plus the index.

@@ -63,10 +63,10 @@ through proposals: see [AGENTS.md](AGENTS.md#writing-a-language-guide).
 
 ## Using these standards in a repository
 
-- Copy [standards.toml](templates/standards.toml) to the repository root,
-  set the pin and component boundaries, then link it from `AGENTS.md`.
-  Use [profile queries](index/README.md#profiles) from the pinned release
-  to review requirements and proposals separately.
+- Record the catalog version and component boundaries in the configuration
+  that owns standards adoption. A workspace can manage these for all its
+  members. Use [profile queries](index/README.md#profiles) from the pinned
+  release to review requirements and proposals separately.
 - Copy configuration files (such as `.clang-format`, `.clang-tidy` and
   `Doxyfile.lint` for C++) into the repository root. They are copies: update them by copying again.
 - A repository that needs a different rule records the exception and its

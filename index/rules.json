@@ -10351,7 +10351,7 @@
       "title": "an entry names no project"
     },
     {
-      "anchor": "stdprofile-recorded--a-repository-records-its-profile-and-the-version-it-follows",
+      "anchor": "stdprofile-recorded--a-profile-records-the-catalog-version-and-component-boundaries",
       "applies": {
         "capabilities": [],
         "scopes": [],
@@ -10365,15 +10365,15 @@
       },
       "detect": {
         "kind": "judgement",
-        "text": "judgement: compare the root manifest and guide with the build targets."
+        "text": "judgement: compare the selected components with the build targets."
       },
-      "digest": "b3a07b28c1741b2256296743c008eb99637b052295e890f6e98c47cf6b9ba419",
+      "digest": "a096af5047effd829370dfa58c55d2e08fa75833d430f6dfadd222de45cb85ac",
       "file": "general/standards.md",
       "id": "std:profile-recorded",
       "since": null,
       "status": "proposed",
       "subject": "repository",
-      "title": "a repository records its profile and the version it follows"
+      "title": "a profile records the catalog version and component boundaries"
     },
     {
       "anchor": "stdrule-entry--every-rule-is-a-catalog-entry",

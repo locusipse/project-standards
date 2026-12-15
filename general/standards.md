@@ -423,12 +423,13 @@ Bad:
 *Check:* an index check (`std:rule-entry`) fails on a *Since:* or *Changed:*
 value that is not a version.
 
-### std:profile-recorded — a repository records its profile and the version it follows
+### std:profile-recorded — a profile records the catalog version and component boundaries
 
-A repository pins the catalog in a root `standards.toml`. Its guide links
-to the manifest and records exceptions with reasons. Each component names
-its path, areas, shape, scope and applicable capabilities. The
-[profile reference](../index/README.md#profiles) defines path selection.
+Record the catalog version and each component's path, areas, shape,
+scope and applicable capabilities in one place. A workspace can own the
+pin and profiles centrally. Members need no profile files or links to
+workspace configuration. A standalone project can keep its own profile.
+The [profile reference](../index/README.md#profiles) defines path selection.
 
 Why: a single pin and explicit component boundaries make the same query
 repeatable for an agent, an author and a reviewer.
@@ -452,7 +453,7 @@ component boundaries.
 
 *Status:* proposed
 *Check:* review the declared areas and capabilities against the code.
-*Detect:* judgement: compare the root manifest and guide with the build targets.
+*Detect:* judgement: compare the selected components with the build targets.
 
 ## Checking
 
