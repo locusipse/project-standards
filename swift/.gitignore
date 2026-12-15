@@ -1,0 +1,16 @@
+# The Swift entries for a repository's .gitignore (swift:gitignore). Add them to
+# the general entries, then your own build and output paths.
+
+# SwiftPM and Xcode build output
+.build/
+DerivedData/
+*.xcresult/
+
+# Per-user Xcode state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Release output
+*.xcarchive/
+*.dSYM/
