@@ -59,7 +59,9 @@ job-board-web/                     # a web application
 └── tests/flows/                   # flows run in a browser against the built app
 ```
 
-Dependencies point one way: `routes` → `domain` → `libs`
+Service dependencies run from `routes` through `domain` to `libs`.
+Browser routes compose components. Components send intents to models,
+models call the API client, and the client imports no UI code
 ([`shapes:dependency-direction`](../shapes/README.md)).
 
 Why: the same directories in every project let a reader find the route, the
@@ -96,7 +98,7 @@ is a bug nobody will look at again.
 Good:
 
 ```json
-{ "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true } }
+{ "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true, "noImplicitOverride": true, "noFallthroughCasesInSwitch": true } }
 ```
 
 Bad:
@@ -107,7 +109,8 @@ const first = rows[0].name;
 ```
 
 *Status:* proposed
-*Check:* lint (`typescript:strict`): the gate runs `tsc --noEmit`.
+*Check:* review `tsc --showConfig` for all five options and check suppression
+comments. Run `tsc --noEmit` with that configuration.
 *Detect:* search: `@ts-ignore|@ts-nocheck` in `src/**/*.{ts,tsx}`.
 
 ### typescript:no-any — no `any`; unknown data is `unknown`
@@ -220,7 +223,8 @@ store.insertJob(job);        // not awaited; a failure is lost
 
 *Status:* proposed
 *Check:* lint (`typescript:no-floating-promises`).
-*Detect:* lint: typescript-eslint `no-floating-promises`.
+*Detect:* judgement: review promise calls in `src/`. Where typescript-eslint
+is configured, run `no-floating-promises` with type information.
 
 ### typescript:named-exports — modules are ES modules with named exports
 
@@ -245,7 +249,8 @@ export default async function (ctx, id) { /* … */ }
 
 *Status:* proposed
 *Check:* review.
-*Detect:* search: `^export default` in `src/**/*.{ts,tsx}`.
+*Detect:* search: `^export default` in `src/**/*.{ts,tsx}`, then judgement:
+skip framework-required exports.
 
 ### typescript:doc-comments — every exported function and type has a TSDoc comment
 
@@ -300,7 +305,7 @@ npm install       # in CI: rewrites the lockfile with whatever is newest
 
 *Status:* proposed
 *Check:* review.
-*Detect:* search: `npm install\b|pnpm install\b(?!.*--frozen-lockfile)` in
+*Detect:* search: `rg --pcre2 'npm install\b|pnpm install\b(?!.*--frozen-lockfile)'` in
 `Makefile`, `.github/workflows/*.yml` and `scripts/`.
 
 ### typescript:platform-first — use the platform before a package
@@ -330,9 +335,11 @@ import sha256 from "tiny-sha256-helper";   // node:crypto already does this
 
 ### typescript:config-module — one module reads and validates the environment at startup
 
-One module reads the environment, parses it with a schema and exports a
+On the server one module reads the environment, parses it with a schema and exports a
 typed, frozen configuration. Nothing else reads `process.env`. A missing or
 malformed value stops startup with a message that names it.
+In the browser, validate a separate allowlist of public values at build or
+startup. Never import server configuration into the client bundle.
 
 Why: configuration read where it is used fails late, in whichever request
 first reaches it; read once, it fails before the service takes traffic.
@@ -381,7 +388,7 @@ export interface Job { id: string; state: string }
 
 *Status:* proposed
 *Check:* review.
-*Applies:* service, web-app
+*Applies:* service, web-app; capability: http-api, rpc-api, http-client
 
 ### typescript:format-lint — one formatter and one linter run as a gate
 

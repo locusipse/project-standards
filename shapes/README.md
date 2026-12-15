@@ -341,7 +341,7 @@ Append the item to ~/.config/notes.txt.
 
 ### shapes:service-health — a service reports liveness and readiness separately
 
-A service answers two questions on two endpoints: is the process alive, and
+A service exposes two independent signals to its supervisor: is the process alive, and
 can it take work now. Readiness is false until startup has finished and
 whenever a dependency it cannot work without is down. Liveness never calls a
 dependency.
@@ -395,13 +395,14 @@ src/routes/jobs.ts           # the only place the response shape is written
 *Check:* review.
 *Detect:* judgement: every service repository with no `*.openapi.*` or
 `*.proto` file under `api/`.
-*Applies:* service
+*Applies:* service; capability: http-api, rpc-api
 
-### shapes:service-stateless-process — a service keeps no state that must survive a restart
+### shapes:service-stateless-process — a service owns durable state and recovers it on restart
 
-Everything a service must remember across a restart lives in a store behind
-a first-party module. Memory holds only caches that can be rebuilt and work
-in flight that the store can show was not finished.
+Name the owner of durable state, whether an embedded store, a journal
+or an external service. A restart test interrupts work after a durable
+write and verifies recovery without loss or duplication. A stateless
+worker may rebuild caches and resume unfinished work from its store.
 
 Why: a process that can be killed and started again at any moment can be
 deployed, moved and scaled without a plan for its memory.
@@ -430,7 +431,11 @@ def enqueue(job: Job) -> None:
 
 Every request that changes state and that a client may send twice carries a
 key the client chose. The service stores the key with the result and returns
-the same result for the same key.
+the same result for the same key. Scope the key to caller, tenant and
+operation. Bind it to the request content and reject a conflicting reuse.
+Reserve the key atomically with the mutation so concurrent retries cannot
+both commit. For external effects use a durable handoff and downstream
+deduplication. Test concurrent retries and a crash before the response.
 
 Why: networks drop responses; a client that retries a write without a key
 charges, sends or creates twice.
@@ -482,7 +487,7 @@ def list_jobs(store: Store, state: str) -> list[Job]:
 *Check:* review.
 *Detect:* search: `FROM \w+` in store modules, then judgement: the statement
 has no tenant condition.
-*Applies:* service; scope: production
+*Applies:* service; capability: multi-tenant
 
 ### shapes:app-views-render-state — an app's views render state and send intents
 
@@ -749,15 +754,16 @@ Bad:
 
 ## Scopes
 
-A scope says how much the project has to withstand. It is the second thing
-a repository's profile names, after its shape
+A scope describes the operating conditions of one component
 ([`std:profile-recorded`](../general/standards.md#the-index-versions-and-profiles)).
-A rule with no scope in its *Applies:* line holds in both.
+A rule with no scope restriction holds in both when its other selectors
+match. Isolation follows tenancy even in a slice. Mark stores that hold
+irreplaceable data as production even when only the author uses them.
 
 | Scope | Name | What it is |
 |---|---|---|
 | Vertical slice | `vertical-slice` | One path through the whole product, run by its author on one machine, to prove the design. |
-| Production | `production` | Used by people other than its author, with data that must not be lost. |
+| Production | `production` | Relied on by others or responsible for data that must survive. |
 
 ### shapes:slice-one-command — a vertical slice starts with one command on one machine
 
@@ -816,7 +822,7 @@ src/main.py             # handlers, SQL and scheduling together "until it is rea
 
 ### shapes:production-recoverable — production data has a backup that has been restored
 
-A production deployment has a scheduled backup of every store, and a restore
+A production deployment has a scheduled backup of every durable store, and a restore
 that has been run from one of those backups into an empty environment. The
 guide names both commands and the date of the last restore.
 
@@ -834,7 +840,7 @@ Bad: the database provider "keeps snapshots"; nobody has tried one.
 
 *Status:* proposed
 *Check:* review.
-*Applies:* service, app; scope: production
+*Applies:* service, app, cli; scope: production; capability: persistence
 
 ### shapes:production-upgrade-path — a production release upgrades the previous one in place
 
@@ -857,4 +863,4 @@ Bad: the release notes say "delete your data directory before starting
 
 *Status:* proposed
 *Check:* review.
-*Applies:* service, app, cli; scope: production
+*Applies:* service, app, cli; scope: production; capability: persistence

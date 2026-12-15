@@ -34,7 +34,7 @@ def test_sums_counts():
 *Check:* review (`python:unittest`).
 *Detect:* search: `^(import pytest|from pytest )` in `**/*.py`.
 
-### python:test-beside-module — Unit tests sit beside the module as test_<module>.py
+### python:test-beside-module — Unit tests sit beside the module as `test_<module>.py`
 
 Put a module's unit tests beside it as `test_<module>.py`.
 

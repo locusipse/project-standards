@@ -152,7 +152,7 @@ for _, file in ipairs(all_files) do call("index-" .. file, "files.index", { file
 
 ## Activities
 
-### lua:activity-names — Activities are named <namespace>.<name>@<version>
+### lua:activity-names — Activities are named `<namespace>.<name>@<version>`
 
 Name activities `<namespace>.<name>@<version>`, such as `example.review@1`.
 The namespace is the consumer that registers the activity. Bump the version

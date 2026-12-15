@@ -127,10 +127,11 @@ final class Cache: @unchecked Sendable {   // no lock, no comment
 *Detect:* search: `@unchecked Sendable|nonisolated\(unsafe\)|@preconcurrency`
 in `**/*.swift`, then judgement: the line has no comment giving the reason.
 
-### swift:observable-models — models are `@Observable`, on the main actor, and own the state views show
+### swift:observable-models — models own view state and publish changes on the main actor
 
-State a view shows lives in an `@Observable` class isolated to the main
-actor. A view reads the model and calls its methods; it keeps `@State` only
+A model owns shared view state and publishes it on the main actor.
+The default is an `@Observable` class. A reducer-backed store can own the
+same state when a flow needs explicit transitions. A view reads the model and calls its methods; it keeps `@State` only
 for what belongs to the view alone, such as focus or a sheet being open
 ([`shapes:app-views-render-state`](../shapes/README.md)).
 
@@ -143,7 +144,7 @@ Good:
 @MainActor @Observable
 final class LibraryModel {
     private(set) var photos: [Photo] = []
-    func reload() async { photos = (try? await store.allPhotos()) ?? [] }
+    func replace(with loaded: [Photo]) { photos = loaded }
 }
 ```
 
@@ -235,10 +236,11 @@ Bad: each file follows the habits of whoever last edited it.
 *Check:* lint (`swift:format`).
 *Detect:* lint: `swift format lint --strict --recursive .`
 
-### swift:doc-comments — every public declaration has a `///` comment
+### swift:doc-comments — public comments explain contracts a signature leaves open
 
-Every `public` type, function and property of the package has a `///`
-comment that says what it does and, for a function that throws, when.
+Use `///` to document public invariants, side effects, failure conditions
+and ownership that the signature leaves open. Skip comments that merely
+repeat a name.
 
 Why: the package's public surface is what the app and the tests build
 against; a contract that is not written is guessed.
@@ -260,7 +262,7 @@ public static func open(at url: URL) throws -> LibraryStore
 *Status:* proposed
 *Check:* review.
 *Detect:* search: `^\s*public ` lines in `Packages/*/Sources/**/*.swift` not
-preceded by a `///` line.
+preceded by a `///` line, then judgement: check for an unstated contract.
 
 ### swift:logger — log through `Logger`, never `print`
 
@@ -316,6 +318,7 @@ Bad:
 *Status:* proposed
 *Check:* review.
 *Detect:* search: `branch:|from:|\.upToNext` in `**/Package.swift`.
+*Applies:* app
 
 ### swift:entitlements-minimal — each entitlement is needed and explained
 
@@ -340,11 +343,12 @@ disk access "to be safe".
 *Check:* review.
 *Applies:* app
 
-### swift:scripted-release — `make release` archives, signs and notarizes
+### swift:scripted-release — `make release` produces a signed artifact for the distribution channel
 
 `make release VERSION=<version>` builds the archive with `xcodebuild`,
-signs it, submits it with `notarytool`, staples the result and writes the
-artifact with its SHA-256
+signs it and records its SHA-256. For direct macOS distribution, submit
+the Developer ID build with `notarytool` and staple before hashing. For
+iOS or Mac App Store distribution, validate and submit the store archive
 ([`shapes:app-scripted-release`](../shapes/README.md)). Credentials come
 from the keychain or the environment, never from the repository.
 
@@ -465,6 +469,7 @@ xcodebuild test -scheme PhotoShelf || true
 
 *Status:* proposed
 *Check:* review.
+*Applies:* app
 
 ## Configurations
 

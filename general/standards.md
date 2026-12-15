@@ -42,7 +42,8 @@ Bad:
 *Status:* decided | proposed
 *Check:* review | <kind of check> (`<area>:<name>`)
 *Detect:* lint | search | judgement: …
-*Applies:* <shapes>; scope: <scopes>
+*Subject:* catalog | organization | repository | component
+*Applies:* <shapes>; scope: <scopes>; capability: <alternatives>
 *Since:* <version>
 *Changed:* <version>
 ````
@@ -56,7 +57,13 @@ Bad:
   language the rule is about. Where the rule is about prose or process and
   no snippet fits, each is one or two sentences.
 - ***Status:*** is `decided` or `proposed`. A proposed rule is reported by
-  the checks, never failed.
+  consumer checks, never failed. Invalid catalog syntax always fails,
+  including inside a proposal. This tests the entry format independently
+  of whether a consumer follows its recommendation.
+- ***Subject:*** defaults to `repository` for general areas except `shapes`,
+  and `component` for shapes and opt-in areas. Use `catalog` for the guides
+  themselves and `organization` for shared administration. Consumer queries
+  exclude both of those subjects.
 - ***Check:*** says what enforces the rule: `review`, or the kind of check
   that does, such as `lint`, `a docs check` or `a git history check`, with
   the rule's ID as the key the check prints.
@@ -92,6 +99,7 @@ Bad:
 Try to avoid catching everything; it is usually better to be specific.
 ```
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review.
 
@@ -121,6 +129,7 @@ Bad:
 Good: see `<repository>:src/cli/main.zig:1` at commit `<hash>`.
 ```
 
+*Subject:* catalog
 *Status:* decided
 *Check:* a docs check (`docs:standards-no-project`).
 
@@ -161,6 +170,7 @@ Bad:
 *Detect:* look around for files that seem to lack a module comment.
 ```
 
+*Subject:* catalog
 *Status:* proposed
 *Check:* review.
 
@@ -179,6 +189,7 @@ documentation guide says what it requires.
 
 Bad: a check fails on a rule that no guide states.
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review.
 
@@ -200,6 +211,7 @@ draft pull request per repository applies it.
 Bad: a session adds a new lint to its own repository and copies it into
 two others before proposing it here.
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review.
 
@@ -239,7 +251,7 @@ kinds:
 
 | Kind | Areas | A repository follows it |
 |---|---|---|
-| General | `agents`, `deps`, `docs`, `git`, `log`, `shapes`, `std`, `verify` | always |
+| General | `agents`, `deps`, `docs`, `git`, `log`, `shapes`, `std`, `verify` | for matching subjects |
 | Opt-in | `cpp`, `go`, `lua`, `plugins`, `python`, `shell`, `sql`, `swift`, `typescript`, `zig` | when its profile names the area |
 
 A new area is added to this table in the pull request that adds its first
@@ -260,7 +272,8 @@ Bad:
 ### database:migration-pairs — Each schema change is one versioned up and down pair
 ```
 
-*Status:* proposed
+*Subject:* catalog
+*Status:* decided
 *Check:* an index check (`std:rule-entry`) fails on an area this table lacks.
 *Detect:* lint: `make check`.
 
@@ -268,7 +281,13 @@ Bad:
 
 A rule holds for every shape and every scope unless it carries an *Applies:*
 line. The line lists the shapes the rule holds for, then, after a semicolon
-and `scope:`, the scopes. Either part may be left out.
+and `scope:`, the scopes. An optional `capability:` group lists alternatives. Omit any
+group to leave that dimension unrestricted. Match at least one name in
+each supplied group. Use each group at most once.
+
+- Capabilities are `http-api` and `rpc-api` for providers, `http-client` for
+  callers, `multi-tenant` for shared tenancy, and `persistence` for durable
+  data. Declare all that the component uses.
 
 - Shapes are the names in the [shapes table](../shapes/README.md): `cli`,
   `library`, `service`, `workflow`, `app`, `web-app`, `plugin`,
@@ -295,7 +314,8 @@ Bad:
 *Check:* review. This one is only for command-line tools, really.
 ```
 
-*Status:* proposed
+*Subject:* catalog
+*Status:* decided
 *Check:* an index check (`std:rule-entry`) fails on a shape or scope the
 tables lack.
 *Detect:* lint: `make check`.
@@ -318,7 +338,7 @@ Good:
 
 ```sh
 $ make check
-ok: 471 rules, 417 decided, 54 proposed; index is current at version 0.1.0
+ok: … at version 0.1.0
 ```
 
 Bad:
@@ -329,7 +349,8 @@ $ make check
 FAIL std:rule-index index/rules.json is stale; run `make index`
 ```
 
-*Status:* proposed
+*Subject:* catalog
+*Status:* decided
 *Check:* an index check (`std:rule-index`).
 *Detect:* lint: `make check`.
 
@@ -341,8 +362,11 @@ each release is tagged `v<version>` on the default branch with its entry in
 
 - **Patch**: wording, snippets, links; no rule asks anything new.
 - **Minor**: a rule is added, a proposed rule is decided, or a rule's
-  *Check:* or *Detect:* line changes.
-- **Major**: a decided rule is removed or now asks the opposite.
+  detection or check instructions change, or applicability narrows.
+- **Major**: a decided rule is removed, reversed, strengthened or extended
+  to more consumers, including by a default change. A breaking index format
+  change also increments `schema_version` independently. When several
+  categories apply, use the largest bump.
 
 The changelog entry names every rule added, changed or removed by its ID.
 
@@ -364,6 +388,7 @@ Bad:
 - Various Python and Lua updates.
 ```
 
+*Subject:* catalog
 *Status:* proposed
 *Check:* review; an index check (`std:rule-entry`) fails when `VERSION` is
 not a version.
@@ -393,49 +418,41 @@ Bad:
 *Status:* decided (new this month)
 ```
 
+*Subject:* catalog
 *Status:* proposed
 *Check:* an index check (`std:rule-entry`) fails on a *Since:* or *Changed:*
 value that is not a version.
 
 ### std:profile-recorded — a repository records its profile and the version it follows
 
-A repository's guide has one line that says which rules it follows: the
-catalog version, the opt-in areas it uses, its shape and its scope. A
-repository with more than one shape has one line per shape, each naming the
-directory it covers.
+A repository pins the catalog in a root `standards.toml`. Its guide links
+to the manifest and records exceptions with reasons. Each component names
+its path, areas, shape, scope and applicable capabilities. The
+[profile reference](../index/README.md#profiles) defines path selection.
 
-```markdown
-Standards: 0.1.0 · areas: python, sql · shape: cli · scope: production
-```
-
-`tools/rule_index.py --profile python,sql:cli:production` prints the IDs
-that profile follows. Which repositories are behind the current version is
-tracked outside these standards.
-
-Why: with the profile and version written down, the rules a repository owes
-are a lookup, and the rules it has not yet taken up are the difference
-between two versions of the index.
+Why: a single pin and explicit component boundaries make the same query
+repeatable for an agent, an author and a reviewer.
 
 Good:
 
-```markdown
-## Rules
+```toml
+schema_version = 1
+version = "0.1.0"
 
-Standards: 0.1.0 · areas: zig, sql · shape: cli · scope: production
+[[component]]
+path = "."
+areas = ["python", "sql"]
+shape = "cli"
+scope = "production"
+capabilities = ["persistence"]
 ```
 
-Bad:
-
-```markdown
-## Rules
-
-We follow the standards, mostly the Zig ones.
-```
+Bad: the guide says “follow the current standards” with no version or
+component boundaries.
 
 *Status:* proposed
-*Check:* review.
-*Detect:* search: guides with no line matching `^Standards: \d+\.\d+\.\d+ · `
-in `AGENTS.md`.
+*Check:* review the declared areas and capabilities against the code.
+*Detect:* judgement: compare the root manifest and guide with the build targets.
 
 ## Checking
 
@@ -455,5 +472,6 @@ and exits non-zero.
 
 Bad: a docs check rewrites the broken link in `repo-a` and commits the fix.
 
+*Subject:* catalog
 *Status:* decided
 *Check:* review of the checks themselves.

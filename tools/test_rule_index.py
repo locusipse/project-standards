@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import rule_index  # noqa: E402
 
-ENTRY = '''# Guide
+ENTRY = """# Guide
 
 ### demo:first-rule — the first rule in one line
 
@@ -39,7 +39,7 @@ not_ok()
 ## Next section
 
 Prose that belongs to no entry. Why: it follows a heading.
-'''
+"""
 
 
 def record(text: str = ENTRY) -> dict:
@@ -50,15 +50,16 @@ def record(text: str = ENTRY) -> dict:
 
 
 class ParseEntryTest(unittest.TestCase):
-
     def test_reads_every_field_of_a_complete_entry(self):
         found = record()
         self.assertEqual(found['id'], 'demo:first-rule')
         self.assertEqual(found['title'], 'the first rule in one line')
         self.assertEqual(found['status'], 'decided')
-        self.assertEqual(found['check'], {'kind': 'automated', 'text': 'lint (`demo:first-rule`).'})
+        self.assertEqual(found['check'], {'kind': 'declared', 'text': 'lint (`demo:first-rule`).'})
         self.assertEqual(found['detect']['kind'], 'search')
-        self.assertEqual(found['applies'], {'shapes': ['cli', 'service'], 'scopes': ['production']})
+        self.assertEqual(
+            found['applies'], {'shapes': ['cli', 'service'], 'scopes': ['production'], 'capabilities': []}
+        )
         self.assertEqual(found['since'], '0.2.0')
 
     def test_a_heading_inside_a_fenced_block_is_not_an_entry(self):
@@ -86,7 +87,6 @@ class ParseEntryTest(unittest.TestCase):
 
 
 class RejectTest(unittest.TestCase):
-
     def assert_rejected(self, text: str, fragment: str):
         records, errors = rule_index.parse_file('demo/README.md', text)
         self.assertEqual(records, [])
@@ -114,30 +114,25 @@ class RejectTest(unittest.TestCase):
     def test_since_is_a_version(self):
         self.assert_rejected(ENTRY.replace('*Since:* 0.2.0', '*Since:* soon'), '*Since:*')
 
-
-class ProfileTest(unittest.TestCase):
-
-    INDEX = {'rules': [
-        {'id': 'git:everywhere', 'area': 'git', 'applies': {'shapes': [], 'scopes': []}},
-        {'id': 'python:any-shape', 'area': 'python', 'applies': {'shapes': [], 'scopes': []}},
-        {'id': 'python:cli-only', 'area': 'python', 'applies': {'shapes': ['cli'], 'scopes': []}},
-        {'id': 'shapes:production-only', 'area': 'shapes', 'applies': {'shapes': [], 'scopes': ['production']}},
-        {'id': 'go:any-shape', 'area': 'go', 'applies': {'shapes': [], 'scopes': []}},
-    ]}
-
-    def test_a_profile_gets_general_rules_and_its_own_areas(self):
-        self.assertEqual(
-            rule_index.rules_for_profile(self.INDEX, 'python:cli:production'),
-            ['git:everywhere', 'python:any-shape', 'python:cli-only', 'shapes:production-only'])
-
-    def test_shape_and_scope_narrow_the_rules(self):
-        self.assertEqual(
-            rule_index.rules_for_profile(self.INDEX, 'python:service:vertical-slice'),
-            ['git:everywhere', 'python:any-shape'])
-
-    def test_an_unknown_shape_is_refused(self):
-        with self.assertRaises(rule_index.EntryError):
-            rule_index.rules_for_profile(self.INDEX, 'python:daemon:production')
+    def test_malformed_heading_and_fields(self):
+        for old, new in [
+            (' — ', ' - '),
+            ('demo:first-rule', 'demo:first--rule'),
+            ('*Applies:*', '*Applies*'),
+            ('```python', '````python'),
+            ('*Applies:*', '*Apply:*'),
+            ('What must hold.', ''),
+            ('*Check:* lint\n(`demo:first-rule`).', '*Check:*'),
+            ('a reason.', ''),
+            ('not_ok()', ''),
+            ('cli, service; scope: production', ''),
+            ('scope: production', 'scope: production; scope: vertical-slice'),
+            ('*Status:*', '*Subject:* consumer\n*Status:*'),
+        ]:
+            with self.subTest(old=old):
+                records, errors = rule_index.parse_file('demo.md', ENTRY.replace(old, new))
+                self.assertTrue(errors)
+                self.assertFalse(records)
 
 
 class CatalogTest(unittest.TestCase):

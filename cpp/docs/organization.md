@@ -142,6 +142,7 @@ auto main(int argc, char** argv) -> int {
 
 *Status:* decided
 *Check:* review.
+*Applies:* cli, service, test-harness
 
 ### cpp:test-placement — unit tests sit beside the code; integration scenarios sit at the root
 

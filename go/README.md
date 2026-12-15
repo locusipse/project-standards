@@ -67,6 +67,7 @@ go build ./cmd/fetcher   # cgo on, linked against this host's libc only
 *Check:* review.
 *Detect:* search: `go build` lines without `CGO_ENABLED=0` in `Makefile` and
 release scripts.
+*Applies:* cli, test-harness, service
 
 ### go:errors-wrapped — Errors are values, wrapped with context
 
@@ -441,6 +442,7 @@ go build -o dist/fetcher ./cmd/fetcher   # embeds local paths, no version
 
 *Status:* proposed
 *Check:* review.
+*Applies:* cli, test-harness, service
 
 ### go:gate — One target runs the whole gate
 

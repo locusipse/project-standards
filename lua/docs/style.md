@@ -141,7 +141,7 @@ workflow.complete(json.encode({ outcome = "ok",
 
 ## Naming
 
-### lua:naming — snake_case for everything; method tables named <thing>_methods; _ for unused values
+### lua:naming — snake_case for everything; method tables named `<thing>_methods`; _ for unused values
 
 | Kind | Convention | Example |
 |---|---|---|

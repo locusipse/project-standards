@@ -11,9 +11,11 @@ The first versioned release: the catalog as it stood, plus the index.
 
 - Added the generated index, `index/rules.json`, with `make index`,
   `make check` and `make test`.
-- Added the optional *Applies:*, *Since:* and *Changed:* lines to the rule
+- Added the optional *Subject:*, *Applies:*, *Since:* and *Changed:* lines to the rule
   entry.
-- Added, proposed: `std:areas`, `std:applies-line`, `std:rule-index`,
+- Added and decided `std:areas`, `std:applies-line` and `std:rule-index`.
+- Added TOML component profiles, status selection and release comparisons.
+- Added, proposed:
   `std:versions`, `std:since-line`, `std:profile-recorded`.
 - Added the `web-app` shape, names for every shape, and the `vertical-slice`
   and `production` scopes.
@@ -27,8 +29,38 @@ The first versioned release: the catalog as it stood, plus the index.
   `shapes:web-app-accessible`, `shapes:slice-one-command`,
   `shapes:slice-same-boundaries`, `shapes:production-recoverable`,
   `shapes:production-upgrade-path`.
-- Added the Swift guide: 16 `swift:` rules, all proposed.
-- Added to the TypeScript guide: 16 `typescript:` rules, all proposed.
+- Added, proposed in swift: `swift:core-package`,
+  `swift:doc-comments`,
+  `swift:entitlements-minimal`,
+  `swift:format`,
+  `swift:gate`,
+  `swift:gitignore`,
+  `swift:layout`,
+  `swift:logger`,
+  `swift:no-force`,
+  `swift:observable-models`,
+  `swift:pinned-packages`,
+  `swift:scripted-release`,
+  `swift:strict-concurrency`,
+  `swift:swift-testing`,
+  `swift:typed-errors`,
+  `swift:ui-flow-tests`.
+- Added, proposed in typescript: `typescript:config-module`,
+  `typescript:doc-comments`,
+  `typescript:flow-tests`,
+  `typescript:format-lint`,
+  `typescript:gate`,
+  `typescript:generated-api-types`,
+  `typescript:layout`,
+  `typescript:named-exports`,
+  `typescript:no-any`,
+  `typescript:no-floating-promises`,
+  `typescript:parse-at-boundary`,
+  `typescript:pinned-toolchain`,
+  `typescript:platform-first`,
+  `typescript:strict`,
+  `typescript:tests-beside`,
+  `typescript:throw-errors`.
 - Added *Detect:* lines to 46 Python, shell, Lua and Go rules, and
   *Applies:* lines to the command-line, workflow, plugin and shape-specific
   rules. No decided rule asks anything new.

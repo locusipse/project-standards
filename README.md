@@ -42,9 +42,9 @@ public, its CONTRIBUTING from [templates/CONTRIBUTING.md](templates/CONTRIBUTING
 | Agent guides (`AGENTS.md`) | [general/agent-guides.md](general/agent-guides.md) | Written |
 | Setting, applying and checking standards; the rule entry | [general/standards.md](general/standards.md) | Written |
 | Project shapes and scopes | [shapes/README.md](shapes/README.md) | Written; service, app, web application and scope rules proposed |
-| The rule index, versions, areas and profiles | [general/standards.md](general/standards.md#the-index-versions-and-profiles), [index/README.md](index/README.md) | Written; proposed |
+| The rule index, versions, areas and profiles | [general/standards.md](general/standards.md#the-index-versions-and-profiles), [index/README.md](index/README.md) | Catalog integrity decided, consumer adoption proposed |
 | C++ | [cpp/README.md](cpp/README.md) | Written |
-| Go | [go/README.md](go/README.md) | Initial, written before any Go code; every rule proposed |
+| Go | [go/README.md](go/README.md) | Initial, all but `go:gitignore` proposed |
 | Lua | [lua/README.md](lua/README.md) | Written; [open decisions](lua/DECISIONS.md) |
 | Python | [python/README.md](python/README.md) | Written; [open decisions](python/DECISIONS.md) |
 | Shell | [shell/README.md](shell/README.md) | Written |
@@ -63,11 +63,10 @@ through proposals: see [AGENTS.md](AGENTS.md#writing-a-language-guide).
 
 ## Using these standards in a repository
 
-- Link to the guides on `main` from the repository's `AGENTS.md`, and record
-  there the version, areas, shape and scope the repository follows
-  ([`std:profile-recorded`](general/standards.md#the-index-versions-and-profiles)).
-  `tools/rule_index.py --profile <areas>:<shape>:<scope>` prints that
-  profile's rules.
+- Copy [standards.toml](templates/standards.toml) to the repository root,
+  set the pin and component boundaries, then link it from `AGENTS.md`.
+  Use [profile queries](index/README.md#profiles) from the pinned release
+  to review requirements and proposals separately.
 - Copy configuration files (such as `.clang-format`, `.clang-tidy` and
   `Doxyfile.lint` for C++) into the repository root. They are copies: update them by copying again.
 - A repository that needs a different rule records the exception and its

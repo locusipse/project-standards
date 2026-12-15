@@ -513,6 +513,7 @@ website         code  public
 Bad: one check reads public repositories from a script, another from a
 README table.
 
+*Subject:* organization
 *Status:* decided
 *Check:* review.
 
@@ -1135,6 +1136,7 @@ Bad:
 service/CODE_OF_CONDUCT.md   # a copy, edited
 ```
 
+*Subject:* organization
 *Status:* decided
 *Check:* a docs check fails when `.github` lacks either file and reports a repository's own copy (`docs:community`). Whether a copy adds anything is review.
 

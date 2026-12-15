@@ -318,7 +318,7 @@ import tally  # noqa
 
 *Status:* decided
 *Check:* review (`python:noqa-with-code`).
-*Detect:* search: `# noqa(?!: ?[A-Z]+[0-9]+)` in `**/*.py`.
+*Detect:* search: `rg --pcre2 "# noqa(?!: ?[A-Z]+[0-9]+)"` in `**/*.py`.
 
 ### python:no-dead-comments — No commented-out code, banners or restating comments
 

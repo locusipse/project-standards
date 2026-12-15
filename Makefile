@@ -1,3 +1,4 @@
+BASE ?= HEAD
 # Targets for the rule index (std:rule-index). The guides need no build;
 # these only rebuild and check index/rules.json.
 
@@ -12,7 +13,7 @@ index:
 	@tools/rule_index.py
 
 check:
-	@tools/rule_index.py --check
+	@tools/rule_index.py --check --base "$(BASE)"
 
 test:
 	@out=$$(python3 -m unittest discover -s tools -p 'test_*.py' 2>&1); status=$$?; echo "$$out"; \
