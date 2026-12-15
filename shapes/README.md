@@ -6,16 +6,19 @@ file names. A repository can contain more than one shape (a database library
 with a command-line tool on top of it). The rules below hold in every
 language.
 
-| Shape | What it is | Example | Layout |
-|---|---|---|---|
-| Command-line tool | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | A command-line tool that manages a local database | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs). Go: [layout](../go/README.md#layout) |
-| Library | Reusable code with no product rules in it, consumed by other targets or repositories. | A library that parses and validates configuration files | C++: [`src/libs/<library>/`](../cpp/docs/organization.md#where-code-belongs) |
-| Service | A long-running process: start up, serve requests or events, shut down cleanly. | A daemon that runs scheduled jobs and serves their status | C++: [`src/services/<service>/`](../cpp/docs/organization.md#where-code-belongs) |
-| Workflow | A Lua script a durable workflow engine runs and replays: steps, activity calls, a result. | A workflow that reserves stock, charges a card and books shipping | Lua: [layouts](../lua/README.md#layout) |
-| Desktop or mobile app | A program with a user interface and its own lifecycle. | A photo library app for macOS | Swift guide to write |
-| Agent plugin | Skills, agents, references and manifests for Claude Code or Codex. No compiled code. | A plugin whose skills record and list work in progress | [Plugins](../plugins/README.md) |
-| Test harness | A program whose product is test runs and their evidence. | A runner that drives a program in a virtual terminal from scenario files | Command-line tool layout, with scenarios as data ([Lua](../lua/README.md#layout)) |
+| Shape | Name | What it is | Example | Layout |
+|---|---|---|---|---|
+| Command-line tool | `cli` | A program run from a terminal or a script: parse arguments, call into the domain, print, exit with a code. | A command-line tool that manages a local database | C++: [`src/cmds/<command>/`](../cpp/docs/organization.md#where-code-belongs). Python: [layouts](../python/README.md). Zig: [CLI programs](../zig/README.md#command-line-programs). Go: [layout](../go/README.md#layout) |
+| Library | `library` | Reusable code with no product rules in it, consumed by other targets or repositories. | A library that parses and validates configuration files | C++: [`src/libs/<library>/`](../cpp/docs/organization.md#where-code-belongs) |
+| Service | `service` | A long-running process: start up, serve requests or events, shut down cleanly. | A daemon that runs scheduled jobs and serves their status | C++: [`src/services/<service>/`](../cpp/docs/organization.md#where-code-belongs). TypeScript: [layout](../typescript/README.md#layout) |
+| Workflow | `workflow` | A Lua script a durable workflow engine runs and replays: steps, activity calls, a result. | A workflow that reserves stock, charges a card and books shipping | Lua: [layouts](../lua/README.md#layout) |
+| Desktop or mobile app | `app` | A program with a user interface and its own lifecycle. | A photo library app for macOS | Swift: [layout](../swift/README.md#layout) |
+| Web application | `web-app` | A client that runs in a browser and talks to a service over its API. | A browser dashboard that lists scheduled jobs and their status | TypeScript: [layout](../typescript/README.md#layout) |
+| Agent plugin | `plugin` | Skills, agents, references and manifests for Claude Code or Codex. No compiled code. | A plugin whose skills record and list work in progress | [Plugins](../plugins/README.md) |
+| Test harness | `test-harness` | A program whose product is test runs and their evidence. | A runner that drives a program in a virtual terminal from scenario files | Command-line tool layout, with scenarios as data ([Lua](../lua/README.md#layout)) |
 
+The Name column is what a rule's *Applies:* line and a repository's profile
+use ([`std:applies-line`](../general/standards.md#the-index-versions-and-profiles)).
 Scripts that glue these together follow the [shell guide](../shell/README.md).
 
 ## Rules for every shape
@@ -245,6 +248,7 @@ Error: no such job! Done.      # printed to stdout, exit code 0
 
 *Status:* proposed
 *Check:* review.
+*Applies:* cli, test-harness
 
 ### shapes:library-contracts — a library documents its exports and returns failures
 
@@ -270,6 +274,7 @@ Config parse_config(std::string_view text);  // aborts on bad input
 
 *Status:* decided
 *Check:* review.
+*Applies:* library
 
 ### shapes:service-lifecycle — a service's lifecycle is explicit and its config is named
 
@@ -298,6 +303,7 @@ threading.Thread(target=serve, args=(port,), daemon=True).start()
 
 *Status:* proposed
 *Check:* review.
+*Applies:* service
 
 ### shapes:plugin-specs — an agent plugin's specs are the source of truth
 
@@ -331,3 +337,524 @@ Append the item to ~/.config/notes.txt.
 
 *Status:* decided
 *Check:* review.
+*Applies:* plugin
+
+### shapes:service-health — a service reports liveness and readiness separately
+
+A service answers two questions on two endpoints: is the process alive, and
+can it take work now. Readiness is false until startup has finished and
+whenever a dependency it cannot work without is down. Liveness never calls a
+dependency.
+
+Why: a supervisor that sees one combined answer restarts a healthy process
+because its database is slow, or sends traffic to one that is still
+starting.
+
+Good:
+
+```text
+GET /livez    200 as soon as the process serves
+GET /readyz   503 until migrations ran and the store answers, then 200
+```
+
+Bad:
+
+```text
+GET /health   200 whenever the process is up, whatever its store does
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* service
+
+### shapes:service-api-schema — a service's API is a committed schema, and the code is checked against it
+
+The requests and responses a service accepts are described in a schema file
+in the repository: OpenAPI for HTTP, a `.proto` file for RPC. Handlers and
+clients are generated from it, or a test fails when a handler differs from
+it. A change to the API changes the schema in the same commit.
+
+Why: a schema is the one description every client can build against; an API
+that exists only in handler code is discovered by reading it or by breaking.
+
+Good:
+
+```text
+api/jobs.openapi.yaml        # the contract
+src/api/generated/           # types generated from it, not edited
+tests/api/contract_test.ts   # fails when a route or shape differs
+```
+
+Bad:
+
+```text
+src/routes/jobs.ts           # the only place the response shape is written
+```
+
+*Status:* proposed
+*Check:* review.
+*Detect:* judgement: every service repository with no `*.openapi.*` or
+`*.proto` file under `api/`.
+*Applies:* service
+
+### shapes:service-stateless-process — a service keeps no state that must survive a restart
+
+Everything a service must remember across a restart lives in a store behind
+a first-party module. Memory holds only caches that can be rebuilt and work
+in flight that the store can show was not finished.
+
+Why: a process that can be killed and started again at any moment can be
+deployed, moved and scaled without a plan for its memory.
+
+Good:
+
+```python
+def enqueue(ctx: Context, job: Job) -> JobId:
+    return ctx.store.insert_job(job)      # survives a restart
+```
+
+Bad:
+
+```python
+PENDING: list[Job] = []                   # lost when the process stops
+
+def enqueue(job: Job) -> None:
+    PENDING.append(job)
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* service
+
+### shapes:service-idempotent-writes — a request that may be retried carries an idempotency key
+
+Every request that changes state and that a client may send twice carries a
+key the client chose. The service stores the key with the result and returns
+the same result for the same key.
+
+Why: networks drop responses; a client that retries a write without a key
+charges, sends or creates twice.
+
+Good:
+
+```text
+POST /jobs   Idempotency-Key: 7f3a…   -> 201 {"id": "42"}
+POST /jobs   Idempotency-Key: 7f3a…   -> 201 {"id": "42"}   (same job)
+```
+
+Bad:
+
+```text
+POST /jobs   -> 201 {"id": "42"}
+POST /jobs   -> 201 {"id": "43"}      (the retry made a second job)
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* service; scope: production
+
+### shapes:service-tenant-explicit — a multi-tenant service passes the tenant to every query
+
+In a service that holds more than one customer's data, the tenant is a
+required argument of every store function and part of every query's
+condition. No query reads the tenant from ambient state, and none can be
+written without it.
+
+Why: a query that forgets a filter leaks one customer's data to another; a
+signature that requires the tenant makes the omission a compile or review
+error instead of an incident.
+
+Good:
+
+```python
+def list_jobs(store: Store, tenant: TenantId, state: str) -> list[Job]:
+    return store.query("SELECT … FROM jobs WHERE tenant_id = ? AND state = ?", tenant, state)
+```
+
+Bad:
+
+```python
+def list_jobs(store: Store, state: str) -> list[Job]:
+    return store.query("SELECT … FROM jobs WHERE state = ?", state)
+```
+
+*Status:* proposed
+*Check:* review.
+*Detect:* search: `FROM \w+` in store modules, then judgement: the statement
+has no tenant condition.
+*Applies:* service; scope: production
+
+### shapes:app-views-render-state — an app's views render state and send intents
+
+A view draws the state it is given and reports what the user did. It holds
+no product rule, opens no file, and makes no network call. State changes
+happen in a model the view observes, and effects in domain code the model
+calls.
+
+Why: behaviour inside a view can be tested only by driving the interface,
+and is repeated by the next view that needs it.
+
+Good:
+
+```swift
+struct LibraryView: View {
+    let model: LibraryModel
+    var body: some View {
+        List(model.photos) { PhotoRow(photo: $0) }
+            .refreshable { await model.reload() }
+    }
+}
+```
+
+Bad:
+
+```swift
+struct LibraryView: View {
+    @State private var photos: [Photo] = []
+    var body: some View {
+        List(photos) { PhotoRow(photo: $0) }
+            .task { photos = try! JSONDecoder().decode([Photo].self, from: Data(contentsOf: indexURL)) }
+    }
+}
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* app, web-app
+
+### shapes:app-one-state-owner — each piece of app state has one owner
+
+Each piece of state that outlives a view has one model that owns it. Other
+views read it from that model and ask it to change; none keeps a copy that
+can go stale.
+
+Why: two copies of the same state disagree as soon as one of them is
+changed, and the interface then shows both.
+
+Good:
+
+```swift
+@Observable final class SelectionModel { var selected: Photo.ID? }
+// the grid and the inspector both read the one SelectionModel
+```
+
+Bad:
+
+```swift
+// GridView keeps `@State var selected`, InspectorView keeps its own,
+// and a notification tries to keep them equal
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* app, web-app
+
+### shapes:app-data-behind-store — an app reads and writes its data through one store module
+
+Files, databases and preferences are reached through a first-party store
+module with typed functions. The format on disk has a version, and opening
+older data migrates it or refuses it with a message.
+
+Why: an app is updated in place over the user's existing data; a format that
+any view can write, and no version says how to read, is lost on the first
+change.
+
+Good:
+
+```swift
+let library = try LibraryStore.open(at: url)   // migrates version 2 to 3, or throws
+try library.rename(photo.id, to: name)
+```
+
+Bad:
+
+```swift
+UserDefaults.standard.set(try JSONEncoder().encode(photos), forKey: "photos")
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* app
+
+### shapes:app-permission-at-use — an app asks for a permission when the user reaches the feature that needs it
+
+A permission the operating system guards is requested at the moment the user
+uses the feature, with a sentence that says what it is for. The feature
+works, or says plainly what is unavailable, when the answer is no.
+
+Why: a wall of permission prompts at first launch is refused; a refusal the
+app did not plan for leaves a blank screen.
+
+Good: the app asks for the photo library when the user presses Import, and
+shows "Allow access in Settings to import" if it is refused.
+
+Bad: the app asks for photos, the camera, contacts and notifications before
+its first window appears, and crashes on Import when photos were refused.
+
+*Status:* proposed
+*Check:* review.
+*Applies:* app
+
+### shapes:app-flow-tests — an app's main flows are tested by launching the built app
+
+Each flow a user would call the app's purpose has a test that launches the
+built app, drives the interface and asserts on what it shows or stores. The
+gate runs them, and fails when none was found.
+
+Why: views, models and the store can each pass their unit tests and still
+not be wired together.
+
+Good:
+
+```text
+UITests/ImportFlowTests.swift   # launches the app, imports a folder, asserts 3 rows
+```
+
+Bad: only model unit tests exist; nothing ever starts the app before a
+release.
+
+*Status:* proposed
+*Check:* review.
+*Applies:* app, web-app
+
+### shapes:app-scripted-release — an app's release is one scripted command
+
+One command builds the release, signs it, has the platform notarize or
+review it where that applies, and writes the artifact with its checksum.
+Nothing in it is done by hand in an IDE.
+
+Why: a release made by clicking cannot be repeated, reviewed or run by
+anyone else.
+
+Good:
+
+```sh
+make release VERSION=1.4.0      # archive, sign, notarize, staple, checksum
+```
+
+Bad: the release notes say "Product → Archive, then Distribute App, pick
+the Developer ID certificate".
+
+*Status:* proposed
+*Check:* review.
+*Applies:* app; scope: production
+
+### shapes:web-app-one-api-client — a web application calls its service through one typed client module
+
+Browser code reaches the service through one first-party client module whose
+types come from the service's schema
+([`shapes:service-api-schema`](#shapesservice-api-schema--a-services-api-is-a-committed-schema-and-the-code-is-checked-against-it)).
+No component calls `fetch` or builds a URL itself.
+
+Why: one module is one place to handle authentication, errors and retries,
+and generated types make a server change a compile error in the client.
+
+Good:
+
+```ts
+const jobs = await api.jobs.list({ state: "running" });
+```
+
+Bad:
+
+```ts
+const res = await fetch(`/api/jobs?state=${state}`);
+const jobs = (await res.json()) as any[];
+```
+
+*Status:* proposed
+*Check:* review.
+*Detect:* search: `\bfetch\(` in `src/**/*.{ts,tsx}` outside `src/api/`.
+*Applies:* web-app
+
+### shapes:web-app-no-secrets — nothing sent to a browser is secret
+
+Every value in a web application's bundle, its configuration and its
+responses to an unauthenticated request is treated as public. Keys that
+grant access stay on the server, and the browser reaches what they protect
+through the service.
+
+Why: anything a browser downloads can be read by whoever uses it.
+
+Good:
+
+```ts
+// server only
+const payments = new PaymentsClient(process.env.PAYMENTS_SECRET_KEY);
+```
+
+Bad:
+
+```ts
+// shipped in the bundle
+const payments = new PaymentsClient(import.meta.env.VITE_PAYMENTS_SECRET_KEY);
+```
+
+*Status:* proposed
+*Check:* review.
+*Detect:* search: `(SECRET|PRIVATE|TOKEN|PASSWORD)` in names read through the
+bundler's public environment prefix.
+*Applies:* web-app
+
+### shapes:web-app-url-is-state — a view a user can return to has a URL
+
+Every screen, and every filter, tab or selection a user would expect to
+survive a reload or to send to someone, is in the URL. Reloading the page
+shows the same thing.
+
+Why: a view that exists only in memory cannot be linked, bookmarked or
+restored after a reload.
+
+Good:
+
+```text
+/jobs?state=running&page=2      # reload shows the same list
+```
+
+Bad:
+
+```text
+/app                            # every screen; reload returns to the start
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* web-app
+
+### shapes:web-app-accessible — interactive elements are reachable by keyboard and named
+
+Every control can be reached and used with the keyboard and has a name a
+screen reader announces. The gate runs an automated accessibility check on
+the main views and fails on a violation.
+
+Why: an element only a mouse can use shuts out keyboard and screen-reader
+users, and automated checks catch the common cases before review.
+
+Good:
+
+```tsx
+<button type="button" aria-label="Cancel job 42" onClick={cancel}><CloseIcon /></button>
+```
+
+Bad:
+
+```tsx
+<div className="icon" onClick={cancel}><CloseIcon /></div>
+```
+
+*Status:* proposed
+*Check:* review.
+*Detect:* search: `<(div|span)[^>]*onClick` in `src/**/*.tsx`.
+*Applies:* web-app
+
+## Scopes
+
+A scope says how much the project has to withstand. It is the second thing
+a repository's profile names, after its shape
+([`std:profile-recorded`](../general/standards.md#the-index-versions-and-profiles)).
+A rule with no scope in its *Applies:* line holds in both.
+
+| Scope | Name | What it is |
+|---|---|---|
+| Vertical slice | `vertical-slice` | One path through the whole product, run by its author on one machine, to prove the design. |
+| Production | `production` | Used by people other than its author, with data that must not be lost. |
+
+### shapes:slice-one-command — a vertical slice starts with one command on one machine
+
+A vertical slice runs as one process, or one command that starts its few
+processes, with an embedded store and no service to provision first. A fresh
+clone reaches a running product with that command.
+
+Why: a slice exists to be run and changed quickly; every external service it
+needs is a reason it is not run.
+
+Good:
+
+```sh
+make run        # builds, creates ./data/app.db, serves on localhost
+```
+
+Bad:
+
+```sh
+# README: first create a cloud project, a managed database and a queue,
+# then export eleven variables
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* service, app, web-app; scope: vertical-slice
+
+### shapes:slice-same-boundaries — a vertical slice keeps the module boundaries production will have
+
+A slice has the same layers and the same dependency direction as the
+production design
+([`shapes:dependency-direction`](#shapesdependency-direction--dependencies-point-one-way)):
+entry points, domain, and the store, clock, queue and outside services each
+behind its own first-party module. Only what is behind those modules is
+simpler, such as an embedded database where production has a server.
+
+Why: moving a slice to production then replaces what is behind a module
+instead of restructuring the code that calls it.
+
+Good:
+
+```text
+src/domain/jobs/        # the same in both scopes
+src/libs/store/         # SQLite file now; a database server later, same functions
+```
+
+Bad:
+
+```text
+src/main.py             # handlers, SQL and scheduling together "until it is real"
+```
+
+*Status:* proposed
+*Check:* review.
+*Applies:* scope: vertical-slice
+
+### shapes:production-recoverable — production data has a backup that has been restored
+
+A production deployment has a scheduled backup of every store, and a restore
+that has been run from one of those backups into an empty environment. The
+guide names both commands and the date of the last restore.
+
+Why: a backup nobody has restored is a guess; the first restore should not
+be the one after data was lost.
+
+Good:
+
+```sh
+make backup                      # nightly, to off-machine storage
+make restore FROM=2026-03-01     # last run on 2026-03-02 into staging
+```
+
+Bad: the database provider "keeps snapshots"; nobody has tried one.
+
+*Status:* proposed
+*Check:* review.
+*Applies:* service, app; scope: production
+
+### shapes:production-upgrade-path — a production release upgrades the previous one in place
+
+Every production release starts from the data and configuration the
+previous release left and brings them forward by itself: schema changes are
+migrations ([SQL migrations](../general/sql-migrations.md)), and a test
+upgrades a copy of the previous release's data before the release ships.
+
+Why: users and operators have the previous version's data; a release that
+only works on an empty store works for nobody who already uses it.
+
+Good:
+
+```text
+tests/upgrade/test_from_previous_release.py   # opens 1.3 data with 1.4, asserts it reads
+```
+
+Bad: the release notes say "delete your data directory before starting
+1.4".
+
+*Status:* proposed
+*Check:* review.
+*Applies:* service, app, cli; scope: production
