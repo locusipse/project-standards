@@ -8,15 +8,20 @@ The generator includes new, unignored Markdown. Stage those guides too.
 
 ## Profiles
 
-Copy [standards.toml](../templates/standards.toml) to the consumer root.
-For one component keep only the first table and set its path to `.`.
-Link the manifest from the consumer guide and record exceptions there.
+The [TOML example](../templates/standards.toml) describes the selector input
+for one repository. A workspace may keep one shared pin and supply the
+components of each member from its own configuration. It can pass a
+temporary manifest to the CLI without changing or cloning that member.
+Paths are relative to the logical repository root regardless of where the
+manifest lives. For a single component, keep the first table and use
+`.` as the path. A standalone user can pass any local manifest path.
+
 Use a checkout of the pinned release. A different catalog version fails
 validation. Profile queries read the checkout, including local edits.
 
 ```sh
-tools/rule_index.py --manifest ../consumer/standards.toml
-tools/rule_index.py --manifest ../consumer/standards.toml --path web/src/page.ts --json
+tools/rule_index.py --manifest templates/standards.toml
+tools/rule_index.py --manifest templates/standards.toml --path web/src/page.ts --json
 tools/rule_index.py --profile python,sql:cli:production --status decided
 tools/rule_index.py --profile typescript:service:vertical-slice --capability multi-tenant --status proposed
 ```
