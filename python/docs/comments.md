@@ -33,21 +33,26 @@ not a string literal.
 
 ### python:docstring-cites-spec — A module names the spec section or task it implements
 
-Name the spec section or task the module implements, by its identifier.
+Name the spec section or task the module implements by a path or link its
+reader can open
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
+Where the spec is not in the repository or in a place at least as visible,
+say in words what the module does for it instead of citing an identifier.
 
-Why: the identifier links the code to the requirement it serves, so either
-can be found from the other.
+Why: the link ties the code to the requirement it serves, so either can be
+found from the other; an identifier the reader cannot open ties it to
+nothing.
 
 Good:
 
 ```python
-"""Selection of the input project and its evidence (TS-4.2)."""
+"""Selection of the input project and its evidence (docs/spec.md#selection)."""
 ```
 
 Bad:
 
 ```python
-"""Selection logic, see the spec."""
+"""Selection logic (TS-4.2)."""
 ```
 
 *Status:* decided
@@ -273,6 +278,10 @@ def find(rows: List[Dict], sku: str) -> Optional[Dict]:
 `**/*.py`.
 
 ## Comments
+
+A comment, a docstring or a test name cites a decision, spec section or task
+only where its reader can open it
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
 
 ### python:why-comments — A comment explains why, in one line above the statement
 

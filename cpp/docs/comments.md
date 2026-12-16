@@ -3,7 +3,9 @@
 Document the contract a caller relies on and the reasoning a maintainer cannot
 recover from the code alone. Doxygen describes APIs; ordinary comments explain
 implementation decisions; `docs/` describes architecture, workflows, and
-operation.
+operation. A comment, a user-visible string or a test name cites a decision,
+spec section, requirement or task only where its reader can open it
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
 
 ## Comment forms
 
@@ -279,9 +281,9 @@ publish(value);
 ### cpp:workaround-comments — workarounds and TODOs name their cause and their exit; obsolete comments go
 
 For a workaround, name the affected dependency or condition, link the issue
-or recorded evidence where available, and state what would permit removal.
+or recorded evidence where its reader can open it, and state what would permit removal.
 For unfinished work, use a specific `TODO` tied to a tracked issue or
-decision and describe the remaining action. Do not use comments to imply
+decision the reader can open and describe the remaining action. Do not use comments to imply
 that missing behavior already works. Remove obsolete comments and dead code
 when changing an implementation; version control preserves history.
 

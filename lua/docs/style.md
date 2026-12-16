@@ -386,20 +386,25 @@ Bad: a 600-line library with no section breaks.
 
 ### lua:cite-specs — Cite the spec, ADR or design section a non-obvious step implements
 
-Cite the spec, ADR or design section a non-obvious step implements.
+Cite the spec, ADR or design section a non-obvious step implements, by a
+path or link its reader can open, and give the reason in words
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
+Where the document is not one the reader can open, the reason alone stays.
 
-Why: the citation says why the step exists and where to check it.
+Why: the citation says why the step exists and where to check it; a section
+number the reader cannot open says neither.
 
 Good:
 
 ```lua
--- One stop per run, so the outcome is recorded once (design 3.5).
+-- One stop per run, so the outcome is recorded once
+-- (docs/design.md#stopping-a-run).
 ```
 
 Bad:
 
 ```lua
--- important, don't change
+-- important, don't change (design 3.5)
 ```
 
 *Status:* decided

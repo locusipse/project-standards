@@ -26,7 +26,7 @@ stays as it is. Name the spec sections, requirements and ADRs it touches.
 ## Decisions for the owner
 
 <!--
-Each decision has an ID (D1, D2, …), its options, a recommendation and what
+Each decision has an ID (D1, D2 and so on), its options, a recommendation and what
 each option costs. Write "None" when nothing is open. When the owner answers,
 record the answer and its date in the same place, under the decision.
 -->

@@ -5,7 +5,10 @@ its own documentation generator, autodoc. It reads `//!` and `///` comments
 and needs nothing else, so the contract lives in the source next to what it
 describes. No linter checks these comments yet, so review enforces this
 page. Its general rules match the [C++](../../cpp/docs/comments.md) and
-[Python](../../python/docs/comments.md) comment guides.
+[Python](../../python/docs/comments.md) comment guides. A comment, a
+user-visible string or a test name cites a decision, spec section,
+requirement or task only where its reader can open it
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
 
 ## Comment forms
 
@@ -367,7 +370,8 @@ Bad:
 
 ### zig:todo-tracked — A `TODO` names its issue and the remaining action
 
-A `TODO` names a tracked issue or decision and the remaining action. Never
+A `TODO` names a tracked issue or decision its reader can open, and the
+remaining action. Never
 let a comment suggest that missing behaviour works.
 
 Why: an untracked `TODO` is forgotten, and a comment that claims missing

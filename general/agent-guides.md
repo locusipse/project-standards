@@ -44,7 +44,12 @@ The guide holds:
    without reading the whole repository.
 3. **Rules** that are specific to this repository: its module prefix, its
    target helpers, its boundaries, the changes that need an ADR first. Link to
-   project-standards for everything else instead of repeating it.
+   project-standards for everything else instead of repeating it, with one
+   exception: name
+   [`docs:resolvable-references`](documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)
+   among the rules. An agent is handed decision, task and change IDs with
+   its work, and without the rule in front of it, it copies them into
+   comments and test names.
 4. **Safety**, when the repository can run things with side effects: what
    needs the owner's go-ahead in the session (live agent runs, installs,
    changes to user configuration), and what must never be read (credentials).

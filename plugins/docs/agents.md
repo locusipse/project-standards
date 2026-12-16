@@ -179,8 +179,11 @@ Write the body in this order:
 
 1. **Identity**, one paragraph: `You are the <Plugin> <role>. You <job> and
    write one <output>. You do not <what is reserved to others>.`
-2. **Provenance**, one paragraph: `Provenance: this file implements PRD-R10
-   (...), TS-8.2 (...) ... It is layout entry LAY-1.4.3.`
+2. **Provenance**, one paragraph that opens `Provenance: this file
+   implements` and names the spec IDs and layout entry, or says in words what
+   the agent implements where its reader cannot open the spec
+   (`plugins:provenance-lines` in
+   [specs and references](specs-and-references.md)).
 3. **`## What you are given`**: the dispatch inputs, by path. State that the
    agent has not seen the conversation and that the packet quotes all it
    needs.

@@ -2,16 +2,18 @@
 
 The specs say what a plugin must do; the references are the plugin's own
 single definitions of each format and rule; skills and agents carry them out.
-Every installed file names the spec IDs it implements, so a reviewer can trace
-any sentence back to a requirement.
+Every installed file states what it implements, by spec ID where its reader
+can open the spec, so a reviewer can trace any sentence back to a requirement.
 
 ## The specs
 
 ### plugins:spec-project — each plugin has its own spec project of five specs with stable IDs
 
 Each plugin has its own spec project: five Markdown specs (PRD, tech spec,
-layout, testing spec, task list) with stable section IDs. Where the spec
-project lives is open: see [DECISIONS](../DECISIONS.md).
+layout, testing spec, task list) with stable section IDs. The spec project
+lives wherever the project keeps it: in the plugin's repository, beside it, or
+in a private place. Where it lives decides whether installed files may cite
+its IDs (`plugins:provenance-lines`).
 
 Why: the specs are the source of truth every installed file traces back to.
 
@@ -38,13 +40,13 @@ plugins/notes/NOTES-DESIGN.md   # requirements, design and tasks in one file, no
 
 ### plugins:spec-id-prefixes — spec IDs use fixed prefixes
 
-| Prefix | Identifies | Example |
+| Prefix | Identifies | Form |
 |---|---|---|
-| `PRD-` | Product requirement | `PRD-R7` |
-| `TS-` | Tech spec section | `TS-9.10` |
-| `LAY-` | Layout entry: one file or directory of the plugin | `LAY-1.4.3` |
-| `TEST-` | Testing spec section or check | `TEST-S69` |
-| `T-` | Task, three digits | `T-046` |
+| `PRD-` | Product requirement | `PRD-R<n>` |
+| `TS-` | Tech spec section | `TS-<n>.<n>` |
+| `LAY-` | Layout entry: one file or directory of the plugin | `LAY-<n>.<n>.<n>` |
+| `TEST-` | Testing spec section or check | `TEST-S<n>` |
+| `T-` | Task, three digits | `T-<nnn>` |
 
 Why: the prefix says which spec an ID belongs to, so a citation can be
 resolved without context.
@@ -115,46 +117,79 @@ Implements PRD-R7 (notes file) and TS-12 (capture).
 
 ## Provenance lines
 
-### plugins:provenance-lines — every installed file states the spec IDs it implements, near the top
+### plugins:provenance-lines — every installed file states what it implements, near the top
 
-Every skill, agent, reference and shipped script states the IDs it
-implements, near the top:
+Every skill, agent, reference and shipped script states what it implements,
+near the top. Where the spec project is in the plugin's own repository, or in
+a place at least as visible, the line names the spec IDs. Where it is not, the
+line says in words what the file implements and cites no ID: a reader of the
+installed file cannot open the spec
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
+The same holds for every citation inside the body.
 
-| File | Form |
-|---|---|
-| Skill | `Implements PRD-R7 (notes file), TS-12 (capture) and TS-7.9 (clock times).` |
-| Agent | `Provenance: this file implements PRD-R10 and PRD-U3 (...), TS-8.2 (...) ... It is layout entry LAY-1.4.3.` |
-| Reference | `... Implements PRD-R29 and PRD-R30, TS-18 (TS-18.1 to TS-18.7) and layout entry LAY-1.5.10.` |
-| Script | In the module docstring: `Implements PRD-R50 ..., TS-27.3 (digest helper) and layout entry LAY-10.3.` |
+The forms, with the spec project in the same repository:
 
-- Name a range by its parent and bounds: `TS-18 (TS-18.1 to TS-18.7)`.
-- A short gloss in parentheses after an ID is welcome: `TS-12 (capture)`.
-- Inside the body, cite the ID where the rule applies: "read with `date -u`
-  ... (TS-7.9)". A heading can carry it: `## Boundaries (TS-27.6)`.
+```markdown
+<!-- skill -->
+Implements PRD-R7 (notes file), TS-12 (capture) and TS-7.9 (clock times).
+
+<!-- agent -->
+Provenance: this file implements PRD-R10 and PRD-U3 (...), TS-8.2 (...) ... It is layout entry LAY-1.4.3.
+
+<!-- reference -->
+... Implements PRD-R29 and PRD-R30, TS-18 (TS-18.1 to TS-18.7) and layout entry LAY-1.5.10.
+
+<!-- script, in the module docstring -->
+Implements PRD-R50 ..., TS-27.3 (digest helper) and layout entry LAY-10.3.
+```
+
+- Name a range by its parent and bounds, as the reference form does.
+- A short gloss in parentheses after an ID is welcome, as in the skill form.
+- Inside the body, cite the ID where the rule applies, after the sentence or
+  in a heading, as the Good example does.
+- With the spec project elsewhere, each form keeps its place and says what
+  the file implements in words: `Implements the notes file and capturing a
+  note, with clock times read from the system clock.`
 
 Why: a reviewer can trace any file, and any sentence in it, back to a
-requirement.
+requirement; an ID the reader cannot open traces nothing.
 
 Good:
 
 ```markdown
+<!-- skills/capture/SKILL.md; the spec project is in the plugin's repository -->
 # Record a note
 
 Implements PRD-R7 (notes file), TS-12 (TS-12.1 to TS-12.4) and layout entry LAY-2.1.
 
+Read the time with `date -u` (TS-7.9).
+
 ## Boundaries (TS-12.4)
+
+<!-- the same skill in a public plugin whose spec project is private -->
+# Record a note
+
+Implements the notes file and capturing a note: one line per note, appended,
+never rewritten.
 ```
 
 Bad:
 
 ```markdown
+<!-- says nothing of what it implements -->
 # Record a note
 
 This skill records notes.
+
+<!-- a public plugin citing its private spec project -->
+# Record a note
+
+Implements PRD-R7 (notes file), TS-12 (capture) and layout entry LAY-2.1.
 ```
 
 *Status:* decided
-*Check:* review; lint proposed (`plugins:lint` in [testing](testing.md))
+*Check:* review; lint proposed (`plugins:lint` in [testing](testing.md)); in a
+public repository, the check of `docs:resolvable-references`
 *Applies:* plugin
 
 ### plugins:provenance-follows-spec — when a spec changes, update the provenance lines it touches in the same change
@@ -164,9 +199,9 @@ the same change.
 
 Why: a stale provenance line points a reviewer at the wrong requirement.
 
-Good: A change splits TS-12 into TS-12 and TS-13; the same commit updates
-`skills/capture/SKILL.md` and `skills/search/SKILL.md` to cite TS-13 where
-they now implement it.
+Good: A change splits the tech spec's capture section in two; the same
+commit updates `skills/capture/SKILL.md` and `skills/search/SKILL.md` to cite
+the new section where they now implement it.
 
 Bad: The spec is renumbered in one change, and the skills still cite the old
 sections.

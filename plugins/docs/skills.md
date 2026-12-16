@@ -163,9 +163,10 @@ Write the body in this order:
    task`.
 2. **Host selection**, in a plugin that supports Codex
    (`plugins:skill-host-selection`).
-3. **Provenance.** One line: `Implements PRD-R7 (notes file), TS-12 (capture)
-   and TS-7.9 (clock times)`; add `layout entry LAY-<n>` for the file's own
-   layout entry (`plugins:provenance-lines` in
+3. **Provenance.** One line that opens `Implements` and names the spec IDs,
+   with `layout entry LAY-<n>` for the file's own layout entry, or says in
+   words what the skill implements where its reader cannot open the spec
+   (`plugins:provenance-lines` in
    [specs and references](specs-and-references.md)).
 4. **References to read.** `Read ${CLAUDE_PLUGIN_ROOT}/references/<x>.md in
    full first, and follow it exactly.` Name every reference the skill depends
@@ -177,7 +178,7 @@ Write the body in this order:
    tell the operator.
 
 Why: every skill reads the same way, so a reviewer finds the host contract,
-the spec IDs, the references and the finish step in the same place.
+the provenance, the references and the finish step in the same place.
 
 Good:
 
@@ -460,7 +461,9 @@ States: pending, running, waiting, done ... (three hundred lines defining the st
       `plugins:skill-description`)
 - [ ] Host selection paragraph present (Codex-capable plugin only;
       `plugins:skill-host-selection`).
-- [ ] Provenance line names the spec IDs (`plugins:provenance-lines`).
+- [ ] Provenance line names the spec IDs, or says in words what the skill
+      implements where the reader cannot open the spec
+      (`plugins:provenance-lines`).
 - [ ] Every reference used is read in full, by `${CLAUDE_PLUGIN_ROOT}` path.
 - [ ] Every file written is named; the finish step says what is reported
       (`plugins:skill-name-every-write`).
