@@ -12,6 +12,10 @@ What changed in each release of the catalog, newest first, by rule ID
   path or link the reader can open, and `plugins:provenance-lines` to cite
   IDs only where the spec project is readable, under
   `docs:resolvable-references`.
+- Settled the plugin guide's [open decision](plugins/DECISIONS.md) on where
+  the specs live: wherever the project keeps them. `plugins:provenance-lines`
+  now says in words what a file implements when its reader cannot open the
+  spec, and its examples show both forms.
 - Changed the proposed `std:profile-recorded` to allow centralized profiles.
   The selector input format stays the same.
 

@@ -11,8 +11,9 @@ only what is installed as a plugin and how it is validated.
 The rules below and in `docs/` follow from a few principles:
 
 - Markdown is the product (`plugins:markdown-only`).
-- Specs are the source of truth: every installed file names the spec IDs it
-  implements (`plugins:provenance-lines` in
+- Specs are the source of truth: every installed file states what it
+  implements, by spec ID where its reader can open the spec and in words
+  where not (`plugins:provenance-lines` in
   [specs and references](docs/specs-and-references.md)).
 - Each rule has one definition, in one reference; skills and agents read it
   and do not restate it (`plugins:reference-single-definition`,
@@ -165,7 +166,7 @@ plugins/tasks/
 | Which agent, model and effort each stage uses | `profiles/<name>.yaml`, format defined in a reference |
 | Plugin identity, version, licence | The two manifests ([manifests](docs/manifests.md)) |
 | Which plugins the repository offers | `.claude-plugin/marketplace.json` |
-| Requirements, design, layout, tests and tasks | The plugin's spec project, outside the plugin |
+| Requirements, design, layout, tests and tasks | The plugin's spec project, outside the installed plugin, wherever the project keeps it |
 | How the system works, for people | Repository `docs/architecture.md` and `docs/methodology.md` |
 | Behaviour tests, harness, fixtures | `evals/<plugin>/` ([testing](docs/testing.md)) |
 | Eval guide for people | `docs/evals/` |

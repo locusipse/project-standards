@@ -5177,7 +5177,7 @@
         "text": "review"
       },
       "detect": null,
-      "digest": "abdd1e600630d18dd45a9c80fa1802e5da748f55350d44c5dfd65962fe7d29d2",
+      "digest": "778fa3dccea9d75e2843a8a5126fccf86a97c064da39499bf8341fcd269043c9",
       "file": "plugins/docs/agents.md",
       "id": "plugins:agent-body-order",
       "since": null,
@@ -5537,7 +5537,7 @@
         "text": "review"
       },
       "detect": null,
-      "digest": "c53372c4dd92dd27396f9abad3e4b70651583abd0967adcbbe2c9c8752a31d14",
+      "digest": "778436fe9712b3ad9ae8ff2a1c2ab31e547ce72b859187730070d5c3600c53f4",
       "file": "plugins/README.md",
       "id": "plugins:content-location",
       "since": null,
@@ -6257,7 +6257,7 @@
         "text": "review (a spec checker can verify citations inside the spec set; nothing checks the plugin files' lines against it)"
       },
       "detect": null,
-      "digest": "c9c8fc4a932bf79f6cac78dad4462524388b1c6893e632b4177e246c0123fff5",
+      "digest": "4e52b3fa676a78997593605bee1905ae74059252f91e418e03a7b61f12285e87",
       "file": "plugins/docs/specs-and-references.md",
       "id": "plugins:provenance-follows-spec",
       "since": null,
@@ -6266,7 +6266,7 @@
       "title": "when a spec changes, update the provenance lines it touches in the same change"
     },
     {
-      "anchor": "pluginsprovenance-lines--every-installed-file-states-the-spec-ids-it-implements-near-the-top",
+      "anchor": "pluginsprovenance-lines--every-installed-file-states-what-it-implements-near-the-top",
       "applies": {
         "capabilities": [],
         "scopes": [],
@@ -6278,16 +6278,16 @@
       "changed": null,
       "check": {
         "kind": "review",
-        "text": "review; lint proposed (`plugins:lint` in [testing](testing.md))"
+        "text": "review; lint proposed (`plugins:lint` in [testing](testing.md)); in a public repository, the check of `docs:resolvable-references`"
       },
       "detect": null,
-      "digest": "5597bc7b08ddc51998b76b792b7e3d23b75eed803f89c8ed09e072c17983ff2a",
+      "digest": "5d3acbcd20651f4e1857b8a22aa0bad5b23d19cf0f0bf076b8d7bcc46591dafb",
       "file": "plugins/docs/specs-and-references.md",
       "id": "plugins:provenance-lines",
       "since": null,
       "status": "decided",
       "subject": "component",
-      "title": "every installed file states the spec IDs it implements, near the top"
+      "title": "every installed file states what it implements, near the top"
     },
     {
       "anchor": "pluginsread-whole-files--read-the-rest-of-a-truncated-file-before-acting",
@@ -6593,7 +6593,7 @@
         "text": "review"
       },
       "detect": null,
-      "digest": "8e9439f816c6938106fe8f32ef35a03583647bc1c6c6526a109ee55a96be99cc",
+      "digest": "27da1c3e4593d8ecbf6dc00cd2b98be0f57a15de0f11a1e9212376c7c7ecdb9b",
       "file": "plugins/docs/skills.md",
       "id": "plugins:skill-body-order",
       "since": null,
@@ -6857,7 +6857,7 @@
         "text": "review"
       },
       "detect": null,
-      "digest": "ef5ad682d310244c94031439197911e2cb64096ec6b293a34efbbbd53260d5d7",
+      "digest": "412bd07b6032759036c24d97e25cd669ec0b2ae3152c093ca9659f5c12d716dd",
       "file": "plugins/docs/specs-and-references.md",
       "id": "plugins:spec-id-prefixes",
       "since": null,
@@ -6881,7 +6881,7 @@
         "text": "review"
       },
       "detect": null,
-      "digest": "16d9a0d442d85ca3315e3b974c1d0a4714ee9066ef4583093da0c3482a765ac5",
+      "digest": "93fed00720f4bc650108b44bfde97a57af0265aee8817205a0fa98d3dc052bd2",
       "file": "plugins/docs/specs-and-references.md",
       "id": "plugins:spec-project",
       "since": null,
