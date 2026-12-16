@@ -10,7 +10,7 @@ choice the rules in this guide leave open.
 5. **Marketplace descriptions:** must each `plugins[]` description equal the plugin's `plugin.json` description? And should the catalog description name every plugin and host?
 6. **Licence per plugin:** require `plugins/<plugin>/LICENSE`, or rely on the repository root?
 7. **Install targets:** should the Makefile install every plugin in the catalog (`PLUGIN=`), or only the main one?
-8. **Where the specs live:** outside the repository in a local spec directory, replicated into the repository's `docs/`, or committed in the plugin repository? This decides whether provenance IDs can be resolved from a clone.
+8. **Where the specs live:** outside the repository in a local spec directory, replicated into the repository's `docs/`, or committed in the plugin repository? This decides whether provenance IDs can be resolved from a clone, which [`docs:resolvable-references`](../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open) requires of every citation.
 9. **Provenance line wording:** one form for every file (`Implements ...`), or keep `Provenance: this file implements ...` for agents? Is a `LAY-` entry required in every line?
 10. **Reference citation form:** always `${CLAUDE_PLUGIN_ROOT}/references/x.md`, or the full form once then `references/x.md`?
 11. **Plugin lint:** adopt the proposed model-free lint (`plugins:lint` in [testing](docs/testing.md))? As a separate `make lint` or inside `make evals-test`? Shell, or Python under `evals/`?

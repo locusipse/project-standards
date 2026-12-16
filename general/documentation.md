@@ -129,6 +129,57 @@ Bad:
 *Status:* decided
 *Check:* review.
 
+### docs:resolvable-references — Comments, user-visible strings, test names and docs cite only what their reader can open
+
+A code comment, a user-visible string (an error, help text, a log message), a
+test name or a document cites a decision record, a spec or architecture
+section, a requirement, a task, a change or a ticket by its ID or number only
+when the reader of that file can follow the citation:
+
+- a link or a path into the same repository, such as
+  `docs/adr/0003-header-first.md`;
+- a link into a repository or site at least as visible as the file: a public
+  repository cites only public places;
+- a stable, prefixed ID defined in a document the reader can open from the
+  file, such as a plugin's provenance line when its spec project is in the
+  same repository
+  ([plugins:provenance-lines](../plugins/docs/specs-and-references.md#provenance-lines));
+- an outside reference with its own name, such as an RFC's section or a
+  clause of a language standard.
+
+Otherwise, state the reason in words: the constraint, and why it holds. This
+holds in every language, in build files and scripts, and for code an agent
+writes from a task that hands it such IDs. Commit messages, branch names and
+pull requests carry the change's ID ([git](git.md)) and are not covered here.
+
+Why: an ID the reader cannot open tells them nothing, and in a public
+repository it points at documents they will never see. A reason written out
+stays true when the record moves, is renumbered or is kept private.
+
+Good:
+
+```cpp
+// Read the header before the body: the body's length is in the header, and a
+// body may be larger than the buffer (docs/adr/0003-header-first.md).
+TEST_CASE("a body larger than the buffer is read in parts") {
+```
+
+Bad:
+
+```cpp
+// Header first, per ADR-0012 and spec §4.2 (R14).
+TEST_CASE("T-071 regression") {
+```
+
+*Status:* decided
+*Check:* a check before a repository goes public fails on a decision,
+section, requirement, task or change ID in the comments, strings and Markdown
+of a public repository (`docs:resolvable-references`). Whether a citation in
+a private repository resolves for its reader is review.
+*Detect:* search: `ADR[- ]?[0-9]+|§ ?[0-9]|\bP-[0-9]{2,}\b|\b[RTCG]-?[0-9]{1,3}\b`
+in comments, strings and Markdown, then judgement: a link the reader can
+open, or an outside standard, is allowed.
+
 ### docs:links — Check every changed link, command, diagram and claim before finishing
 
 Before a change is finished, check every link, command, diagram and claim it

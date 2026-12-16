@@ -58,7 +58,7 @@
         "text": "a docs check (`agents:contents`) checks the routing table, the link to project-standards and the \"before reporting work done\" line; review checks the rest."
       },
       "detect": null,
-      "digest": "747efe3608c3c16af4349a6d5aaed2a44e81760a05923e34d1eaf267731e1367",
+      "digest": "0a63939b4be1b2eaa9ebbb3800aed8fa88a32bb39395edfeeaa100e69b7d706a",
       "file": "general/agent-guides.md",
       "id": "agents:contents",
       "since": null,
@@ -2108,7 +2108,7 @@
         "text": "review."
       },
       "detect": null,
-      "digest": "f83b98180ffb5ccdb079218c52fc55af2034cf0758cc6586d3e79fc9abb65de4",
+      "digest": "3d9f8ed2a77f109bb342ad73ae06b79c221de5ce7470073b260e7624fef95bc5",
       "file": "cpp/docs/comments.md",
       "id": "cpp:workaround-comments",
       "since": null,
@@ -3092,6 +3092,31 @@
       "status": "decided",
       "subject": "repository",
       "title": "The README has its required sections, in order"
+    },
+    {
+      "anchor": "docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open",
+      "applies": {
+        "capabilities": [],
+        "scopes": [],
+        "shapes": []
+      },
+      "area": "docs",
+      "changed": null,
+      "check": {
+        "kind": "declared",
+        "text": "a check before a repository goes public fails on a decision, section, requirement, task or change ID in the comments, strings and Markdown of a public repository (`docs:resolvable-references`). Whether a citation in a private repository resolves for its reader is review."
+      },
+      "detect": {
+        "kind": "search",
+        "text": "search: `ADR[- ]?[0-9]+|§ ?[0-9]|\\bP-[0-9]{2,}\\b|\\b[RTCG]-?[0-9]{1,3}\\b` in comments, strings and Markdown, then judgement: a link the reader can open, or an outside standard, is allowed."
+      },
+      "digest": "f9f681633dbff8ff513636b6c45999f8fa3c61d27b5d51b715cf11d1bf2a73b4",
+      "file": "general/documentation.md",
+      "id": "docs:resolvable-references",
+      "since": null,
+      "status": "decided",
+      "subject": "repository",
+      "title": "Comments, user-visible strings, test names and docs cite only what their reader can open"
     },
     {
       "anchor": "docsroot-files--the-root-holds-only-the-listed-documents",
@@ -4413,7 +4438,7 @@
         "text": "review (`lua:cite-specs`)."
       },
       "detect": null,
-      "digest": "7a599ebba0061c1da774dce52f80bd006ed7564ec7620f9f7b3fc85dc0ccba3c",
+      "digest": "ad87ddf1fb184085785ddc9f863c6912af0920ff011ece10445ebfd58a2f9bc8",
       "file": "lua/docs/style.md",
       "id": "lua:cite-specs",
       "since": null,
@@ -6256,7 +6281,7 @@
         "text": "review; lint proposed (`plugins:lint` in [testing](testing.md))"
       },
       "detect": null,
-      "digest": "8bbac6c71d2ba094924bbf66594c1b4b57da996d12a568116b0ac05d39d5d1b9",
+      "digest": "5597bc7b08ddc51998b76b792b7e3d23b75eed803f89c8ed09e072c17983ff2a",
       "file": "plugins/docs/specs-and-references.md",
       "id": "plugins:provenance-lines",
       "since": null,
@@ -7368,7 +7393,7 @@
         "text": "review (`python:docstring-cites-spec`)."
       },
       "detect": null,
-      "digest": "4a110ecfe81c25d7950b22891f51f3e306d38abdd7557f697a7862b9d33a9e55",
+      "digest": "7d5f59f874a547dc2d7a9b8ddffd4b575767be42201afb9b96f18c5faf2904c2",
       "file": "python/docs/comments.md",
       "id": "python:docstring-cites-spec",
       "since": null,
@@ -9165,7 +9190,7 @@
         "text": "review."
       },
       "detect": null,
-      "digest": "248ead311d4e1dabe82632920bd278dabff4abbacd84d69baf60e785fae996e7",
+      "digest": "85d69c5e8da12d9284a8b7aa79f433947cc281ceec3cfa590426e40a7cc77320",
       "file": "shapes/README.md",
       "id": "shapes:plugin-specs",
       "since": null,
@@ -12115,7 +12140,7 @@
         "text": "review."
       },
       "detect": null,
-      "digest": "2a13872e9c8e7f61fd4c97305f3e97efa1239838f710463911a4bb4aff03d8da",
+      "digest": "da0d992ac91021c30bdf700e28390fc8b46e2d9cd73d24653179a95df1b25abe",
       "file": "zig/docs/comments.md",
       "id": "zig:todo-tracked",
       "since": null,
@@ -12262,12 +12287,12 @@
         "rules": 2
       },
       "docs": {
-        "decided": 44,
-        "declared": 25,
-        "detect": 0,
+        "decided": 45,
+        "declared": 26,
+        "detect": 1,
         "proposed": 5,
         "review": 24,
-        "rules": 49
+        "rules": 50
       },
       "git": {
         "decided": 21,
@@ -12383,12 +12408,12 @@
       }
     },
     "total": {
-      "decided": 420,
-      "declared": 50,
-      "detect": 82,
+      "decided": 421,
+      "declared": 51,
+      "detect": 83,
       "proposed": 108,
       "review": 478,
-      "rules": 528
+      "rules": 529
     }
   },
   "version": "0.1.0"

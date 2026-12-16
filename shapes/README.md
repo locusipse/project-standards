@@ -307,8 +307,10 @@ threading.Thread(target=serve, args=(port,), daemon=True).start()
 
 ### shapes:plugin-specs — an agent plugin's specs are the source of truth
 
-Markdown specs are the source of truth; skills and agents cite the spec
-sections they implement. Nothing writes outside its project directory.
+Markdown specs are the source of truth; skills and agents link to the spec
+sections they implement
+([`docs:resolvable-references`](../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
+Nothing writes outside its project directory.
 
 Why: a skill that cites its spec can be checked against it, and a plugin
 that writes only to its project directory can't damage anything else.
@@ -321,7 +323,7 @@ name: record
 description: Record one work item in the project's ledger.
 ---
 
-Implements spec §3.2 (recording). Writes only under `<project>/ledger/`.
+Implements [Recording](../../specs/spec.md#recording). Writes only under `<project>/ledger/`.
 ```
 
 Bad:

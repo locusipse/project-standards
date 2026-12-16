@@ -24,6 +24,10 @@ Register every new README or guide in this table or from a linked document.
 - <Boundaries: what may not depend on what.>
 - <Changes that need an ADR first.>
 - <Exceptions to project-standards, each with its reason.>
+- Comments, user-visible strings, test names and docs cite a decision, spec
+  section, requirement, task or change only by a link the reader can open;
+  otherwise they state the reason in words
+  ([docs:resolvable-references](https://github.com/<organization>/project-standards/blob/main/general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
 
 ## Safety
 

@@ -132,6 +132,11 @@ implements, near the top:
 - Inside the body, cite the ID where the rule applies: "read with `date -u`
   ... (TS-7.9)". A heading can carry it: `## Boundaries (TS-27.6)`.
 
+The IDs must resolve for whoever reads the installed file: where the spec
+project is not in the plugin's repository or a place at least as visible,
+the file states what it does in words and cites no ID
+([`docs:resolvable-references`](../../general/documentation.md#docsresolvable-references--comments-user-visible-strings-test-names-and-docs-cite-only-what-their-reader-can-open)).
+
 Why: a reviewer can trace any file, and any sentence in it, back to a
 requirement.
 

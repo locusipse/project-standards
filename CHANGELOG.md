@@ -5,6 +5,13 @@ What changed in each release of the catalog, newest first, by rule ID
 
 ## Unreleased
 
+- Added and decided `docs:resolvable-references`: comments, user-visible
+  strings, test names and documents cite a decision, section, requirement,
+  task or change only where their reader can open it.
+- Changed `python:docstring-cites-spec` and `lua:cite-specs` to cite by a
+  path or link the reader can open, and `plugins:provenance-lines` to cite
+  IDs only where the spec project is readable, under
+  `docs:resolvable-references`.
 - Changed the proposed `std:profile-recorded` to allow centralized profiles.
   The selector input format stays the same.
 
